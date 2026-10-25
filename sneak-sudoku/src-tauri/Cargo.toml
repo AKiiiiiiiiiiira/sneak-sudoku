@@ -1,0 +1,54 @@
+[package]
+name = "sneak-sudoku"
+version = "0.1.0"
+description = "桌面隐藏式数独"
+authors = ["Sneak Sudoku"]
+edition = "2021"
+rust-version = "1.77"
+
+# 图标路径相对本文件（src-tauri/），生成脚本见 tools/make_icons.py
+default-run = "sneak-sudoku"
+
+[lib]
+name = "sneak_sudoku_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+# ⚠️ 不要删。Rust 1.99 上 schemars 的 autocfg 探测会失败，
+#    导致 tauri-build 报 E0107（Map<K,V> 与 IndexMap<K,V,S> 类型不匹配）。
+#    锁死 std-only 版本让类型推导走同一条路径。
+indexmap = { version = "1.9", default-features = false, features = ["std"] }
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon", "image-png"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# Tauri v2 的 window_handle() 走 raw-window-handle trait，
+# 取原生 HWND 必须用它（tauri::Window::hwnd() 在 v2 里已不存在）。
+raw-window-handle = "0.6"
+
+# Win32 能力全部手写 FFI，不引入任何额外 tauri 插件（见方案 §2）
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.59", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_Shell",
+    "Win32_UI_HiDpi",
+    # GetCurrentThreadId：老板键消息泵要记线程 id，
+    # 退出时用 PostThreadMessage(WM_QUIT) 把它叫醒
+    "Win32_System_Threading",
+] }
+
+[features]
+# 默认关闭：dev 走 debug 构建，release 走自定义 tauri.conf.json
+default = []
+
+[profile.release]
+panic = "abort"
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true

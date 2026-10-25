@@ -1,0 +1,8039 @@
+{
+  "schema": "sneak-sudoku/1.0",
+  "difficulty_scale": [
+    {
+      "level": 1,
+      "name": "轻松",
+      "ser_min": 1.2,
+      "ser_max": 1.8
+    },
+    {
+      "level": 2,
+      "name": "休闲",
+      "ser_min": 2.0,
+      "ser_max": 3.5
+    },
+    {
+      "level": 3,
+      "name": "标准",
+      "ser_min": 3.5,
+      "ser_max": 5.0
+    },
+    {
+      "level": 4,
+      "name": "挑战",
+      "ser_min": 5.0,
+      "ser_max": 7.0
+    },
+    {
+      "level": 5,
+      "name": "大师",
+      "ser_min": 7.0,
+      "ser_max": null
+    }
+  ],
+  "updated_at": "2026-10-04T01:29:15+08:00",
+  "count": 1000,
+  "puzzles": [
+    {
+      "id": "2000001",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 25,
+      "file": "2000001.json"
+    },
+    {
+      "id": "2000002",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 24,
+      "file": "2000002.json"
+    },
+    {
+      "id": "5000001",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 26,
+      "file": "5000001.json"
+    },
+    {
+      "id": "5000002",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.2,
+      "clue_count": 31,
+      "file": "5000002.json"
+    },
+    {
+      "id": "3000001",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 29,
+      "file": "3000001.json"
+    },
+    {
+      "id": "5000003",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.2,
+      "clue_count": 24,
+      "file": "5000003.json"
+    },
+    {
+      "id": "2000003",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 28,
+      "file": "2000003.json"
+    },
+    {
+      "id": "2000004",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 31,
+      "file": "2000004.json"
+    },
+    {
+      "id": "3000002",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.5,
+      "clue_count": 29,
+      "file": "3000002.json"
+    },
+    {
+      "id": "2000005",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 28,
+      "file": "2000005.json"
+    },
+    {
+      "id": "2000006",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 32,
+      "file": "2000006.json"
+    },
+    {
+      "id": "3000003",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 3.8,
+      "clue_count": 32,
+      "file": "3000003.json"
+    },
+    {
+      "id": "4000001",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 5.6,
+      "clue_count": 32,
+      "file": "4000001.json"
+    },
+    {
+      "id": "2000007",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 28,
+      "file": "2000007.json"
+    },
+    {
+      "id": "2000008",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.6,
+      "clue_count": 28,
+      "file": "2000008.json"
+    },
+    {
+      "id": "2000009",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.3,
+      "clue_count": 25,
+      "file": "2000009.json"
+    },
+    {
+      "id": "5000004",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.2,
+      "clue_count": 28,
+      "file": "5000004.json"
+    },
+    {
+      "id": "2000010",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 28,
+      "file": "2000010.json"
+    },
+    {
+      "id": "2000011",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 28,
+      "file": "2000011.json"
+    },
+    {
+      "id": "2000012",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.8,
+      "clue_count": 33,
+      "file": "2000012.json"
+    },
+    {
+      "id": "2000013",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 31,
+      "file": "2000013.json"
+    },
+    {
+      "id": "2000014",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 25,
+      "file": "2000014.json"
+    },
+    {
+      "id": "2000015",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.6,
+      "clue_count": 31,
+      "file": "2000015.json"
+    },
+    {
+      "id": "3000004",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 25,
+      "file": "3000004.json"
+    },
+    {
+      "id": "2000016",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.6,
+      "clue_count": 27,
+      "file": "2000016.json"
+    },
+    {
+      "id": "2000017",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 28,
+      "file": "2000017.json"
+    },
+    {
+      "id": "2000018",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 25,
+      "file": "2000018.json"
+    },
+    {
+      "id": "2000019",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 28,
+      "file": "2000019.json"
+    },
+    {
+      "id": "2000020",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.8,
+      "clue_count": 28,
+      "file": "2000020.json"
+    },
+    {
+      "id": "3000005",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 26,
+      "file": "3000005.json"
+    },
+    {
+      "id": "2000021",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.6,
+      "clue_count": 26,
+      "file": "2000021.json"
+    },
+    {
+      "id": "2000022",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.6,
+      "clue_count": 25,
+      "file": "2000022.json"
+    },
+    {
+      "id": "2000023",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 30,
+      "file": "2000023.json"
+    },
+    {
+      "id": "2000024",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 3.0,
+      "clue_count": 29,
+      "file": "2000024.json"
+    },
+    {
+      "id": "2000025",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.6,
+      "clue_count": 25,
+      "file": "2000025.json"
+    },
+    {
+      "id": "2000026",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.6,
+      "clue_count": 25,
+      "file": "2000026.json"
+    },
+    {
+      "id": "2000027",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.8,
+      "clue_count": 28,
+      "file": "2000027.json"
+    },
+    {
+      "id": "3000006",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.5,
+      "clue_count": 30,
+      "file": "3000006.json"
+    },
+    {
+      "id": "2000028",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.5,
+      "clue_count": 28,
+      "file": "2000028.json"
+    },
+    {
+      "id": "5000005",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.6,
+      "clue_count": 25,
+      "file": "5000005.json"
+    },
+    {
+      "id": "2000029",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 28,
+      "file": "2000029.json"
+    },
+    {
+      "id": "3000007",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 25,
+      "file": "3000007.json"
+    },
+    {
+      "id": "4000002",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 25,
+      "file": "4000002.json"
+    },
+    {
+      "id": "2000030",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.3,
+      "clue_count": 25,
+      "file": "2000030.json"
+    },
+    {
+      "id": "4000003",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.7,
+      "clue_count": 28,
+      "file": "4000003.json"
+    },
+    {
+      "id": "5000006",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.3,
+      "clue_count": 27,
+      "file": "5000006.json"
+    },
+    {
+      "id": "5000007",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 28,
+      "file": "5000007.json"
+    },
+    {
+      "id": "2000031",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 28,
+      "file": "2000031.json"
+    },
+    {
+      "id": "5000008",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 26,
+      "file": "5000008.json"
+    },
+    {
+      "id": "2000032",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 25,
+      "file": "2000032.json"
+    },
+    {
+      "id": "2000033",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 27,
+      "file": "2000033.json"
+    },
+    {
+      "id": "2000034",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 32,
+      "file": "2000034.json"
+    },
+    {
+      "id": "4000004",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.7,
+      "clue_count": 30,
+      "file": "4000004.json"
+    },
+    {
+      "id": "2000035",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 28,
+      "file": "2000035.json"
+    },
+    {
+      "id": "2000036",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 25,
+      "file": "2000036.json"
+    },
+    {
+      "id": "4000005",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 28,
+      "file": "4000005.json"
+    },
+    {
+      "id": "2000037",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.6,
+      "clue_count": 29,
+      "file": "2000037.json"
+    },
+    {
+      "id": "2000038",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 30,
+      "file": "2000038.json"
+    },
+    {
+      "id": "4000006",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 5.6,
+      "clue_count": 30,
+      "file": "4000006.json"
+    },
+    {
+      "id": "3000008",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 28,
+      "file": "3000008.json"
+    },
+    {
+      "id": "3000009",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 26,
+      "file": "3000009.json"
+    },
+    {
+      "id": "2000039",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.5,
+      "clue_count": 28,
+      "file": "2000039.json"
+    },
+    {
+      "id": "5000009",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.2,
+      "clue_count": 25,
+      "file": "5000009.json"
+    },
+    {
+      "id": "3000010",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 25,
+      "file": "3000010.json"
+    },
+    {
+      "id": "2000040",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 32,
+      "file": "2000040.json"
+    },
+    {
+      "id": "5000010",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 28,
+      "file": "5000010.json"
+    },
+    {
+      "id": "2000041",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 27,
+      "file": "2000041.json"
+    },
+    {
+      "id": "2000042",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.5,
+      "clue_count": 26,
+      "file": "2000042.json"
+    },
+    {
+      "id": "2000043",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 30,
+      "file": "2000043.json"
+    },
+    {
+      "id": "2000044",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 25,
+      "file": "2000044.json"
+    },
+    {
+      "id": "2000045",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 26,
+      "file": "2000045.json"
+    },
+    {
+      "id": "2000046",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 27,
+      "file": "2000046.json"
+    },
+    {
+      "id": "2000047",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 30,
+      "file": "2000047.json"
+    },
+    {
+      "id": "2000048",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 29,
+      "file": "2000048.json"
+    },
+    {
+      "id": "2000049",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 27,
+      "file": "2000049.json"
+    },
+    {
+      "id": "2000050",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 28,
+      "file": "2000050.json"
+    },
+    {
+      "id": "2000051",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.8,
+      "clue_count": 25,
+      "file": "2000051.json"
+    },
+    {
+      "id": "2000052",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 27,
+      "file": "2000052.json"
+    },
+    {
+      "id": "4000007",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 30,
+      "file": "4000007.json"
+    },
+    {
+      "id": "5000011",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 28,
+      "file": "5000011.json"
+    },
+    {
+      "id": "2000053",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 28,
+      "file": "2000053.json"
+    },
+    {
+      "id": "5000012",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 26,
+      "file": "5000012.json"
+    },
+    {
+      "id": "5000013",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 30,
+      "file": "5000013.json"
+    },
+    {
+      "id": "3000011",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 27,
+      "file": "3000011.json"
+    },
+    {
+      "id": "4000008",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 5.6,
+      "clue_count": 25,
+      "file": "4000008.json"
+    },
+    {
+      "id": "4000009",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 5.6,
+      "clue_count": 29,
+      "file": "4000009.json"
+    },
+    {
+      "id": "2000054",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 25,
+      "file": "2000054.json"
+    },
+    {
+      "id": "2000055",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 27,
+      "file": "2000055.json"
+    },
+    {
+      "id": "2000056",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 29,
+      "file": "2000056.json"
+    },
+    {
+      "id": "3000012",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.5,
+      "clue_count": 28,
+      "file": "3000012.json"
+    },
+    {
+      "id": "5000014",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.2,
+      "clue_count": 26,
+      "file": "5000014.json"
+    },
+    {
+      "id": "5000015",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 27,
+      "file": "5000015.json"
+    },
+    {
+      "id": "2000057",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 30,
+      "file": "2000057.json"
+    },
+    {
+      "id": "2000058",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.6,
+      "clue_count": 26,
+      "file": "2000058.json"
+    },
+    {
+      "id": "2000059",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.6,
+      "clue_count": 30,
+      "file": "2000059.json"
+    },
+    {
+      "id": "4000010",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 25,
+      "file": "4000010.json"
+    },
+    {
+      "id": "5000016",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 26,
+      "file": "5000016.json"
+    },
+    {
+      "id": "2000060",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.6,
+      "clue_count": 26,
+      "file": "2000060.json"
+    },
+    {
+      "id": "3000013",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 31,
+      "file": "3000013.json"
+    },
+    {
+      "id": "4000011",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 26,
+      "file": "4000011.json"
+    },
+    {
+      "id": "4000012",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 27,
+      "file": "4000012.json"
+    },
+    {
+      "id": "3000014",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 29,
+      "file": "3000014.json"
+    },
+    {
+      "id": "5000017",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 26,
+      "file": "5000017.json"
+    },
+    {
+      "id": "2000061",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 25,
+      "file": "2000061.json"
+    },
+    {
+      "id": "2000062",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 26,
+      "file": "2000062.json"
+    },
+    {
+      "id": "3000015",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.6,
+      "clue_count": 26,
+      "file": "3000015.json"
+    },
+    {
+      "id": "4000013",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 28,
+      "file": "4000013.json"
+    },
+    {
+      "id": "3000016",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 32,
+      "file": "3000016.json"
+    },
+    {
+      "id": "2000063",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 30,
+      "file": "2000063.json"
+    },
+    {
+      "id": "4000014",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 5.6,
+      "clue_count": 26,
+      "file": "4000014.json"
+    },
+    {
+      "id": "5000018",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 29,
+      "file": "5000018.json"
+    },
+    {
+      "id": "5000019",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.2,
+      "clue_count": 29,
+      "file": "5000019.json"
+    },
+    {
+      "id": "5000020",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 29,
+      "file": "5000020.json"
+    },
+    {
+      "id": "2000064",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.6,
+      "clue_count": 27,
+      "file": "2000064.json"
+    },
+    {
+      "id": "5000021",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.2,
+      "clue_count": 26,
+      "file": "5000021.json"
+    },
+    {
+      "id": "5000022",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 26,
+      "file": "5000022.json"
+    },
+    {
+      "id": "4000015",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 26,
+      "file": "4000015.json"
+    },
+    {
+      "id": "2000065",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.6,
+      "clue_count": 30,
+      "file": "2000065.json"
+    },
+    {
+      "id": "4000016",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 25,
+      "file": "4000016.json"
+    },
+    {
+      "id": "2000066",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 27,
+      "file": "2000066.json"
+    },
+    {
+      "id": "2000067",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 33,
+      "file": "2000067.json"
+    },
+    {
+      "id": "2000068",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 29,
+      "file": "2000068.json"
+    },
+    {
+      "id": "5000023",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 28,
+      "file": "5000023.json"
+    },
+    {
+      "id": "2000069",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 26,
+      "file": "2000069.json"
+    },
+    {
+      "id": "2000070",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 37,
+      "file": "2000070.json"
+    },
+    {
+      "id": "5000024",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 26,
+      "file": "5000024.json"
+    },
+    {
+      "id": "2000071",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.6,
+      "clue_count": 29,
+      "file": "2000071.json"
+    },
+    {
+      "id": "5000025",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 8.3,
+      "clue_count": 26,
+      "file": "5000025.json"
+    },
+    {
+      "id": "2000072",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 26,
+      "file": "2000072.json"
+    },
+    {
+      "id": "2000073",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 27,
+      "file": "2000073.json"
+    },
+    {
+      "id": "2000074",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 27,
+      "file": "2000074.json"
+    },
+    {
+      "id": "2000075",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 27,
+      "file": "2000075.json"
+    },
+    {
+      "id": "4000017",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 25,
+      "file": "4000017.json"
+    },
+    {
+      "id": "2000076",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 25,
+      "file": "2000076.json"
+    },
+    {
+      "id": "4000018",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 30,
+      "file": "4000018.json"
+    },
+    {
+      "id": "5000026",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 27,
+      "file": "5000026.json"
+    },
+    {
+      "id": "2000077",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 29,
+      "file": "2000077.json"
+    },
+    {
+      "id": "4000019",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 5.6,
+      "clue_count": 25,
+      "file": "4000019.json"
+    },
+    {
+      "id": "2000078",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.3,
+      "clue_count": 29,
+      "file": "2000078.json"
+    },
+    {
+      "id": "2000079",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 31,
+      "file": "2000079.json"
+    },
+    {
+      "id": "2000080",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 25,
+      "file": "2000080.json"
+    },
+    {
+      "id": "2000081",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 28,
+      "file": "2000081.json"
+    },
+    {
+      "id": "4000020",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 5.6,
+      "clue_count": 27,
+      "file": "4000020.json"
+    },
+    {
+      "id": "2000082",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.6,
+      "clue_count": 27,
+      "file": "2000082.json"
+    },
+    {
+      "id": "2000083",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 26,
+      "file": "2000083.json"
+    },
+    {
+      "id": "3000017",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.5,
+      "clue_count": 26,
+      "file": "3000017.json"
+    },
+    {
+      "id": "3000018",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 28,
+      "file": "3000018.json"
+    },
+    {
+      "id": "2000084",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.3,
+      "clue_count": 28,
+      "file": "2000084.json"
+    },
+    {
+      "id": "2000085",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.6,
+      "clue_count": 28,
+      "file": "2000085.json"
+    },
+    {
+      "id": "5000027",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.3,
+      "clue_count": 29,
+      "file": "5000027.json"
+    },
+    {
+      "id": "2000086",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 3.4,
+      "clue_count": 27,
+      "file": "2000086.json"
+    },
+    {
+      "id": "2000087",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.6,
+      "clue_count": 28,
+      "file": "2000087.json"
+    },
+    {
+      "id": "5000028",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.2,
+      "clue_count": 26,
+      "file": "5000028.json"
+    },
+    {
+      "id": "2000088",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 27,
+      "file": "2000088.json"
+    },
+    {
+      "id": "2000089",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.3,
+      "clue_count": 28,
+      "file": "2000089.json"
+    },
+    {
+      "id": "2000090",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 31,
+      "file": "2000090.json"
+    },
+    {
+      "id": "4000021",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 29,
+      "file": "4000021.json"
+    },
+    {
+      "id": "2000091",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.6,
+      "clue_count": 23,
+      "file": "2000091.json"
+    },
+    {
+      "id": "3000019",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.5,
+      "clue_count": 30,
+      "file": "3000019.json"
+    },
+    {
+      "id": "2000092",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 31,
+      "file": "2000092.json"
+    },
+    {
+      "id": "3000020",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 28,
+      "file": "3000020.json"
+    },
+    {
+      "id": "3000021",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.5,
+      "clue_count": 25,
+      "file": "3000021.json"
+    },
+    {
+      "id": "4000022",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 30,
+      "file": "4000022.json"
+    },
+    {
+      "id": "4000023",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 29,
+      "file": "4000023.json"
+    },
+    {
+      "id": "2000093",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 30,
+      "file": "2000093.json"
+    },
+    {
+      "id": "2000094",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.8,
+      "clue_count": 29,
+      "file": "2000094.json"
+    },
+    {
+      "id": "5000029",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 8.3,
+      "clue_count": 26,
+      "file": "5000029.json"
+    },
+    {
+      "id": "2000095",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 31,
+      "file": "2000095.json"
+    },
+    {
+      "id": "2000096",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 26,
+      "file": "2000096.json"
+    },
+    {
+      "id": "2000097",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 28,
+      "file": "2000097.json"
+    },
+    {
+      "id": "2000098",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 3.0,
+      "clue_count": 28,
+      "file": "2000098.json"
+    },
+    {
+      "id": "5000030",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.2,
+      "clue_count": 24,
+      "file": "5000030.json"
+    },
+    {
+      "id": "2000099",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.6,
+      "clue_count": 26,
+      "file": "2000099.json"
+    },
+    {
+      "id": "3000022",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.5,
+      "clue_count": 29,
+      "file": "3000022.json"
+    },
+    {
+      "id": "2000100",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 28,
+      "file": "2000100.json"
+    },
+    {
+      "id": "4000024",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.7,
+      "clue_count": 31,
+      "file": "4000024.json"
+    },
+    {
+      "id": "5000031",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.2,
+      "clue_count": 28,
+      "file": "5000031.json"
+    },
+    {
+      "id": "4000025",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 29,
+      "file": "4000025.json"
+    },
+    {
+      "id": "3000023",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 24,
+      "file": "3000023.json"
+    },
+    {
+      "id": "5000032",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 26,
+      "file": "5000032.json"
+    },
+    {
+      "id": "5000033",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 25,
+      "file": "5000033.json"
+    },
+    {
+      "id": "5000034",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.7,
+      "clue_count": 28,
+      "file": "5000034.json"
+    },
+    {
+      "id": "4000026",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 5.6,
+      "clue_count": 26,
+      "file": "4000026.json"
+    },
+    {
+      "id": "3000024",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.5,
+      "clue_count": 29,
+      "file": "3000024.json"
+    },
+    {
+      "id": "5000035",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 25,
+      "file": "5000035.json"
+    },
+    {
+      "id": "4000027",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 29,
+      "file": "4000027.json"
+    },
+    {
+      "id": "4000028",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 29,
+      "file": "4000028.json"
+    },
+    {
+      "id": "3000025",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 28,
+      "file": "3000025.json"
+    },
+    {
+      "id": "4000029",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 29,
+      "file": "4000029.json"
+    },
+    {
+      "id": "4000030",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 5.6,
+      "clue_count": 26,
+      "file": "4000030.json"
+    },
+    {
+      "id": "4000031",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 30,
+      "file": "4000031.json"
+    },
+    {
+      "id": "4000032",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 30,
+      "file": "4000032.json"
+    },
+    {
+      "id": "5000036",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 27,
+      "file": "5000036.json"
+    },
+    {
+      "id": "4000033",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 5.6,
+      "clue_count": 30,
+      "file": "4000033.json"
+    },
+    {
+      "id": "5000037",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 8.3,
+      "clue_count": 27,
+      "file": "5000037.json"
+    },
+    {
+      "id": "4000034",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 26,
+      "file": "4000034.json"
+    },
+    {
+      "id": "5000038",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.2,
+      "clue_count": 30,
+      "file": "5000038.json"
+    },
+    {
+      "id": "4000035",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 25,
+      "file": "4000035.json"
+    },
+    {
+      "id": "3000026",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.4,
+      "clue_count": 30,
+      "file": "3000026.json"
+    },
+    {
+      "id": "3000027",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 25,
+      "file": "3000027.json"
+    },
+    {
+      "id": "4000036",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 25,
+      "file": "4000036.json"
+    },
+    {
+      "id": "5000039",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.2,
+      "clue_count": 28,
+      "file": "5000039.json"
+    },
+    {
+      "id": "4000037",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 28,
+      "file": "4000037.json"
+    },
+    {
+      "id": "3000028",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 28,
+      "file": "3000028.json"
+    },
+    {
+      "id": "4000038",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 30,
+      "file": "4000038.json"
+    },
+    {
+      "id": "4000039",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 29,
+      "file": "4000039.json"
+    },
+    {
+      "id": "5000040",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 8.4,
+      "clue_count": 26,
+      "file": "5000040.json"
+    },
+    {
+      "id": "3000029",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 29,
+      "file": "3000029.json"
+    },
+    {
+      "id": "4000040",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 5.6,
+      "clue_count": 24,
+      "file": "4000040.json"
+    },
+    {
+      "id": "5000041",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 25,
+      "file": "5000041.json"
+    },
+    {
+      "id": "4000041",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 5.6,
+      "clue_count": 35,
+      "file": "4000041.json"
+    },
+    {
+      "id": "5000042",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 29,
+      "file": "5000042.json"
+    },
+    {
+      "id": "4000042",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 30,
+      "file": "4000042.json"
+    },
+    {
+      "id": "3000030",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.6,
+      "clue_count": 31,
+      "file": "3000030.json"
+    },
+    {
+      "id": "3000031",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.5,
+      "clue_count": 30,
+      "file": "3000031.json"
+    },
+    {
+      "id": "4000043",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 27,
+      "file": "4000043.json"
+    },
+    {
+      "id": "5000043",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 8.5,
+      "clue_count": 24,
+      "file": "5000043.json"
+    },
+    {
+      "id": "3000032",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.4,
+      "clue_count": 28,
+      "file": "3000032.json"
+    },
+    {
+      "id": "5000044",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.2,
+      "clue_count": 26,
+      "file": "5000044.json"
+    },
+    {
+      "id": "5000045",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 26,
+      "file": "5000045.json"
+    },
+    {
+      "id": "5000046",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.2,
+      "clue_count": 24,
+      "file": "5000046.json"
+    },
+    {
+      "id": "5000047",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 29,
+      "file": "5000047.json"
+    },
+    {
+      "id": "4000044",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 27,
+      "file": "4000044.json"
+    },
+    {
+      "id": "3000033",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 29,
+      "file": "3000033.json"
+    },
+    {
+      "id": "4000045",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 28,
+      "file": "4000045.json"
+    },
+    {
+      "id": "4000046",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 28,
+      "file": "4000046.json"
+    },
+    {
+      "id": "3000034",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.5,
+      "clue_count": 29,
+      "file": "3000034.json"
+    },
+    {
+      "id": "4000047",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 30,
+      "file": "4000047.json"
+    },
+    {
+      "id": "4000048",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 5.6,
+      "clue_count": 32,
+      "file": "4000048.json"
+    },
+    {
+      "id": "3000035",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 28,
+      "file": "3000035.json"
+    },
+    {
+      "id": "4000049",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.7,
+      "clue_count": 28,
+      "file": "4000049.json"
+    },
+    {
+      "id": "4000050",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.8,
+      "clue_count": 30,
+      "file": "4000050.json"
+    },
+    {
+      "id": "5000048",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 28,
+      "file": "5000048.json"
+    },
+    {
+      "id": "3000036",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 27,
+      "file": "3000036.json"
+    },
+    {
+      "id": "5000049",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 30,
+      "file": "5000049.json"
+    },
+    {
+      "id": "4000051",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 25,
+      "file": "4000051.json"
+    },
+    {
+      "id": "4000052",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 5.6,
+      "clue_count": 29,
+      "file": "4000052.json"
+    },
+    {
+      "id": "3000037",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 28,
+      "file": "3000037.json"
+    },
+    {
+      "id": "5000050",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.3,
+      "clue_count": 24,
+      "file": "5000050.json"
+    },
+    {
+      "id": "3000038",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 3.6,
+      "clue_count": 26,
+      "file": "3000038.json"
+    },
+    {
+      "id": "4000053",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.7,
+      "clue_count": 29,
+      "file": "4000053.json"
+    },
+    {
+      "id": "5000051",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 30,
+      "file": "5000051.json"
+    },
+    {
+      "id": "5000052",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.2,
+      "clue_count": 28,
+      "file": "5000052.json"
+    },
+    {
+      "id": "5000053",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 30,
+      "file": "5000053.json"
+    },
+    {
+      "id": "3000039",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.5,
+      "clue_count": 27,
+      "file": "3000039.json"
+    },
+    {
+      "id": "3000040",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 26,
+      "file": "3000040.json"
+    },
+    {
+      "id": "3000041",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 33,
+      "file": "3000041.json"
+    },
+    {
+      "id": "4000054",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 31,
+      "file": "4000054.json"
+    },
+    {
+      "id": "3000042",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 29,
+      "file": "3000042.json"
+    },
+    {
+      "id": "3000043",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.5,
+      "clue_count": 30,
+      "file": "3000043.json"
+    },
+    {
+      "id": "5000054",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 28,
+      "file": "5000054.json"
+    },
+    {
+      "id": "3000044",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.5,
+      "clue_count": 28,
+      "file": "3000044.json"
+    },
+    {
+      "id": "3000045",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.5,
+      "clue_count": 28,
+      "file": "3000045.json"
+    },
+    {
+      "id": "5000055",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 30,
+      "file": "5000055.json"
+    },
+    {
+      "id": "4000055",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 29,
+      "file": "4000055.json"
+    },
+    {
+      "id": "4000056",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 31,
+      "file": "4000056.json"
+    },
+    {
+      "id": "5000056",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.2,
+      "clue_count": 29,
+      "file": "5000056.json"
+    },
+    {
+      "id": "5000057",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 25,
+      "file": "5000057.json"
+    },
+    {
+      "id": "5000058",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 8.3,
+      "clue_count": 26,
+      "file": "5000058.json"
+    },
+    {
+      "id": "3000046",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.5,
+      "clue_count": 29,
+      "file": "3000046.json"
+    },
+    {
+      "id": "5000059",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 24,
+      "file": "5000059.json"
+    },
+    {
+      "id": "5000060",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.2,
+      "clue_count": 25,
+      "file": "5000060.json"
+    },
+    {
+      "id": "4000057",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 28,
+      "file": "4000057.json"
+    },
+    {
+      "id": "5000061",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 30,
+      "file": "5000061.json"
+    },
+    {
+      "id": "4000058",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 5.6,
+      "clue_count": 29,
+      "file": "4000058.json"
+    },
+    {
+      "id": "4000059",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 25,
+      "file": "4000059.json"
+    },
+    {
+      "id": "3000047",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 30,
+      "file": "3000047.json"
+    },
+    {
+      "id": "5000062",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.3,
+      "clue_count": 28,
+      "file": "5000062.json"
+    },
+    {
+      "id": "4000060",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 30,
+      "file": "4000060.json"
+    },
+    {
+      "id": "4000061",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 5.6,
+      "clue_count": 28,
+      "file": "4000061.json"
+    },
+    {
+      "id": "3000048",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 32,
+      "file": "3000048.json"
+    },
+    {
+      "id": "5000063",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.2,
+      "clue_count": 25,
+      "file": "5000063.json"
+    },
+    {
+      "id": "4000062",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 29,
+      "file": "4000062.json"
+    },
+    {
+      "id": "3000049",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.5,
+      "clue_count": 25,
+      "file": "3000049.json"
+    },
+    {
+      "id": "3000050",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.5,
+      "clue_count": 31,
+      "file": "3000050.json"
+    },
+    {
+      "id": "4000063",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.7,
+      "clue_count": 25,
+      "file": "4000063.json"
+    },
+    {
+      "id": "3000051",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 29,
+      "file": "3000051.json"
+    },
+    {
+      "id": "5000064",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 28,
+      "file": "5000064.json"
+    },
+    {
+      "id": "5000065",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 32,
+      "file": "5000065.json"
+    },
+    {
+      "id": "4000064",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.7,
+      "clue_count": 28,
+      "file": "4000064.json"
+    },
+    {
+      "id": "4000065",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 28,
+      "file": "4000065.json"
+    },
+    {
+      "id": "4000066",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 29,
+      "file": "4000066.json"
+    },
+    {
+      "id": "5000066",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.2,
+      "clue_count": 26,
+      "file": "5000066.json"
+    },
+    {
+      "id": "4000067",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.8,
+      "clue_count": 28,
+      "file": "4000067.json"
+    },
+    {
+      "id": "5000067",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 30,
+      "file": "5000067.json"
+    },
+    {
+      "id": "4000068",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 25,
+      "file": "4000068.json"
+    },
+    {
+      "id": "4000069",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 5.6,
+      "clue_count": 33,
+      "file": "4000069.json"
+    },
+    {
+      "id": "4000070",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 28,
+      "file": "4000070.json"
+    },
+    {
+      "id": "4000071",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 30,
+      "file": "4000071.json"
+    },
+    {
+      "id": "3000052",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 31,
+      "file": "3000052.json"
+    },
+    {
+      "id": "5000068",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 8.3,
+      "clue_count": 26,
+      "file": "5000068.json"
+    },
+    {
+      "id": "4000072",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 23,
+      "file": "4000072.json"
+    },
+    {
+      "id": "3000053",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.5,
+      "clue_count": 30,
+      "file": "3000053.json"
+    },
+    {
+      "id": "3000054",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 25,
+      "file": "3000054.json"
+    },
+    {
+      "id": "3000055",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.4,
+      "clue_count": 30,
+      "file": "3000055.json"
+    },
+    {
+      "id": "3000056",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 30,
+      "file": "3000056.json"
+    },
+    {
+      "id": "4000073",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 30,
+      "file": "4000073.json"
+    },
+    {
+      "id": "3000057",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.4,
+      "clue_count": 28,
+      "file": "3000057.json"
+    },
+    {
+      "id": "3000058",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 29,
+      "file": "3000058.json"
+    },
+    {
+      "id": "4000074",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 29,
+      "file": "4000074.json"
+    },
+    {
+      "id": "4000075",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 5.6,
+      "clue_count": 30,
+      "file": "4000075.json"
+    },
+    {
+      "id": "5000069",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.2,
+      "clue_count": 29,
+      "file": "5000069.json"
+    },
+    {
+      "id": "5000070",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.2,
+      "clue_count": 28,
+      "file": "5000070.json"
+    },
+    {
+      "id": "4000076",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 29,
+      "file": "4000076.json"
+    },
+    {
+      "id": "5000071",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.2,
+      "clue_count": 28,
+      "file": "5000071.json"
+    },
+    {
+      "id": "4000077",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 29,
+      "file": "4000077.json"
+    },
+    {
+      "id": "4000078",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 35,
+      "file": "4000078.json"
+    },
+    {
+      "id": "5000072",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.3,
+      "clue_count": 27,
+      "file": "5000072.json"
+    },
+    {
+      "id": "5000073",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.3,
+      "clue_count": 24,
+      "file": "5000073.json"
+    },
+    {
+      "id": "4000079",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 5.6,
+      "clue_count": 28,
+      "file": "4000079.json"
+    },
+    {
+      "id": "5000074",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 8.3,
+      "clue_count": 25,
+      "file": "5000074.json"
+    },
+    {
+      "id": "5000075",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 26,
+      "file": "5000075.json"
+    },
+    {
+      "id": "5000076",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.2,
+      "clue_count": 29,
+      "file": "5000076.json"
+    },
+    {
+      "id": "4000080",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.5,
+      "clue_count": 31,
+      "file": "4000080.json"
+    },
+    {
+      "id": "5000077",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.2,
+      "clue_count": 29,
+      "file": "5000077.json"
+    },
+    {
+      "id": "5000078",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.2,
+      "clue_count": 29,
+      "file": "5000078.json"
+    },
+    {
+      "id": "5000079",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 30,
+      "file": "5000079.json"
+    },
+    {
+      "id": "3000059",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.5,
+      "clue_count": 29,
+      "file": "3000059.json"
+    },
+    {
+      "id": "4000081",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 5.6,
+      "clue_count": 35,
+      "file": "4000081.json"
+    },
+    {
+      "id": "5000080",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 28,
+      "file": "5000080.json"
+    },
+    {
+      "id": "5000081",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 28,
+      "file": "5000081.json"
+    },
+    {
+      "id": "4000082",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 25,
+      "file": "4000082.json"
+    },
+    {
+      "id": "4000083",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 32,
+      "file": "4000083.json"
+    },
+    {
+      "id": "3000060",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 28,
+      "file": "3000060.json"
+    },
+    {
+      "id": "5000082",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.2,
+      "clue_count": 24,
+      "file": "5000082.json"
+    },
+    {
+      "id": "5000083",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.3,
+      "clue_count": 26,
+      "file": "5000083.json"
+    },
+    {
+      "id": "3000061",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 24,
+      "file": "3000061.json"
+    },
+    {
+      "id": "3000062",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 25,
+      "file": "3000062.json"
+    },
+    {
+      "id": "4000084",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 5.6,
+      "clue_count": 33,
+      "file": "4000084.json"
+    },
+    {
+      "id": "5000084",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 26,
+      "file": "5000084.json"
+    },
+    {
+      "id": "3000063",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.0,
+      "clue_count": 23,
+      "file": "3000063.json"
+    },
+    {
+      "id": "5000085",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 27,
+      "file": "5000085.json"
+    },
+    {
+      "id": "4000085",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 29,
+      "file": "4000085.json"
+    },
+    {
+      "id": "4000086",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 31,
+      "file": "4000086.json"
+    },
+    {
+      "id": "5000086",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.0,
+      "clue_count": 25,
+      "file": "5000086.json"
+    },
+    {
+      "id": "3000064",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 31,
+      "file": "3000064.json"
+    },
+    {
+      "id": "5000087",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 30,
+      "file": "5000087.json"
+    },
+    {
+      "id": "3000065",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 28,
+      "file": "3000065.json"
+    },
+    {
+      "id": "3000066",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 28,
+      "file": "3000066.json"
+    },
+    {
+      "id": "3000067",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.5,
+      "clue_count": 27,
+      "file": "3000067.json"
+    },
+    {
+      "id": "4000087",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.9,
+      "clue_count": 28,
+      "file": "4000087.json"
+    },
+    {
+      "id": "5000088",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.2,
+      "clue_count": 26,
+      "file": "5000088.json"
+    },
+    {
+      "id": "3000068",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.5,
+      "clue_count": 29,
+      "file": "3000068.json"
+    },
+    {
+      "id": "4000088",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 25,
+      "file": "4000088.json"
+    },
+    {
+      "id": "4000089",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 33,
+      "file": "4000089.json"
+    },
+    {
+      "id": "5000089",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 29,
+      "file": "5000089.json"
+    },
+    {
+      "id": "5000090",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.0,
+      "clue_count": 23,
+      "file": "5000090.json"
+    },
+    {
+      "id": "3000069",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 31,
+      "file": "3000069.json"
+    },
+    {
+      "id": "4000090",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 29,
+      "file": "4000090.json"
+    },
+    {
+      "id": "5000091",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 29,
+      "file": "5000091.json"
+    },
+    {
+      "id": "4000091",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 35,
+      "file": "4000091.json"
+    },
+    {
+      "id": "3000070",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 28,
+      "file": "3000070.json"
+    },
+    {
+      "id": "4000092",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 5.6,
+      "clue_count": 29,
+      "file": "4000092.json"
+    },
+    {
+      "id": "5000092",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.2,
+      "clue_count": 27,
+      "file": "5000092.json"
+    },
+    {
+      "id": "3000071",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 24,
+      "file": "3000071.json"
+    },
+    {
+      "id": "3000072",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 29,
+      "file": "3000072.json"
+    },
+    {
+      "id": "3000073",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.4,
+      "clue_count": 34,
+      "file": "3000073.json"
+    },
+    {
+      "id": "5000093",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.2,
+      "clue_count": 28,
+      "file": "5000093.json"
+    },
+    {
+      "id": "5000094",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 30,
+      "file": "5000094.json"
+    },
+    {
+      "id": "4000093",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 28,
+      "file": "4000093.json"
+    },
+    {
+      "id": "4000094",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.8,
+      "clue_count": 30,
+      "file": "4000094.json"
+    },
+    {
+      "id": "4000095",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 28,
+      "file": "4000095.json"
+    },
+    {
+      "id": "4000096",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 29,
+      "file": "4000096.json"
+    },
+    {
+      "id": "3000074",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.5,
+      "clue_count": 33,
+      "file": "3000074.json"
+    },
+    {
+      "id": "5000095",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.8,
+      "clue_count": 31,
+      "file": "5000095.json"
+    },
+    {
+      "id": "4000097",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 30,
+      "file": "4000097.json"
+    },
+    {
+      "id": "4000098",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 5.7,
+      "clue_count": 29,
+      "file": "4000098.json"
+    },
+    {
+      "id": "4000099",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 24,
+      "file": "4000099.json"
+    },
+    {
+      "id": "3000075",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 31,
+      "file": "3000075.json"
+    },
+    {
+      "id": "4000100",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.5,
+      "clue_count": 31,
+      "file": "4000100.json"
+    },
+    {
+      "id": "5000096",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 28,
+      "file": "5000096.json"
+    },
+    {
+      "id": "3000076",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 33,
+      "file": "3000076.json"
+    },
+    {
+      "id": "5000097",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 29,
+      "file": "5000097.json"
+    },
+    {
+      "id": "5000098",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.2,
+      "clue_count": 27,
+      "file": "5000098.json"
+    },
+    {
+      "id": "5000099",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 30,
+      "file": "5000099.json"
+    },
+    {
+      "id": "5000100",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.2,
+      "clue_count": 28,
+      "file": "5000100.json"
+    },
+    {
+      "id": "3000077",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 3.6,
+      "clue_count": 26,
+      "file": "3000077.json"
+    },
+    {
+      "id": "3000078",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 30,
+      "file": "3000078.json"
+    },
+    {
+      "id": "3000079",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 33,
+      "file": "3000079.json"
+    },
+    {
+      "id": "3000080",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.5,
+      "clue_count": 32,
+      "file": "3000080.json"
+    },
+    {
+      "id": "3000081",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 32,
+      "file": "3000081.json"
+    },
+    {
+      "id": "3000082",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 29,
+      "file": "3000082.json"
+    },
+    {
+      "id": "3000083",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.5,
+      "clue_count": 32,
+      "file": "3000083.json"
+    },
+    {
+      "id": "3000084",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 31,
+      "file": "3000084.json"
+    },
+    {
+      "id": "3000085",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 29,
+      "file": "3000085.json"
+    },
+    {
+      "id": "3000086",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.5,
+      "clue_count": 30,
+      "file": "3000086.json"
+    },
+    {
+      "id": "3000087",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 34,
+      "file": "3000087.json"
+    },
+    {
+      "id": "3000088",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 29,
+      "file": "3000088.json"
+    },
+    {
+      "id": "3000089",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 29,
+      "file": "3000089.json"
+    },
+    {
+      "id": "3000090",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 29,
+      "file": "3000090.json"
+    },
+    {
+      "id": "3000091",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 29,
+      "file": "3000091.json"
+    },
+    {
+      "id": "3000092",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 32,
+      "file": "3000092.json"
+    },
+    {
+      "id": "3000093",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 33,
+      "file": "3000093.json"
+    },
+    {
+      "id": "3000094",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 29,
+      "file": "3000094.json"
+    },
+    {
+      "id": "3000095",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 32,
+      "file": "3000095.json"
+    },
+    {
+      "id": "3000096",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.4,
+      "clue_count": 34,
+      "file": "3000096.json"
+    },
+    {
+      "id": "3000097",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 30,
+      "file": "3000097.json"
+    },
+    {
+      "id": "3000098",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 28,
+      "file": "3000098.json"
+    },
+    {
+      "id": "3000099",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.5,
+      "clue_count": 31,
+      "file": "3000099.json"
+    },
+    {
+      "id": "3000100",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 29,
+      "file": "3000100.json"
+    },
+    {
+      "id": "5000101",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 25,
+      "file": "5000101.json"
+    },
+    {
+      "id": "2000101",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 24,
+      "file": "2000101.json"
+    },
+    {
+      "id": "5000102",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 27,
+      "file": "5000102.json"
+    },
+    {
+      "id": "2000102",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 26,
+      "file": "2000102.json"
+    },
+    {
+      "id": "2000103",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.6,
+      "clue_count": 24,
+      "file": "2000103.json"
+    },
+    {
+      "id": "2000104",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 37,
+      "file": "2000104.json"
+    },
+    {
+      "id": "2000105",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 28,
+      "file": "2000105.json"
+    },
+    {
+      "id": "2000106",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 29,
+      "file": "2000106.json"
+    },
+    {
+      "id": "2000107",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.6,
+      "clue_count": 29,
+      "file": "2000107.json"
+    },
+    {
+      "id": "2000108",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.8,
+      "clue_count": 31,
+      "file": "2000108.json"
+    },
+    {
+      "id": "4000101",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 5.6,
+      "clue_count": 33,
+      "file": "4000101.json"
+    },
+    {
+      "id": "2000109",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 31,
+      "file": "2000109.json"
+    },
+    {
+      "id": "2000110",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 3.0,
+      "clue_count": 28,
+      "file": "2000110.json"
+    },
+    {
+      "id": "4000102",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 28,
+      "file": "4000102.json"
+    },
+    {
+      "id": "2000111",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.3,
+      "clue_count": 28,
+      "file": "2000111.json"
+    },
+    {
+      "id": "5000103",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 31,
+      "file": "5000103.json"
+    },
+    {
+      "id": "2000112",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 31,
+      "file": "2000112.json"
+    },
+    {
+      "id": "3000101",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 29,
+      "file": "3000101.json"
+    },
+    {
+      "id": "2000113",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 28,
+      "file": "2000113.json"
+    },
+    {
+      "id": "2000114",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 30,
+      "file": "2000114.json"
+    },
+    {
+      "id": "4000103",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 31,
+      "file": "4000103.json"
+    },
+    {
+      "id": "4000104",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 5.6,
+      "clue_count": 33,
+      "file": "4000104.json"
+    },
+    {
+      "id": "3000102",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 31,
+      "file": "3000102.json"
+    },
+    {
+      "id": "2000115",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.5,
+      "clue_count": 31,
+      "file": "2000115.json"
+    },
+    {
+      "id": "3000103",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 28,
+      "file": "3000103.json"
+    },
+    {
+      "id": "2000116",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 30,
+      "file": "2000116.json"
+    },
+    {
+      "id": "2000117",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 30,
+      "file": "2000117.json"
+    },
+    {
+      "id": "5000104",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 31,
+      "file": "5000104.json"
+    },
+    {
+      "id": "2000118",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 29,
+      "file": "2000118.json"
+    },
+    {
+      "id": "5000105",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 33,
+      "file": "5000105.json"
+    },
+    {
+      "id": "4000105",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 5.6,
+      "clue_count": 28,
+      "file": "4000105.json"
+    },
+    {
+      "id": "2000119",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 30,
+      "file": "2000119.json"
+    },
+    {
+      "id": "5000106",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.2,
+      "clue_count": 29,
+      "file": "5000106.json"
+    },
+    {
+      "id": "2000120",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 33,
+      "file": "2000120.json"
+    },
+    {
+      "id": "4000106",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 28,
+      "file": "4000106.json"
+    },
+    {
+      "id": "2000121",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 29,
+      "file": "2000121.json"
+    },
+    {
+      "id": "5000107",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 29,
+      "file": "5000107.json"
+    },
+    {
+      "id": "2000122",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 28,
+      "file": "2000122.json"
+    },
+    {
+      "id": "2000123",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 28,
+      "file": "2000123.json"
+    },
+    {
+      "id": "4000107",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 5.6,
+      "clue_count": 29,
+      "file": "4000107.json"
+    },
+    {
+      "id": "2000124",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 32,
+      "file": "2000124.json"
+    },
+    {
+      "id": "4000108",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.5,
+      "clue_count": 32,
+      "file": "4000108.json"
+    },
+    {
+      "id": "4000109",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 29,
+      "file": "4000109.json"
+    },
+    {
+      "id": "4000110",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 28,
+      "file": "4000110.json"
+    },
+    {
+      "id": "5000108",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 31,
+      "file": "5000108.json"
+    },
+    {
+      "id": "2000125",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 29,
+      "file": "2000125.json"
+    },
+    {
+      "id": "4000111",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 29,
+      "file": "4000111.json"
+    },
+    {
+      "id": "2000126",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 30,
+      "file": "2000126.json"
+    },
+    {
+      "id": "4000112",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 28,
+      "file": "4000112.json"
+    },
+    {
+      "id": "2000127",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 28,
+      "file": "2000127.json"
+    },
+    {
+      "id": "3000104",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.5,
+      "clue_count": 29,
+      "file": "3000104.json"
+    },
+    {
+      "id": "2000128",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.3,
+      "clue_count": 31,
+      "file": "2000128.json"
+    },
+    {
+      "id": "2000129",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 3.4,
+      "clue_count": 30,
+      "file": "2000129.json"
+    },
+    {
+      "id": "2000130",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 30,
+      "file": "2000130.json"
+    },
+    {
+      "id": "2000131",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 33,
+      "file": "2000131.json"
+    },
+    {
+      "id": "2000132",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 29,
+      "file": "2000132.json"
+    },
+    {
+      "id": "2000133",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 3.0,
+      "clue_count": 31,
+      "file": "2000133.json"
+    },
+    {
+      "id": "2000134",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 26,
+      "file": "2000134.json"
+    },
+    {
+      "id": "2000135",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 28,
+      "file": "2000135.json"
+    },
+    {
+      "id": "2000136",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 25,
+      "file": "2000136.json"
+    },
+    {
+      "id": "2000137",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 34,
+      "file": "2000137.json"
+    },
+    {
+      "id": "2000138",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.6,
+      "clue_count": 29,
+      "file": "2000138.json"
+    },
+    {
+      "id": "2000139",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.6,
+      "clue_count": 29,
+      "file": "2000139.json"
+    },
+    {
+      "id": "2000140",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 25,
+      "file": "2000140.json"
+    },
+    {
+      "id": "2000141",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 31,
+      "file": "2000141.json"
+    },
+    {
+      "id": "2000142",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 33,
+      "file": "2000142.json"
+    },
+    {
+      "id": "2000143",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 33,
+      "file": "2000143.json"
+    },
+    {
+      "id": "4000113",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 5.6,
+      "clue_count": 24,
+      "file": "4000113.json"
+    },
+    {
+      "id": "2000144",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 32,
+      "file": "2000144.json"
+    },
+    {
+      "id": "5000109",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 24,
+      "file": "5000109.json"
+    },
+    {
+      "id": "2000145",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 28,
+      "file": "2000145.json"
+    },
+    {
+      "id": "2000146",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 30,
+      "file": "2000146.json"
+    },
+    {
+      "id": "2000147",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 29,
+      "file": "2000147.json"
+    },
+    {
+      "id": "2000148",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 24,
+      "file": "2000148.json"
+    },
+    {
+      "id": "2000149",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 28,
+      "file": "2000149.json"
+    },
+    {
+      "id": "2000150",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 28,
+      "file": "2000150.json"
+    },
+    {
+      "id": "2000151",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 25,
+      "file": "2000151.json"
+    },
+    {
+      "id": "2000152",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 28,
+      "file": "2000152.json"
+    },
+    {
+      "id": "2000153",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.8,
+      "clue_count": 27,
+      "file": "2000153.json"
+    },
+    {
+      "id": "2000154",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 31,
+      "file": "2000154.json"
+    },
+    {
+      "id": "2000155",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.3,
+      "clue_count": 30,
+      "file": "2000155.json"
+    },
+    {
+      "id": "5000110",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 22,
+      "file": "5000110.json"
+    },
+    {
+      "id": "2000156",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 28,
+      "file": "2000156.json"
+    },
+    {
+      "id": "2000157",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 3.4,
+      "clue_count": 23,
+      "file": "2000157.json"
+    },
+    {
+      "id": "2000158",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 29,
+      "file": "2000158.json"
+    },
+    {
+      "id": "3000105",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 31,
+      "file": "3000105.json"
+    },
+    {
+      "id": "2000159",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 31,
+      "file": "2000159.json"
+    },
+    {
+      "id": "4000114",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 27,
+      "file": "4000114.json"
+    },
+    {
+      "id": "4000115",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 5.6,
+      "clue_count": 25,
+      "file": "4000115.json"
+    },
+    {
+      "id": "5000111",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 8.3,
+      "clue_count": 24,
+      "file": "5000111.json"
+    },
+    {
+      "id": "2000160",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 28,
+      "file": "2000160.json"
+    },
+    {
+      "id": "2000161",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 3.4,
+      "clue_count": 28,
+      "file": "2000161.json"
+    },
+    {
+      "id": "2000162",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 29,
+      "file": "2000162.json"
+    },
+    {
+      "id": "2000163",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 28,
+      "file": "2000163.json"
+    },
+    {
+      "id": "2000164",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.6,
+      "clue_count": 28,
+      "file": "2000164.json"
+    },
+    {
+      "id": "2000165",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 25,
+      "file": "2000165.json"
+    },
+    {
+      "id": "2000166",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 32,
+      "file": "2000166.json"
+    },
+    {
+      "id": "2000167",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 28,
+      "file": "2000167.json"
+    },
+    {
+      "id": "2000168",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 30,
+      "file": "2000168.json"
+    },
+    {
+      "id": "5000112",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.2,
+      "clue_count": 30,
+      "file": "5000112.json"
+    },
+    {
+      "id": "2000169",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.8,
+      "clue_count": 28,
+      "file": "2000169.json"
+    },
+    {
+      "id": "2000170",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.5,
+      "clue_count": 24,
+      "file": "2000170.json"
+    },
+    {
+      "id": "2000171",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 30,
+      "file": "2000171.json"
+    },
+    {
+      "id": "2000172",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.3,
+      "clue_count": 28,
+      "file": "2000172.json"
+    },
+    {
+      "id": "2000173",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 34,
+      "file": "2000173.json"
+    },
+    {
+      "id": "2000174",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 3.0,
+      "clue_count": 28,
+      "file": "2000174.json"
+    },
+    {
+      "id": "5000113",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.2,
+      "clue_count": 27,
+      "file": "5000113.json"
+    },
+    {
+      "id": "4000116",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 5.6,
+      "clue_count": 30,
+      "file": "4000116.json"
+    },
+    {
+      "id": "2000175",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 36,
+      "file": "2000175.json"
+    },
+    {
+      "id": "2000176",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.6,
+      "clue_count": 31,
+      "file": "2000176.json"
+    },
+    {
+      "id": "2000177",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.5,
+      "clue_count": 28,
+      "file": "2000177.json"
+    },
+    {
+      "id": "4000117",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 27,
+      "file": "4000117.json"
+    },
+    {
+      "id": "2000178",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 28,
+      "file": "2000178.json"
+    },
+    {
+      "id": "3000106",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 24,
+      "file": "3000106.json"
+    },
+    {
+      "id": "2000179",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 29,
+      "file": "2000179.json"
+    },
+    {
+      "id": "2000180",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 24,
+      "file": "2000180.json"
+    },
+    {
+      "id": "4000118",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 27,
+      "file": "4000118.json"
+    },
+    {
+      "id": "2000181",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 31,
+      "file": "2000181.json"
+    },
+    {
+      "id": "2000182",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 30,
+      "file": "2000182.json"
+    },
+    {
+      "id": "2000183",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.3,
+      "clue_count": 25,
+      "file": "2000183.json"
+    },
+    {
+      "id": "2000184",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 25,
+      "file": "2000184.json"
+    },
+    {
+      "id": "2000185",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 35,
+      "file": "2000185.json"
+    },
+    {
+      "id": "2000186",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.6,
+      "clue_count": 29,
+      "file": "2000186.json"
+    },
+    {
+      "id": "2000187",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 29,
+      "file": "2000187.json"
+    },
+    {
+      "id": "2000188",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 34,
+      "file": "2000188.json"
+    },
+    {
+      "id": "2000189",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.5,
+      "clue_count": 29,
+      "file": "2000189.json"
+    },
+    {
+      "id": "2000190",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 29,
+      "file": "2000190.json"
+    },
+    {
+      "id": "4000119",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 26,
+      "file": "4000119.json"
+    },
+    {
+      "id": "2000191",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 30,
+      "file": "2000191.json"
+    },
+    {
+      "id": "4000120",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 27,
+      "file": "4000120.json"
+    },
+    {
+      "id": "2000192",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 31,
+      "file": "2000192.json"
+    },
+    {
+      "id": "2000193",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 29,
+      "file": "2000193.json"
+    },
+    {
+      "id": "2000194",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.6,
+      "clue_count": 31,
+      "file": "2000194.json"
+    },
+    {
+      "id": "2000195",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 29,
+      "file": "2000195.json"
+    },
+    {
+      "id": "2000196",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 33,
+      "file": "2000196.json"
+    },
+    {
+      "id": "2000197",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 25,
+      "file": "2000197.json"
+    },
+    {
+      "id": "2000198",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 30,
+      "file": "2000198.json"
+    },
+    {
+      "id": "5000114",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.2,
+      "clue_count": 26,
+      "file": "5000114.json"
+    },
+    {
+      "id": "5000115",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 25,
+      "file": "5000115.json"
+    },
+    {
+      "id": "3000107",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.5,
+      "clue_count": 27,
+      "file": "3000107.json"
+    },
+    {
+      "id": "5000116",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 8.9,
+      "clue_count": 25,
+      "file": "5000116.json"
+    },
+    {
+      "id": "2000199",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 33,
+      "file": "2000199.json"
+    },
+    {
+      "id": "2000200",
+      "difficulty": 2,
+      "difficulty_name": "休闲",
+      "ser": 2.0,
+      "clue_count": 30,
+      "file": "2000200.json"
+    },
+    {
+      "id": "3000108",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.4,
+      "clue_count": 27,
+      "file": "3000108.json"
+    },
+    {
+      "id": "4000121",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 33,
+      "file": "4000121.json"
+    },
+    {
+      "id": "5000117",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 25,
+      "file": "5000117.json"
+    },
+    {
+      "id": "4000122",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 28,
+      "file": "4000122.json"
+    },
+    {
+      "id": "4000123",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.5,
+      "clue_count": 28,
+      "file": "4000123.json"
+    },
+    {
+      "id": "4000124",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.8,
+      "clue_count": 28,
+      "file": "4000124.json"
+    },
+    {
+      "id": "4000125",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 29,
+      "file": "4000125.json"
+    },
+    {
+      "id": "4000126",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 25,
+      "file": "4000126.json"
+    },
+    {
+      "id": "3000109",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.6,
+      "clue_count": 25,
+      "file": "3000109.json"
+    },
+    {
+      "id": "5000118",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.2,
+      "clue_count": 29,
+      "file": "5000118.json"
+    },
+    {
+      "id": "4000127",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 28,
+      "file": "4000127.json"
+    },
+    {
+      "id": "5000119",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 33,
+      "file": "5000119.json"
+    },
+    {
+      "id": "4000128",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 31,
+      "file": "4000128.json"
+    },
+    {
+      "id": "4000129",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 28,
+      "file": "4000129.json"
+    },
+    {
+      "id": "5000120",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 30,
+      "file": "5000120.json"
+    },
+    {
+      "id": "5000121",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 36,
+      "file": "5000121.json"
+    },
+    {
+      "id": "5000122",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 30,
+      "file": "5000122.json"
+    },
+    {
+      "id": "3000110",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.5,
+      "clue_count": 29,
+      "file": "3000110.json"
+    },
+    {
+      "id": "4000130",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 26,
+      "file": "4000130.json"
+    },
+    {
+      "id": "3000111",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 26,
+      "file": "3000111.json"
+    },
+    {
+      "id": "4000131",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 30,
+      "file": "4000131.json"
+    },
+    {
+      "id": "4000132",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 5.6,
+      "clue_count": 30,
+      "file": "4000132.json"
+    },
+    {
+      "id": "4000133",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.9,
+      "clue_count": 31,
+      "file": "4000133.json"
+    },
+    {
+      "id": "3000112",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.5,
+      "clue_count": 28,
+      "file": "3000112.json"
+    },
+    {
+      "id": "4000134",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 29,
+      "file": "4000134.json"
+    },
+    {
+      "id": "3000113",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 28,
+      "file": "3000113.json"
+    },
+    {
+      "id": "4000135",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.7,
+      "clue_count": 24,
+      "file": "4000135.json"
+    },
+    {
+      "id": "5000123",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.2,
+      "clue_count": 28,
+      "file": "5000123.json"
+    },
+    {
+      "id": "5000124",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 28,
+      "file": "5000124.json"
+    },
+    {
+      "id": "5000125",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.2,
+      "clue_count": 25,
+      "file": "5000125.json"
+    },
+    {
+      "id": "4000136",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 27,
+      "file": "4000136.json"
+    },
+    {
+      "id": "4000137",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 29,
+      "file": "4000137.json"
+    },
+    {
+      "id": "5000126",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 9.0,
+      "clue_count": 28,
+      "file": "5000126.json"
+    },
+    {
+      "id": "4000138",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 5.6,
+      "clue_count": 29,
+      "file": "4000138.json"
+    },
+    {
+      "id": "5000127",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 31,
+      "file": "5000127.json"
+    },
+    {
+      "id": "4000139",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 28,
+      "file": "4000139.json"
+    },
+    {
+      "id": "4000140",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 28,
+      "file": "4000140.json"
+    },
+    {
+      "id": "4000141",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 5.6,
+      "clue_count": 33,
+      "file": "4000141.json"
+    },
+    {
+      "id": "4000142",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 29,
+      "file": "4000142.json"
+    },
+    {
+      "id": "4000143",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 25,
+      "file": "4000143.json"
+    },
+    {
+      "id": "4000144",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 25,
+      "file": "4000144.json"
+    },
+    {
+      "id": "5000128",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.2,
+      "clue_count": 25,
+      "file": "5000128.json"
+    },
+    {
+      "id": "3000114",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 24,
+      "file": "3000114.json"
+    },
+    {
+      "id": "4000145",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 5.6,
+      "clue_count": 26,
+      "file": "4000145.json"
+    },
+    {
+      "id": "4000146",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 26,
+      "file": "4000146.json"
+    },
+    {
+      "id": "5000129",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 8.3,
+      "clue_count": 31,
+      "file": "5000129.json"
+    },
+    {
+      "id": "4000147",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 5.6,
+      "clue_count": 28,
+      "file": "4000147.json"
+    },
+    {
+      "id": "5000130",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 28,
+      "file": "5000130.json"
+    },
+    {
+      "id": "4000148",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 30,
+      "file": "4000148.json"
+    },
+    {
+      "id": "3000115",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 27,
+      "file": "3000115.json"
+    },
+    {
+      "id": "4000149",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 25,
+      "file": "4000149.json"
+    },
+    {
+      "id": "4000150",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 5.6,
+      "clue_count": 31,
+      "file": "4000150.json"
+    },
+    {
+      "id": "5000131",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.2,
+      "clue_count": 28,
+      "file": "5000131.json"
+    },
+    {
+      "id": "5000132",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 26,
+      "file": "5000132.json"
+    },
+    {
+      "id": "4000151",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 30,
+      "file": "4000151.json"
+    },
+    {
+      "id": "5000133",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 29,
+      "file": "5000133.json"
+    },
+    {
+      "id": "4000152",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 30,
+      "file": "4000152.json"
+    },
+    {
+      "id": "5000134",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 25,
+      "file": "5000134.json"
+    },
+    {
+      "id": "5000135",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 27,
+      "file": "5000135.json"
+    },
+    {
+      "id": "5000136",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 28,
+      "file": "5000136.json"
+    },
+    {
+      "id": "5000137",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 25,
+      "file": "5000137.json"
+    },
+    {
+      "id": "5000138",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.2,
+      "clue_count": 31,
+      "file": "5000138.json"
+    },
+    {
+      "id": "3000116",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 27,
+      "file": "3000116.json"
+    },
+    {
+      "id": "5000139",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 28,
+      "file": "5000139.json"
+    },
+    {
+      "id": "5000140",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.2,
+      "clue_count": 28,
+      "file": "5000140.json"
+    },
+    {
+      "id": "5000141",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.2,
+      "clue_count": 28,
+      "file": "5000141.json"
+    },
+    {
+      "id": "5000142",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.3,
+      "clue_count": 30,
+      "file": "5000142.json"
+    },
+    {
+      "id": "5000143",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.2,
+      "clue_count": 25,
+      "file": "5000143.json"
+    },
+    {
+      "id": "4000153",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 5.2,
+      "clue_count": 26,
+      "file": "4000153.json"
+    },
+    {
+      "id": "5000144",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 29,
+      "file": "5000144.json"
+    },
+    {
+      "id": "4000154",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.5,
+      "clue_count": 34,
+      "file": "4000154.json"
+    },
+    {
+      "id": "4000155",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 31,
+      "file": "4000155.json"
+    },
+    {
+      "id": "5000145",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 29,
+      "file": "5000145.json"
+    },
+    {
+      "id": "5000146",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 26,
+      "file": "5000146.json"
+    },
+    {
+      "id": "3000117",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 26,
+      "file": "3000117.json"
+    },
+    {
+      "id": "4000156",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 5.6,
+      "clue_count": 29,
+      "file": "4000156.json"
+    },
+    {
+      "id": "5000147",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.0,
+      "clue_count": 27,
+      "file": "5000147.json"
+    },
+    {
+      "id": "4000157",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 26,
+      "file": "4000157.json"
+    },
+    {
+      "id": "5000148",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 30,
+      "file": "5000148.json"
+    },
+    {
+      "id": "5000149",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.2,
+      "clue_count": 28,
+      "file": "5000149.json"
+    },
+    {
+      "id": "5000150",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.2,
+      "clue_count": 29,
+      "file": "5000150.json"
+    },
+    {
+      "id": "5000151",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.2,
+      "clue_count": 25,
+      "file": "5000151.json"
+    },
+    {
+      "id": "5000152",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.2,
+      "clue_count": 26,
+      "file": "5000152.json"
+    },
+    {
+      "id": "5000153",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 8.3,
+      "clue_count": 29,
+      "file": "5000153.json"
+    },
+    {
+      "id": "5000154",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 25,
+      "file": "5000154.json"
+    },
+    {
+      "id": "5000155",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.2,
+      "clue_count": 27,
+      "file": "5000155.json"
+    },
+    {
+      "id": "5000156",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 29,
+      "file": "5000156.json"
+    },
+    {
+      "id": "4000158",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 30,
+      "file": "4000158.json"
+    },
+    {
+      "id": "4000159",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 27,
+      "file": "4000159.json"
+    },
+    {
+      "id": "3000118",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 26,
+      "file": "3000118.json"
+    },
+    {
+      "id": "3000119",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 32,
+      "file": "3000119.json"
+    },
+    {
+      "id": "4000160",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 32,
+      "file": "4000160.json"
+    },
+    {
+      "id": "5000157",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 25,
+      "file": "5000157.json"
+    },
+    {
+      "id": "4000161",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 31,
+      "file": "4000161.json"
+    },
+    {
+      "id": "3000120",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 29,
+      "file": "3000120.json"
+    },
+    {
+      "id": "3000121",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 35,
+      "file": "3000121.json"
+    },
+    {
+      "id": "5000158",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 26,
+      "file": "5000158.json"
+    },
+    {
+      "id": "3000122",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.4,
+      "clue_count": 29,
+      "file": "3000122.json"
+    },
+    {
+      "id": "4000162",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 5.6,
+      "clue_count": 25,
+      "file": "4000162.json"
+    },
+    {
+      "id": "4000163",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 5.0,
+      "clue_count": 31,
+      "file": "4000163.json"
+    },
+    {
+      "id": "4000164",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 25,
+      "file": "4000164.json"
+    },
+    {
+      "id": "5000159",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 27,
+      "file": "5000159.json"
+    },
+    {
+      "id": "5000160",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.2,
+      "clue_count": 29,
+      "file": "5000160.json"
+    },
+    {
+      "id": "3000123",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 24,
+      "file": "3000123.json"
+    },
+    {
+      "id": "3000124",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 28,
+      "file": "3000124.json"
+    },
+    {
+      "id": "5000161",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.2,
+      "clue_count": 30,
+      "file": "5000161.json"
+    },
+    {
+      "id": "3000125",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 28,
+      "file": "3000125.json"
+    },
+    {
+      "id": "4000165",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 28,
+      "file": "4000165.json"
+    },
+    {
+      "id": "4000166",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 5.6,
+      "clue_count": 27,
+      "file": "4000166.json"
+    },
+    {
+      "id": "4000167",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 30,
+      "file": "4000167.json"
+    },
+    {
+      "id": "3000126",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 32,
+      "file": "3000126.json"
+    },
+    {
+      "id": "4000168",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 5.6,
+      "clue_count": 28,
+      "file": "4000168.json"
+    },
+    {
+      "id": "4000169",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 5.6,
+      "clue_count": 28,
+      "file": "4000169.json"
+    },
+    {
+      "id": "4000170",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 30,
+      "file": "4000170.json"
+    },
+    {
+      "id": "5000162",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 36,
+      "file": "5000162.json"
+    },
+    {
+      "id": "3000127",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 31,
+      "file": "3000127.json"
+    },
+    {
+      "id": "3000128",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.5,
+      "clue_count": 28,
+      "file": "3000128.json"
+    },
+    {
+      "id": "5000163",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.0,
+      "clue_count": 28,
+      "file": "5000163.json"
+    },
+    {
+      "id": "5000164",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.2,
+      "clue_count": 25,
+      "file": "5000164.json"
+    },
+    {
+      "id": "5000165",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 31,
+      "file": "5000165.json"
+    },
+    {
+      "id": "4000171",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.7,
+      "clue_count": 29,
+      "file": "4000171.json"
+    },
+    {
+      "id": "4000172",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 30,
+      "file": "4000172.json"
+    },
+    {
+      "id": "5000166",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.0,
+      "clue_count": 29,
+      "file": "5000166.json"
+    },
+    {
+      "id": "4000173",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.7,
+      "clue_count": 30,
+      "file": "4000173.json"
+    },
+    {
+      "id": "4000174",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 32,
+      "file": "4000174.json"
+    },
+    {
+      "id": "4000175",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 29,
+      "file": "4000175.json"
+    },
+    {
+      "id": "4000176",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 29,
+      "file": "4000176.json"
+    },
+    {
+      "id": "5000167",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.2,
+      "clue_count": 26,
+      "file": "5000167.json"
+    },
+    {
+      "id": "4000177",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 33,
+      "file": "4000177.json"
+    },
+    {
+      "id": "3000129",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 35,
+      "file": "3000129.json"
+    },
+    {
+      "id": "4000178",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 26,
+      "file": "4000178.json"
+    },
+    {
+      "id": "4000179",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 28,
+      "file": "4000179.json"
+    },
+    {
+      "id": "4000180",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 29,
+      "file": "4000180.json"
+    },
+    {
+      "id": "4000181",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 5.6,
+      "clue_count": 25,
+      "file": "4000181.json"
+    },
+    {
+      "id": "4000182",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 32,
+      "file": "4000182.json"
+    },
+    {
+      "id": "3000130",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.5,
+      "clue_count": 29,
+      "file": "3000130.json"
+    },
+    {
+      "id": "5000168",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.3,
+      "clue_count": 27,
+      "file": "5000168.json"
+    },
+    {
+      "id": "3000131",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 24,
+      "file": "3000131.json"
+    },
+    {
+      "id": "5000169",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 26,
+      "file": "5000169.json"
+    },
+    {
+      "id": "4000183",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 30,
+      "file": "4000183.json"
+    },
+    {
+      "id": "5000170",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.3,
+      "clue_count": 31,
+      "file": "5000170.json"
+    },
+    {
+      "id": "4000184",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 29,
+      "file": "4000184.json"
+    },
+    {
+      "id": "3000132",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 24,
+      "file": "3000132.json"
+    },
+    {
+      "id": "5000171",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.2,
+      "clue_count": 29,
+      "file": "5000171.json"
+    },
+    {
+      "id": "4000185",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 28,
+      "file": "4000185.json"
+    },
+    {
+      "id": "4000186",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.8,
+      "clue_count": 26,
+      "file": "4000186.json"
+    },
+    {
+      "id": "5000172",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.2,
+      "clue_count": 28,
+      "file": "5000172.json"
+    },
+    {
+      "id": "5000173",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 28,
+      "file": "5000173.json"
+    },
+    {
+      "id": "4000187",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 29,
+      "file": "4000187.json"
+    },
+    {
+      "id": "5000174",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 24,
+      "file": "5000174.json"
+    },
+    {
+      "id": "4000188",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 30,
+      "file": "4000188.json"
+    },
+    {
+      "id": "5000175",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 31,
+      "file": "5000175.json"
+    },
+    {
+      "id": "4000189",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 32,
+      "file": "4000189.json"
+    },
+    {
+      "id": "5000176",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.2,
+      "clue_count": 24,
+      "file": "5000176.json"
+    },
+    {
+      "id": "3000133",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 30,
+      "file": "3000133.json"
+    },
+    {
+      "id": "5000177",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 28,
+      "file": "5000177.json"
+    },
+    {
+      "id": "4000190",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 29,
+      "file": "4000190.json"
+    },
+    {
+      "id": "4000191",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 29,
+      "file": "4000191.json"
+    },
+    {
+      "id": "4000192",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 27,
+      "file": "4000192.json"
+    },
+    {
+      "id": "4000193",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 30,
+      "file": "4000193.json"
+    },
+    {
+      "id": "3000134",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.5,
+      "clue_count": 25,
+      "file": "3000134.json"
+    },
+    {
+      "id": "4000194",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 5.6,
+      "clue_count": 25,
+      "file": "4000194.json"
+    },
+    {
+      "id": "5000178",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 30,
+      "file": "5000178.json"
+    },
+    {
+      "id": "3000135",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 28,
+      "file": "3000135.json"
+    },
+    {
+      "id": "3000136",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 31,
+      "file": "3000136.json"
+    },
+    {
+      "id": "5000179",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 29,
+      "file": "5000179.json"
+    },
+    {
+      "id": "4000195",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 5.7,
+      "clue_count": 25,
+      "file": "4000195.json"
+    },
+    {
+      "id": "5000180",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.2,
+      "clue_count": 25,
+      "file": "5000180.json"
+    },
+    {
+      "id": "5000181",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 31,
+      "file": "5000181.json"
+    },
+    {
+      "id": "3000137",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 31,
+      "file": "3000137.json"
+    },
+    {
+      "id": "5000182",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.2,
+      "clue_count": 24,
+      "file": "5000182.json"
+    },
+    {
+      "id": "4000196",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.7,
+      "clue_count": 30,
+      "file": "4000196.json"
+    },
+    {
+      "id": "3000138",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 28,
+      "file": "3000138.json"
+    },
+    {
+      "id": "5000183",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.2,
+      "clue_count": 25,
+      "file": "5000183.json"
+    },
+    {
+      "id": "5000184",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 8.4,
+      "clue_count": 24,
+      "file": "5000184.json"
+    },
+    {
+      "id": "5000185",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 26,
+      "file": "5000185.json"
+    },
+    {
+      "id": "4000197",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 28,
+      "file": "4000197.json"
+    },
+    {
+      "id": "5000186",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 24,
+      "file": "5000186.json"
+    },
+    {
+      "id": "5000187",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.2,
+      "clue_count": 26,
+      "file": "5000187.json"
+    },
+    {
+      "id": "4000198",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 6.6,
+      "clue_count": 27,
+      "file": "4000198.json"
+    },
+    {
+      "id": "4000199",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 5.6,
+      "clue_count": 31,
+      "file": "4000199.json"
+    },
+    {
+      "id": "5000188",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 32,
+      "file": "5000188.json"
+    },
+    {
+      "id": "5000189",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 29,
+      "file": "5000189.json"
+    },
+    {
+      "id": "4000200",
+      "difficulty": 4,
+      "difficulty_name": "挑战",
+      "ser": 5.6,
+      "clue_count": 28,
+      "file": "4000200.json"
+    },
+    {
+      "id": "5000190",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 27,
+      "file": "5000190.json"
+    },
+    {
+      "id": "3000139",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 33,
+      "file": "3000139.json"
+    },
+    {
+      "id": "3000140",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.5,
+      "clue_count": 29,
+      "file": "3000140.json"
+    },
+    {
+      "id": "5000191",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 26,
+      "file": "5000191.json"
+    },
+    {
+      "id": "3000141",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.4,
+      "clue_count": 28,
+      "file": "3000141.json"
+    },
+    {
+      "id": "3000142",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 31,
+      "file": "3000142.json"
+    },
+    {
+      "id": "5000192",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 25,
+      "file": "5000192.json"
+    },
+    {
+      "id": "3000143",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 27,
+      "file": "3000143.json"
+    },
+    {
+      "id": "5000193",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 28,
+      "file": "5000193.json"
+    },
+    {
+      "id": "3000144",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 35,
+      "file": "3000144.json"
+    },
+    {
+      "id": "3000145",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 32,
+      "file": "3000145.json"
+    },
+    {
+      "id": "5000194",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 8.4,
+      "clue_count": 28,
+      "file": "5000194.json"
+    },
+    {
+      "id": "3000146",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 29,
+      "file": "3000146.json"
+    },
+    {
+      "id": "5000195",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.2,
+      "clue_count": 26,
+      "file": "5000195.json"
+    },
+    {
+      "id": "3000147",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.5,
+      "clue_count": 35,
+      "file": "3000147.json"
+    },
+    {
+      "id": "3000148",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 28,
+      "file": "3000148.json"
+    },
+    {
+      "id": "3000149",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 28,
+      "file": "3000149.json"
+    },
+    {
+      "id": "5000196",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.1,
+      "clue_count": 32,
+      "file": "5000196.json"
+    },
+    {
+      "id": "5000197",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 8.3,
+      "clue_count": 27,
+      "file": "5000197.json"
+    },
+    {
+      "id": "5000198",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.2,
+      "clue_count": 31,
+      "file": "5000198.json"
+    },
+    {
+      "id": "5000199",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.2,
+      "clue_count": 27,
+      "file": "5000199.json"
+    },
+    {
+      "id": "3000150",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 31,
+      "file": "3000150.json"
+    },
+    {
+      "id": "5000200",
+      "difficulty": 5,
+      "difficulty_name": "大师",
+      "ser": 7.2,
+      "clue_count": 30,
+      "file": "5000200.json"
+    },
+    {
+      "id": "3000151",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 25,
+      "file": "3000151.json"
+    },
+    {
+      "id": "3000152",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 28,
+      "file": "3000152.json"
+    },
+    {
+      "id": "3000153",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 28,
+      "file": "3000153.json"
+    },
+    {
+      "id": "3000154",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 28,
+      "file": "3000154.json"
+    },
+    {
+      "id": "3000155",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 32,
+      "file": "3000155.json"
+    },
+    {
+      "id": "3000156",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.5,
+      "clue_count": 33,
+      "file": "3000156.json"
+    },
+    {
+      "id": "3000157",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 34,
+      "file": "3000157.json"
+    },
+    {
+      "id": "3000158",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.5,
+      "clue_count": 33,
+      "file": "3000158.json"
+    },
+    {
+      "id": "3000159",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 29,
+      "file": "3000159.json"
+    },
+    {
+      "id": "3000160",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 28,
+      "file": "3000160.json"
+    },
+    {
+      "id": "3000161",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 28,
+      "file": "3000161.json"
+    },
+    {
+      "id": "3000162",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.5,
+      "clue_count": 31,
+      "file": "3000162.json"
+    },
+    {
+      "id": "3000163",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 29,
+      "file": "3000163.json"
+    },
+    {
+      "id": "3000164",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 33,
+      "file": "3000164.json"
+    },
+    {
+      "id": "3000165",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.5,
+      "clue_count": 29,
+      "file": "3000165.json"
+    },
+    {
+      "id": "3000166",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.5,
+      "clue_count": 28,
+      "file": "3000166.json"
+    },
+    {
+      "id": "3000167",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 29,
+      "file": "3000167.json"
+    },
+    {
+      "id": "3000168",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 29,
+      "file": "3000168.json"
+    },
+    {
+      "id": "3000169",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 29,
+      "file": "3000169.json"
+    },
+    {
+      "id": "3000170",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 28,
+      "file": "3000170.json"
+    },
+    {
+      "id": "3000171",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 35,
+      "file": "3000171.json"
+    },
+    {
+      "id": "3000172",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 34,
+      "file": "3000172.json"
+    },
+    {
+      "id": "3000173",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 29,
+      "file": "3000173.json"
+    },
+    {
+      "id": "3000174",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 29,
+      "file": "3000174.json"
+    },
+    {
+      "id": "3000175",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 32,
+      "file": "3000175.json"
+    },
+    {
+      "id": "3000176",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.5,
+      "clue_count": 28,
+      "file": "3000176.json"
+    },
+    {
+      "id": "3000177",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.5,
+      "clue_count": 31,
+      "file": "3000177.json"
+    },
+    {
+      "id": "3000178",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 32,
+      "file": "3000178.json"
+    },
+    {
+      "id": "3000179",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 29,
+      "file": "3000179.json"
+    },
+    {
+      "id": "3000180",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.5,
+      "clue_count": 29,
+      "file": "3000180.json"
+    },
+    {
+      "id": "3000181",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 29,
+      "file": "3000181.json"
+    },
+    {
+      "id": "3000182",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.4,
+      "clue_count": 31,
+      "file": "3000182.json"
+    },
+    {
+      "id": "3000183",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 29,
+      "file": "3000183.json"
+    },
+    {
+      "id": "3000184",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 28,
+      "file": "3000184.json"
+    },
+    {
+      "id": "3000185",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 33,
+      "file": "3000185.json"
+    },
+    {
+      "id": "3000186",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.5,
+      "clue_count": 31,
+      "file": "3000186.json"
+    },
+    {
+      "id": "3000187",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.5,
+      "clue_count": 35,
+      "file": "3000187.json"
+    },
+    {
+      "id": "3000188",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 30,
+      "file": "3000188.json"
+    },
+    {
+      "id": "3000189",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 29,
+      "file": "3000189.json"
+    },
+    {
+      "id": "3000190",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.5,
+      "clue_count": 32,
+      "file": "3000190.json"
+    },
+    {
+      "id": "3000191",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 32,
+      "file": "3000191.json"
+    },
+    {
+      "id": "3000192",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.5,
+      "clue_count": 31,
+      "file": "3000192.json"
+    },
+    {
+      "id": "3000193",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 30,
+      "file": "3000193.json"
+    },
+    {
+      "id": "3000194",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 28,
+      "file": "3000194.json"
+    },
+    {
+      "id": "3000195",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 28,
+      "file": "3000195.json"
+    },
+    {
+      "id": "3000196",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 29,
+      "file": "3000196.json"
+    },
+    {
+      "id": "3000197",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 3.6,
+      "clue_count": 31,
+      "file": "3000197.json"
+    },
+    {
+      "id": "3000198",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.2,
+      "clue_count": 29,
+      "file": "3000198.json"
+    },
+    {
+      "id": "3000199",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.5,
+      "clue_count": 31,
+      "file": "3000199.json"
+    },
+    {
+      "id": "3000200",
+      "difficulty": 3,
+      "difficulty_name": "标准",
+      "ser": 4.5,
+      "clue_count": 30,
+      "file": "3000200.json"
+    },
+    {
+      "id": "1000001",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 52,
+      "file": "1000001.json"
+    },
+    {
+      "id": "1000002",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 45,
+      "file": "1000002.json"
+    },
+    {
+      "id": "1000003",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 46,
+      "file": "1000003.json"
+    },
+    {
+      "id": "1000004",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 45,
+      "file": "1000004.json"
+    },
+    {
+      "id": "1000005",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 44,
+      "file": "1000005.json"
+    },
+    {
+      "id": "1000006",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 47,
+      "file": "1000006.json"
+    },
+    {
+      "id": "1000007",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 43,
+      "file": "1000007.json"
+    },
+    {
+      "id": "1000008",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 45,
+      "file": "1000008.json"
+    },
+    {
+      "id": "1000009",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 52,
+      "file": "1000009.json"
+    },
+    {
+      "id": "1000010",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 38,
+      "file": "1000010.json"
+    },
+    {
+      "id": "1000011",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 49,
+      "file": "1000011.json"
+    },
+    {
+      "id": "1000012",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 43,
+      "file": "1000012.json"
+    },
+    {
+      "id": "1000013",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 39,
+      "file": "1000013.json"
+    },
+    {
+      "id": "1000014",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 44,
+      "file": "1000014.json"
+    },
+    {
+      "id": "1000015",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 50,
+      "file": "1000015.json"
+    },
+    {
+      "id": "1000016",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 51,
+      "file": "1000016.json"
+    },
+    {
+      "id": "1000017",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 50,
+      "file": "1000017.json"
+    },
+    {
+      "id": "1000018",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 44,
+      "file": "1000018.json"
+    },
+    {
+      "id": "1000019",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 51,
+      "file": "1000019.json"
+    },
+    {
+      "id": "1000020",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 47,
+      "file": "1000020.json"
+    },
+    {
+      "id": "1000021",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 43,
+      "file": "1000021.json"
+    },
+    {
+      "id": "1000022",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 40,
+      "file": "1000022.json"
+    },
+    {
+      "id": "1000023",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 41,
+      "file": "1000023.json"
+    },
+    {
+      "id": "1000024",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 52,
+      "file": "1000024.json"
+    },
+    {
+      "id": "1000025",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 51,
+      "file": "1000025.json"
+    },
+    {
+      "id": "1000026",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 43,
+      "file": "1000026.json"
+    },
+    {
+      "id": "1000027",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 51,
+      "file": "1000027.json"
+    },
+    {
+      "id": "1000028",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 46,
+      "file": "1000028.json"
+    },
+    {
+      "id": "1000029",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 50,
+      "file": "1000029.json"
+    },
+    {
+      "id": "1000030",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 41,
+      "file": "1000030.json"
+    },
+    {
+      "id": "1000031",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 49,
+      "file": "1000031.json"
+    },
+    {
+      "id": "1000032",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 43,
+      "file": "1000032.json"
+    },
+    {
+      "id": "1000033",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.5,
+      "clue_count": 40,
+      "file": "1000033.json"
+    },
+    {
+      "id": "1000034",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 49,
+      "file": "1000034.json"
+    },
+    {
+      "id": "1000035",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 50,
+      "file": "1000035.json"
+    },
+    {
+      "id": "1000036",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 45,
+      "file": "1000036.json"
+    },
+    {
+      "id": "1000037",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 41,
+      "file": "1000037.json"
+    },
+    {
+      "id": "1000038",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 46,
+      "file": "1000038.json"
+    },
+    {
+      "id": "1000039",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 44,
+      "file": "1000039.json"
+    },
+    {
+      "id": "1000040",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 46,
+      "file": "1000040.json"
+    },
+    {
+      "id": "1000041",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 44,
+      "file": "1000041.json"
+    },
+    {
+      "id": "1000042",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 43,
+      "file": "1000042.json"
+    },
+    {
+      "id": "1000043",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 45,
+      "file": "1000043.json"
+    },
+    {
+      "id": "1000044",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 43,
+      "file": "1000044.json"
+    },
+    {
+      "id": "1000045",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 51,
+      "file": "1000045.json"
+    },
+    {
+      "id": "1000046",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 45,
+      "file": "1000046.json"
+    },
+    {
+      "id": "1000047",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 42,
+      "file": "1000047.json"
+    },
+    {
+      "id": "1000048",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 40,
+      "file": "1000048.json"
+    },
+    {
+      "id": "1000049",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 43,
+      "file": "1000049.json"
+    },
+    {
+      "id": "1000050",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 49,
+      "file": "1000050.json"
+    },
+    {
+      "id": "1000051",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 51,
+      "file": "1000051.json"
+    },
+    {
+      "id": "1000052",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 39,
+      "file": "1000052.json"
+    },
+    {
+      "id": "1000053",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 38,
+      "file": "1000053.json"
+    },
+    {
+      "id": "1000054",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 43,
+      "file": "1000054.json"
+    },
+    {
+      "id": "1000055",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 39,
+      "file": "1000055.json"
+    },
+    {
+      "id": "1000056",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 38,
+      "file": "1000056.json"
+    },
+    {
+      "id": "1000057",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 43,
+      "file": "1000057.json"
+    },
+    {
+      "id": "1000058",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 43,
+      "file": "1000058.json"
+    },
+    {
+      "id": "1000059",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 49,
+      "file": "1000059.json"
+    },
+    {
+      "id": "1000060",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 41,
+      "file": "1000060.json"
+    },
+    {
+      "id": "1000061",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 46,
+      "file": "1000061.json"
+    },
+    {
+      "id": "1000062",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 40,
+      "file": "1000062.json"
+    },
+    {
+      "id": "1000063",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 41,
+      "file": "1000063.json"
+    },
+    {
+      "id": "1000064",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 40,
+      "file": "1000064.json"
+    },
+    {
+      "id": "1000065",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 51,
+      "file": "1000065.json"
+    },
+    {
+      "id": "1000066",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 46,
+      "file": "1000066.json"
+    },
+    {
+      "id": "1000067",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 42,
+      "file": "1000067.json"
+    },
+    {
+      "id": "1000068",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 49,
+      "file": "1000068.json"
+    },
+    {
+      "id": "1000069",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 51,
+      "file": "1000069.json"
+    },
+    {
+      "id": "1000070",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 48,
+      "file": "1000070.json"
+    },
+    {
+      "id": "1000071",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 44,
+      "file": "1000071.json"
+    },
+    {
+      "id": "1000072",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 43,
+      "file": "1000072.json"
+    },
+    {
+      "id": "1000073",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 48,
+      "file": "1000073.json"
+    },
+    {
+      "id": "1000074",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 40,
+      "file": "1000074.json"
+    },
+    {
+      "id": "1000075",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 50,
+      "file": "1000075.json"
+    },
+    {
+      "id": "1000076",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 52,
+      "file": "1000076.json"
+    },
+    {
+      "id": "1000077",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 45,
+      "file": "1000077.json"
+    },
+    {
+      "id": "1000078",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 40,
+      "file": "1000078.json"
+    },
+    {
+      "id": "1000079",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 49,
+      "file": "1000079.json"
+    },
+    {
+      "id": "1000080",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 49,
+      "file": "1000080.json"
+    },
+    {
+      "id": "1000081",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 41,
+      "file": "1000081.json"
+    },
+    {
+      "id": "1000082",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 52,
+      "file": "1000082.json"
+    },
+    {
+      "id": "1000083",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 45,
+      "file": "1000083.json"
+    },
+    {
+      "id": "1000084",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 50,
+      "file": "1000084.json"
+    },
+    {
+      "id": "1000085",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 41,
+      "file": "1000085.json"
+    },
+    {
+      "id": "1000086",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 44,
+      "file": "1000086.json"
+    },
+    {
+      "id": "1000087",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 38,
+      "file": "1000087.json"
+    },
+    {
+      "id": "1000088",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 38,
+      "file": "1000088.json"
+    },
+    {
+      "id": "1000089",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 45,
+      "file": "1000089.json"
+    },
+    {
+      "id": "1000090",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 47,
+      "file": "1000090.json"
+    },
+    {
+      "id": "1000091",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 46,
+      "file": "1000091.json"
+    },
+    {
+      "id": "1000092",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 52,
+      "file": "1000092.json"
+    },
+    {
+      "id": "1000093",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 52,
+      "file": "1000093.json"
+    },
+    {
+      "id": "1000094",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 52,
+      "file": "1000094.json"
+    },
+    {
+      "id": "1000095",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 51,
+      "file": "1000095.json"
+    },
+    {
+      "id": "1000096",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 46,
+      "file": "1000096.json"
+    },
+    {
+      "id": "1000097",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 44,
+      "file": "1000097.json"
+    },
+    {
+      "id": "1000098",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 51,
+      "file": "1000098.json"
+    },
+    {
+      "id": "1000099",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 39,
+      "file": "1000099.json"
+    },
+    {
+      "id": "1000100",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 48,
+      "file": "1000100.json"
+    },
+    {
+      "id": "1000101",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 51,
+      "file": "1000101.json"
+    },
+    {
+      "id": "1000102",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 44,
+      "file": "1000102.json"
+    },
+    {
+      "id": "1000103",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 50,
+      "file": "1000103.json"
+    },
+    {
+      "id": "1000104",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 47,
+      "file": "1000104.json"
+    },
+    {
+      "id": "1000105",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 48,
+      "file": "1000105.json"
+    },
+    {
+      "id": "1000106",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 46,
+      "file": "1000106.json"
+    },
+    {
+      "id": "1000107",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 46,
+      "file": "1000107.json"
+    },
+    {
+      "id": "1000108",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 51,
+      "file": "1000108.json"
+    },
+    {
+      "id": "1000109",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 42,
+      "file": "1000109.json"
+    },
+    {
+      "id": "1000110",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 49,
+      "file": "1000110.json"
+    },
+    {
+      "id": "1000111",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 41,
+      "file": "1000111.json"
+    },
+    {
+      "id": "1000112",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 51,
+      "file": "1000112.json"
+    },
+    {
+      "id": "1000113",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 46,
+      "file": "1000113.json"
+    },
+    {
+      "id": "1000114",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 41,
+      "file": "1000114.json"
+    },
+    {
+      "id": "1000115",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 41,
+      "file": "1000115.json"
+    },
+    {
+      "id": "1000116",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 40,
+      "file": "1000116.json"
+    },
+    {
+      "id": "1000117",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 44,
+      "file": "1000117.json"
+    },
+    {
+      "id": "1000118",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 50,
+      "file": "1000118.json"
+    },
+    {
+      "id": "1000119",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 52,
+      "file": "1000119.json"
+    },
+    {
+      "id": "1000120",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 52,
+      "file": "1000120.json"
+    },
+    {
+      "id": "1000121",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 45,
+      "file": "1000121.json"
+    },
+    {
+      "id": "1000122",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 38,
+      "file": "1000122.json"
+    },
+    {
+      "id": "1000123",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 39,
+      "file": "1000123.json"
+    },
+    {
+      "id": "1000124",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 41,
+      "file": "1000124.json"
+    },
+    {
+      "id": "1000125",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 50,
+      "file": "1000125.json"
+    },
+    {
+      "id": "1000126",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 45,
+      "file": "1000126.json"
+    },
+    {
+      "id": "1000127",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 46,
+      "file": "1000127.json"
+    },
+    {
+      "id": "1000128",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 47,
+      "file": "1000128.json"
+    },
+    {
+      "id": "1000129",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 51,
+      "file": "1000129.json"
+    },
+    {
+      "id": "1000130",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 40,
+      "file": "1000130.json"
+    },
+    {
+      "id": "1000131",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 39,
+      "file": "1000131.json"
+    },
+    {
+      "id": "1000132",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 39,
+      "file": "1000132.json"
+    },
+    {
+      "id": "1000133",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 41,
+      "file": "1000133.json"
+    },
+    {
+      "id": "1000134",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 47,
+      "file": "1000134.json"
+    },
+    {
+      "id": "1000135",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 52,
+      "file": "1000135.json"
+    },
+    {
+      "id": "1000136",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 49,
+      "file": "1000136.json"
+    },
+    {
+      "id": "1000137",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 50,
+      "file": "1000137.json"
+    },
+    {
+      "id": "1000138",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 39,
+      "file": "1000138.json"
+    },
+    {
+      "id": "1000139",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 39,
+      "file": "1000139.json"
+    },
+    {
+      "id": "1000140",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 38,
+      "file": "1000140.json"
+    },
+    {
+      "id": "1000141",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 43,
+      "file": "1000141.json"
+    },
+    {
+      "id": "1000142",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 44,
+      "file": "1000142.json"
+    },
+    {
+      "id": "1000143",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 42,
+      "file": "1000143.json"
+    },
+    {
+      "id": "1000144",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 46,
+      "file": "1000144.json"
+    },
+    {
+      "id": "1000145",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 38,
+      "file": "1000145.json"
+    },
+    {
+      "id": "1000146",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 51,
+      "file": "1000146.json"
+    },
+    {
+      "id": "1000147",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 38,
+      "file": "1000147.json"
+    },
+    {
+      "id": "1000148",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 45,
+      "file": "1000148.json"
+    },
+    {
+      "id": "1000149",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 47,
+      "file": "1000149.json"
+    },
+    {
+      "id": "1000150",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 41,
+      "file": "1000150.json"
+    },
+    {
+      "id": "1000151",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 40,
+      "file": "1000151.json"
+    },
+    {
+      "id": "1000152",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 40,
+      "file": "1000152.json"
+    },
+    {
+      "id": "1000153",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 40,
+      "file": "1000153.json"
+    },
+    {
+      "id": "1000154",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 52,
+      "file": "1000154.json"
+    },
+    {
+      "id": "1000155",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 47,
+      "file": "1000155.json"
+    },
+    {
+      "id": "1000156",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 52,
+      "file": "1000156.json"
+    },
+    {
+      "id": "1000157",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 47,
+      "file": "1000157.json"
+    },
+    {
+      "id": "1000158",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 41,
+      "file": "1000158.json"
+    },
+    {
+      "id": "1000159",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 41,
+      "file": "1000159.json"
+    },
+    {
+      "id": "1000160",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 44,
+      "file": "1000160.json"
+    },
+    {
+      "id": "1000161",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 47,
+      "file": "1000161.json"
+    },
+    {
+      "id": "1000162",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 45,
+      "file": "1000162.json"
+    },
+    {
+      "id": "1000163",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 41,
+      "file": "1000163.json"
+    },
+    {
+      "id": "1000164",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 52,
+      "file": "1000164.json"
+    },
+    {
+      "id": "1000165",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 48,
+      "file": "1000165.json"
+    },
+    {
+      "id": "1000166",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 50,
+      "file": "1000166.json"
+    },
+    {
+      "id": "1000167",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 52,
+      "file": "1000167.json"
+    },
+    {
+      "id": "1000168",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 50,
+      "file": "1000168.json"
+    },
+    {
+      "id": "1000169",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 50,
+      "file": "1000169.json"
+    },
+    {
+      "id": "1000170",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 42,
+      "file": "1000170.json"
+    },
+    {
+      "id": "1000171",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 39,
+      "file": "1000171.json"
+    },
+    {
+      "id": "1000172",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 47,
+      "file": "1000172.json"
+    },
+    {
+      "id": "1000173",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 52,
+      "file": "1000173.json"
+    },
+    {
+      "id": "1000174",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 52,
+      "file": "1000174.json"
+    },
+    {
+      "id": "1000175",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 41,
+      "file": "1000175.json"
+    },
+    {
+      "id": "1000176",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 41,
+      "file": "1000176.json"
+    },
+    {
+      "id": "1000177",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 49,
+      "file": "1000177.json"
+    },
+    {
+      "id": "1000178",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 43,
+      "file": "1000178.json"
+    },
+    {
+      "id": "1000179",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 48,
+      "file": "1000179.json"
+    },
+    {
+      "id": "1000180",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 43,
+      "file": "1000180.json"
+    },
+    {
+      "id": "1000181",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 47,
+      "file": "1000181.json"
+    },
+    {
+      "id": "1000182",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 39,
+      "file": "1000182.json"
+    },
+    {
+      "id": "1000183",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 42,
+      "file": "1000183.json"
+    },
+    {
+      "id": "1000184",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 50,
+      "file": "1000184.json"
+    },
+    {
+      "id": "1000185",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 47,
+      "file": "1000185.json"
+    },
+    {
+      "id": "1000186",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 38,
+      "file": "1000186.json"
+    },
+    {
+      "id": "1000187",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 46,
+      "file": "1000187.json"
+    },
+    {
+      "id": "1000188",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 42,
+      "file": "1000188.json"
+    },
+    {
+      "id": "1000189",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 49,
+      "file": "1000189.json"
+    },
+    {
+      "id": "1000190",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 42,
+      "file": "1000190.json"
+    },
+    {
+      "id": "1000191",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 49,
+      "file": "1000191.json"
+    },
+    {
+      "id": "1000192",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 39,
+      "file": "1000192.json"
+    },
+    {
+      "id": "1000193",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 51,
+      "file": "1000193.json"
+    },
+    {
+      "id": "1000194",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 52,
+      "file": "1000194.json"
+    },
+    {
+      "id": "1000195",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 47,
+      "file": "1000195.json"
+    },
+    {
+      "id": "1000196",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 41,
+      "file": "1000196.json"
+    },
+    {
+      "id": "1000197",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 39,
+      "file": "1000197.json"
+    },
+    {
+      "id": "1000198",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 38,
+      "file": "1000198.json"
+    },
+    {
+      "id": "1000199",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 46,
+      "file": "1000199.json"
+    },
+    {
+      "id": "1000200",
+      "difficulty": 1,
+      "difficulty_name": "轻松",
+      "ser": 1.2,
+      "clue_count": 47,
+      "file": "1000200.json"
+    }
+  ]
+}

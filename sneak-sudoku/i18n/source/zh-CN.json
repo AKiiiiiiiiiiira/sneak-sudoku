@@ -1,0 +1,2684 @@
+{
+  "_meta": {
+    "sourceLang": "zh-CN",
+    "generated": "2026-10-05 17:23:07",
+    "count": 308,
+    "note": "key = 中文原文；ns = 出现模块；src = 代码位置。由 tools/extract.py 生成，勿手改。"
+  },
+  "strings": {
+    "菜鸟⭐": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:1800",
+        "ui\\index.template.html:1522"
+      ]
+    },
+    "休闲⭐⭐": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:1800",
+        "ui\\index.template.html:1523"
+      ]
+    },
+    "标准⭐⭐⭐": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:1800",
+        "ui\\index.template.html:1524"
+      ]
+    },
+    "专家⭐⭐⭐⭐": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:1800",
+        "ui\\index.template.html:1525"
+      ]
+    },
+    "大师⭐⭐⭐⭐⭐": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:1800",
+        "ui\\index.template.html:1526"
+      ]
+    },
+    "躲边模式": {
+      "ns": [
+        "ui",
+        "menu"
+      ],
+      "src": [
+        "ui\\index.template.html:2079",
+        "ui\\index.template.html:3773",
+        "src-tauri\\src\\menu.rs:302",
+        "src-tauri\\src\\menu.rs:424"
+      ]
+    },
+    "潜行模式": {
+      "ns": [
+        "ui",
+        "menu"
+      ],
+      "src": [
+        "ui\\index.template.html:2079",
+        "ui\\index.template.html:3775",
+        "src-tauri\\src\\menu.rs:303",
+        "src-tauri\\src\\menu.rs:423"
+      ]
+    },
+    "左上": {
+      "ns": [
+        "ui",
+        "menu"
+      ],
+      "src": [
+        "ui\\index.template.html:2091",
+        "src-tauri\\src\\menu.rs:26"
+      ]
+    },
+    "上": {
+      "ns": [
+        "ui",
+        "menu"
+      ],
+      "src": [
+        "ui\\index.template.html:2091",
+        "src-tauri\\src\\menu.rs:27"
+      ]
+    },
+    "右上": {
+      "ns": [
+        "ui",
+        "menu"
+      ],
+      "src": [
+        "ui\\index.template.html:2091",
+        "src-tauri\\src\\menu.rs:28"
+      ]
+    },
+    "左中": {
+      "ns": [
+        "ui",
+        "menu"
+      ],
+      "src": [
+        "ui\\index.template.html:2092",
+        "src-tauri\\src\\menu.rs:29"
+      ]
+    },
+    "居中": {
+      "ns": [
+        "ui",
+        "menu"
+      ],
+      "src": [
+        "ui\\index.template.html:2092",
+        "src-tauri\\src\\menu.rs:30"
+      ]
+    },
+    "右中": {
+      "ns": [
+        "ui",
+        "menu"
+      ],
+      "src": [
+        "ui\\index.template.html:2092",
+        "src-tauri\\src\\menu.rs:31"
+      ]
+    },
+    "左下": {
+      "ns": [
+        "ui",
+        "menu"
+      ],
+      "src": [
+        "ui\\index.template.html:2093",
+        "src-tauri\\src\\menu.rs:32"
+      ]
+    },
+    "下": {
+      "ns": [
+        "ui",
+        "menu"
+      ],
+      "src": [
+        "ui\\index.template.html:2093",
+        "src-tauri\\src\\menu.rs:33"
+      ]
+    },
+    "右下": {
+      "ns": [
+        "ui",
+        "menu"
+      ],
+      "src": [
+        "ui\\index.template.html:2093",
+        "src-tauri\\src\\menu.rs:34"
+      ]
+    },
+    "经典": {
+      "ns": [
+        "ui",
+        "menu"
+      ],
+      "src": [
+        "ui\\index.template.html:2096",
+        "src-tauri\\src\\menu.rs:250"
+      ]
+    },
+    "午夜": {
+      "ns": [
+        "ui",
+        "menu"
+      ],
+      "src": [
+        "ui\\index.template.html:2096",
+        "src-tauri\\src\\menu.rs:250"
+      ]
+    },
+    "纸张": {
+      "ns": [
+        "ui",
+        "menu"
+      ],
+      "src": [
+        "ui\\index.template.html:2096",
+        "src-tauri\\src\\menu.rs:250"
+      ]
+    },
+    "玻璃": {
+      "ns": [
+        "ui",
+        "menu"
+      ],
+      "src": [
+        "ui\\index.template.html:2097",
+        "src-tauri\\src\\menu.rs:250"
+      ]
+    },
+    "办公1": {
+      "ns": [
+        "ui",
+        "menu"
+      ],
+      "src": [
+        "ui\\index.template.html:2097",
+        "src-tauri\\src\\menu.rs:250"
+      ]
+    },
+    "办公2": {
+      "ns": [
+        "ui",
+        "menu"
+      ],
+      "src": [
+        "ui\\index.template.html:2097",
+        "src-tauri\\src\\menu.rs:250"
+      ]
+    },
+    "办公3": {
+      "ns": [
+        "ui",
+        "menu"
+      ],
+      "src": [
+        "ui\\index.template.html:2097",
+        "src-tauri\\src\\menu.rs:250"
+      ]
+    },
+    "提示填入的格子已锁定：不能擦除，也不能改成答案或笔记": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:2180"
+      ]
+    },
+    "先选中一个格子": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:2182",
+        "ui\\index.template.html:2223",
+        "ui\\index.template.html:2227",
+        "ui\\index.template.html:2231"
+      ]
+    },
+    "这是预设数字，不能修改": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:2184"
+      ]
+    },
+    "没有可撤销的步骤": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:2251"
+      ]
+    },
+    "已撤销": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:2259"
+      ]
+    },
+    "没有可重做的步骤": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:2262"
+      ]
+    },
+    "已重做": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:2268"
+      ]
+    },
+    "提示已用完（每局": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:2274"
+      ]
+    },
+    "次）": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:2274"
+      ],
+      "frag": true
+    },
+    "没有需要提示的格子": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:2277"
+      ]
+    },
+    "已用提示（该格锁定），剩": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:2290"
+      ]
+    },
+    "次": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:2290",
+        "ui\\index.template.html:2648"
+      ]
+    },
+    "已恢复上次的局面（此局已完成）": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:2431"
+      ],
+      "frag": true
+    },
+    "已恢复上次的局面，计时继续": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:2431"
+      ]
+    },
+    "完成！": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:2470",
+        "ui\\index.template.html:1615"
+      ]
+    },
+    "🎉 已解锁「": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:2472",
+        "ui\\index.template.html:2485"
+      ]
+    },
+    "」！难度已自动切到这一档，下一局就是它。": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:2473"
+      ],
+      "frag": true
+    },
+    "下一局 ·": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:2476"
+      ],
+      "frag": true
+    },
+    "★ 新纪录": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:2478"
+      ]
+    },
+    "难度": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:2479"
+      ]
+    },
+    "）": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:2479",
+        "ui\\index.template.html:3687",
+        "ui\\index.template.html:5140"
+      ],
+      "frag": true
+    },
+    "题号": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:2480"
+      ]
+    },
+    "提示": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:2481"
+      ]
+    },
+    "未使用（纯净局）": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:2481"
+      ],
+      "frag": true
+    },
+    "用了": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:2481"
+      ]
+    },
+    "次（剩": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:2481"
+      ]
+    },
+    "次未用）": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:2481"
+      ],
+      "frag": true
+    },
+    "本档最佳": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:2482"
+      ]
+    },
+    "本档进度": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:2483"
+      ]
+    },
+    "（已是最高档）": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:2484"
+      ],
+      "frag": true
+    },
+    "」": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:2485",
+        "ui\\index.template.html:3679",
+        "ui\\index.template.html:3701"
+      ],
+      "frag": true
+    },
+    "（全难度已解锁）": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:2486"
+      ],
+      "frag": true
+    },
+    "（再": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:2487"
+      ]
+    },
+    "局解锁「": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:2487"
+      ]
+    },
+    "」）": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:2487"
+      ],
+      "frag": true
+    },
+    "初始化完成 · 已回到 菜鸟⭐ · 通关进度 / 最佳成绩 / 已通关记录 / 解锁码已清空（设置与主题保留）": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:2502"
+      ],
+      "frag": true
+    },
+    "提示：剩": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:2648"
+      ]
+    },
+    "（已用完）": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:2649"
+      ],
+      "frag": true
+    },
+    "，点一下随机补一个正确答案格": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:2649"
+      ],
+      "frag": true
+    },
+    "未解锁 · 还差": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:2747"
+      ]
+    },
+    "局解锁": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:2747"
+      ]
+    },
+    "外观": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:2835"
+      ]
+    },
+    "游戏辅助": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:2836"
+      ]
+    },
+    "窗口": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:2837"
+      ]
+    },
+    "隐藏与热键": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:2838"
+      ]
+    },
+    "计时与操作": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:2839"
+      ]
+    },
+    "主题": {
+      "ns": [
+        "ui",
+        "menu"
+      ],
+      "src": [
+        "ui\\index.template.html:2845",
+        "ui\\index.template.html:3855",
+        "src-tauri\\src\\menu.rs:361"
+      ]
+    },
+    "5 套配色，只换 CSS 变量不换规则": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:2845"
+      ]
+    },
+    "窗口大小": {
+      "ns": [
+        "ui",
+        "menu"
+      ],
+      "src": [
+        "ui\\index.template.html:2849",
+        "ui\\index.template.html:3854",
+        "src-tauri\\src\\menu.rs:291"
+      ]
+    },
+    "棋盘按可用宽高自适应，不用重开": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:2849"
+      ]
+    },
+    "菜单大小": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:2857"
+      ]
+    },
+    "顶1/顶2/底1/底2 四行所有控件的边框高度，16~40，默认 25": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:2858"
+      ]
+    },
+    "界面语言": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:2861"
+      ]
+    },
+    "切换后界面会重启一次以套用新语言": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:2861"
+      ]
+    },
+    "冲突红圈 / 红字": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:2867",
+        "ui\\index.template.html:3849"
+      ]
+    },
+    "同一行列宫出现重复数字时标红": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:2867"
+      ]
+    },
+    "候选数字牌": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:2869",
+        "ui\\index.template.html:3850"
+      ]
+    },
+    "选中某格时，可填数字正常显示、其余灰显": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:2869"
+      ]
+    },
+    "行列宫荧光": {
+      "ns": [
+        "ui",
+        "menu"
+      ],
+      "src": [
+        "ui\\index.template.html:2871",
+        "ui\\index.template.html:3851",
+        "src-tauri\\src\\menu.rs:367"
+      ]
+    },
+    "选中格所在行、列、宫淡底": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:2871"
+      ]
+    },
+    "数字牌剩余计数": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:2873"
+      ]
+    },
+    "关掉可给棋盘多留 25px 宽": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:2873"
+      ]
+    },
+    "粗宫线": {
+      "ns": [
+        "ui",
+        "menu"
+      ],
+      "src": [
+        "ui\\index.template.html:2875",
+        "src-tauri\\src\\menu.rs:369"
+      ]
+    },
+    "3×3 分界用 2px，其余 1px": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:2875"
+      ]
+    },
+    "笔记紧凑模式": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:2877"
+      ]
+    },
+    "笔记字号缩小，2×2 / 3×3 自适应": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:2877"
+      ]
+    },
+    "始终置顶": {
+      "ns": [
+        "ui",
+        "menu"
+      ],
+      "src": [
+        "ui\\index.template.html:2881",
+        "ui\\index.template.html:3858",
+        "src-tauri\\src\\menu.rs:292"
+      ]
+    },
+    "其他窗口盖上来时仍留在最前": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:2881"
+      ]
+    },
+    "窗口底色不透明度": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:2884"
+      ]
+    },
+    "30% ~ 100%，Win32 层；与「潜行模式透明度」相乘": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:2884"
+      ]
+    },
+    "淡入淡出时长": {
+      "ns": [
+        "ui",
+        "menu"
+      ],
+      "src": [
+        "ui\\index.template.html:2887",
+        "src-tauri\\src\\menu.rs:345"
+      ]
+    },
+    "进出棋盘之间过渡的毫秒数": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:2887"
+      ]
+    },
+    "窗口定位": {
+      "ns": [
+        "ui",
+        "menu"
+      ],
+      "src": [
+        "ui\\index.template.html:2889",
+        "src-tauri\\src\\menu.rs:293"
+      ]
+    },
+    "九宫格；拖动窗口不会自动记住新位置": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:2889"
+      ]
+    },
+    "启动时直接开窗": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:2892"
+      ]
+    },
+    "关掉则启动后只在托盘里待命": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:2892"
+      ]
+    },
+    "隐藏方式": {
+      "ns": [
+        "ui",
+        "menu"
+      ],
+      "src": [
+        "ui\\index.template.html:2896",
+        "ui\\index.template.html:3856",
+        "ui\\index.template.html:1541",
+        "src-tauri\\src\\menu.rs:300"
+      ]
+    },
+    "躲边 = 滑进屏幕边只留标签；潜行 = 原地变透明": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:2896"
+      ]
+    },
+    "潜行模式透明度": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:2899"
+      ]
+    },
+    "鼠标移出棋盘后棋盘变透明的程度，仅潜行模式有效": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:2899"
+      ]
+    },
+    "躲边模式显示游戏名": {
+      "ns": [
+        "ui",
+        "menu"
+      ],
+      "src": [
+        "ui\\index.template.html:2904",
+        "src-tauri\\src\\menu.rs:335"
+      ]
+    },
+    "贴边时露出的小标签上写「Sneak Sudoku 摸鱼数独」": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:2977"
+      ],
+      "frag": true
+    },
+    "标签露出宽度": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:2906"
+      ]
+    },
+    "标签厚度；默认 20 = 策划定的 100×20 标签的宽": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:2906"
+      ]
+    },
+    "滑进滑出动画时长": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:2909"
+      ]
+    },
+    "0 = 无动画直接到位；躲边模式建议 120~220": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:2909"
+      ]
+    },
+    "老板键": {
+      "ns": [
+        "ui",
+        "menu"
+      ],
+      "src": [
+        "ui\\index.template.html:2912",
+        "ui\\index.template.html:3562",
+        "ui\\index.template.html:3565",
+        "ui\\index.template.html:5142",
+        "ui\\index.template.html:5143",
+        "src-tauri\\src\\menu.rs:275"
+      ]
+    },
+    "全局热键，一键藏到任务栏/ 从任务栏恢复。被占用会自动降级": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:2912"
+      ]
+    },
+    "托盘 / 躲边期间停表": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:2917",
+        "ui\\index.template.html:5218"
+      ]
+    },
+    "默认关 → 一直走表（含切到别的程序）；打开后收进托盘或躲边滑出屏幕时停表": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:2918"
+      ]
+    },
+    "失焦暂停计时": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:2923"
+      ]
+    },
+    "已并入「托盘 / 躲边期间停表」，此处保留仅为兼容旧存档": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:2923"
+      ]
+    },
+    "方向键到边界折行": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:2925"
+      ]
+    },
+    "关掉则到边即停（默认）": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:2925"
+      ],
+      "frag": true
+    },
+    "已恢复全部设置为默认值": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:3305"
+      ]
+    },
+    "点击后按键": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:3373"
+      ]
+    },
+    "浏览器预览": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:3409",
+        "ui\\index.template.html:3430"
+      ]
+    },
+    "按下组合键…": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:3498"
+      ],
+      "frag": true
+    },
+    "这个按键不能当主键，请换一个（字母 / 数字 / F1~F24）": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:3545"
+      ],
+      "frag": true
+    },
+    "已被其它程序占用，降级为窗口内监听（切出去就失效）": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:3562"
+      ],
+      "frag": true
+    },
+    "被占用，实际生效的是": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:3565"
+      ]
+    },
+    "老板键 →": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:3567"
+      ],
+      "frag": true
+    },
+    "已复制种子号": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:3654"
+      ]
+    },
+    "复制失败，请手动选中复制：": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:3654"
+      ],
+      "frag": true
+    },
+    "请先填写种子号（纯数字）": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:3660"
+      ],
+      "frag": true
+    },
+    "★ 已解锁全部难度：菜鸟⭐ / 休闲⭐⭐ / 标准⭐⭐⭐ / 专家⭐⭐⭐⭐ / 大师⭐⭐⭐⭐⭐": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:3669"
+      ]
+    },
+    "题库里没有种子号 #": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:3676"
+      ]
+    },
+    "「": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:3678",
+        "ui\\index.template.html:3700",
+        "ui\\index.template.html:3714"
+      ],
+      "frag": true
+    },
+    "」尚未解锁 —— 还需通关「": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:3678",
+        "ui\\index.template.html:3700"
+      ],
+      "frag": true
+    },
+    "局": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:3679",
+        "ui\\index.template.html:3701"
+      ]
+    },
+    "已进入种子号 #": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:3687"
+      ]
+    },
+    "（": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:3687",
+        "ui\\index.template.html:3732",
+        "ui\\index.template.html:4123",
+        "ui\\index.template.html:5140"
+      ],
+      "frag": true
+    },
+    "题库为空，请检查 puzzles/ 目录": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:3708"
+      ]
+    },
+    "」已全部通关，此局为重玩 ·": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:3714"
+      ],
+      "frag": true
+    },
+    "新局开始 ·": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:3722"
+      ],
+      "frag": true
+    },
+    "已重开本局 #": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:3732"
+      ]
+    },
+    "，计时归零）": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:3732"
+      ],
+      "frag": true
+    },
+    "滑进屏幕边": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:3773"
+      ]
+    },
+    "原地变透明": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:3775"
+      ]
+    },
+    "无动画": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:3810"
+      ]
+    },
+    "撤销": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:3843",
+        "ui\\index.template.html:3904"
+      ]
+    },
+    "橡皮": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:3844",
+        "ui\\index.template.html:3903",
+        "ui\\index.template.html:4343"
+      ]
+    },
+    "提示一格": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:3845"
+      ]
+    },
+    "重开本局": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:3846"
+      ]
+    },
+    "躲边": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:3857",
+        "ui\\index.template.html:1545"
+      ]
+    },
+    "潜行": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:3857",
+        "ui\\index.template.html:1543"
+      ]
+    },
+    "🏆 最佳成绩和成就": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:3861"
+      ]
+    },
+    "指南": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:3862"
+      ]
+    },
+    "⚙ 设置": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:3863"
+      ]
+    },
+    "退出 Sneak Sudoku": {
+      "ns": [
+        "ui",
+        "menu"
+      ],
+      "src": [
+        "ui\\index.template.html:3864",
+        "src-tauri\\src\\menu.rs:427"
+      ]
+    },
+    "粘贴": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:3869"
+      ]
+    },
+    "全选": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:3870"
+      ]
+    },
+    "剪切": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:3871"
+      ]
+    },
+    "复制": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:3872"
+      ]
+    },
+    "清空": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:3874"
+      ]
+    },
+    "选中": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:3897",
+        "ui\\index.template.html:4331"
+      ]
+    },
+    "左击": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:3897",
+        "ui\\index.template.html:3901",
+        "ui\\index.template.html:4336"
+      ]
+    },
+    "棋盘": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:3897"
+      ]
+    },
+    "写答案": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:3901"
+      ]
+    },
+    "写笔记": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:3902"
+      ]
+    },
+    "右击": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:3902",
+        "ui\\index.template.html:3903",
+        "ui\\index.template.html:3904",
+        "ui\\index.template.html:4338"
+      ]
+    },
+    "菜单": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:3903",
+        "ui\\index.template.html:3904"
+      ]
+    },
+    "操作": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:3909"
+      ]
+    },
+    "鼠标": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:3910"
+      ]
+    },
+    "键盘": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:3911"
+      ]
+    },
+    "操作指南": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:3930"
+      ]
+    },
+    "（你）": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:3983"
+      ],
+      "frag": true
+    },
+    "窗口大小 →": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:4123"
+      ],
+      "frag": true
+    },
+    "px 宽）": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:4123"
+      ],
+      "frag": true
+    },
+    "隐藏方式 → 躲边：鼠标移出棋盘，棋盘滑进最近的屏幕边": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:4132"
+      ]
+    },
+    "隐藏方式 → 潜行：鼠标移出棋盘，棋盘原地变透明": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:4133"
+      ]
+    },
+    "潜行透明度 →": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:4144"
+      ],
+      "frag": true
+    },
+    "%（当前是躲边模式，这个值要先切到潜行才生效）": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:4144"
+      ],
+      "frag": true
+    },
+    "潜行模式：鼠标移出后棋盘剩": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:4146"
+      ]
+    },
+    "% 不透明度": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:4146"
+      ]
+    },
+    "窗口底色不透明度 →": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:4157"
+      ],
+      "frag": true
+    },
+    "主题 →": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:4167"
+      ],
+      "frag": true
+    },
+    "窗口定位 →": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:4173"
+      ],
+      "frag": true
+    },
+    "语言 →": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:4185"
+      ],
+      "frag": true
+    },
+    "淡入淡出 →": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:4190"
+      ],
+      "frag": true
+    },
+    "滑动动画 → 无动画，直接到位": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:4202"
+      ]
+    },
+    "滑动动画 →": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:4202"
+      ],
+      "frag": true
+    },
+    "已清空种子号（填号后按 ✓ 进入）": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:4247"
+      ],
+      "frag": true
+    },
+    "剪贴板是空的": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:4257"
+      ]
+    },
+    "已粘贴：": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:4259"
+      ],
+      "frag": true
+    },
+    "（按 ✓ 进入）": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:4259"
+      ],
+      "frag": true
+    },
+    "已剪切：": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:4271"
+      ],
+      "frag": true
+    },
+    "已复制：": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:4272"
+      ],
+      "frag": true
+    },
+    "复制失败，请手动选中复制": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:4272"
+      ]
+    },
+    "已通关": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:4309"
+      ]
+    },
+    "最佳成绩和成就": {
+      "ns": [
+        "ui",
+        "menu"
+      ],
+      "src": [
+        "ui\\index.template.html:4314",
+        "src-tauri\\src\\menu.rs:384"
+      ]
+    },
+    "题库共": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:4319"
+      ]
+    },
+    "题（5 档 ×": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:4319"
+      ]
+    },
+    "），已通关的题目不再随机出现。": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:4319"
+      ],
+      "frag": true
+    },
+    "★ 解锁码已启用：全部难度开放。": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:4320"
+      ],
+      "frag": true
+    },
+    "：单击格子，或": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:4331"
+      ],
+      "frag": true
+    },
+    "移动。": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:4332"
+      ],
+      "frag": true
+    },
+    "键盘数字": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:4333"
+      ]
+    },
+    "：": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:4333",
+        "ui\\index.template.html:4343"
+      ],
+      "frag": true
+    },
+    "（主键盘 / 小键盘均可）": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:4334"
+      ],
+      "frag": true
+    },
+    "按一下记笔记": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:4334"
+      ]
+    },
+    "，": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:4334"
+      ],
+      "frag": true
+    },
+    "再按一下变答案": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:4335"
+      ]
+    },
+    "；写答案会清空该格笔记。": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:4335"
+      ],
+      "frag": true
+    },
+    "数字牌": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:4336"
+      ]
+    },
+    "（右侧 1-9 那列）：": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:4336"
+      ],
+      "frag": true
+    },
+    "写答案，若该格答案就是这个数字则": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:4337"
+      ]
+    },
+    "删除答案": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:4337"
+      ]
+    },
+    "；": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:4337"
+      ],
+      "frag": true
+    },
+    "记笔记，若已有该数字的笔记则": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:4338"
+      ]
+    },
+    "删除该笔记": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:4338"
+      ]
+    },
+    "。": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:4339"
+      ],
+      "frag": true
+    },
+    "笔记": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:4340"
+      ]
+    },
+    "：格内以九分之一小字显示，可": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:4340"
+      ],
+      "frag": true
+    },
+    "多个共存": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:4340"
+      ]
+    },
+    "；答案与笔记": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:4341"
+      ],
+      "frag": true
+    },
+    "互斥": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:4341"
+      ]
+    },
+    "—— 加笔记会直接删掉原有答案。": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:4342"
+      ],
+      "frag": true
+    },
+    "清空该格答案与全部笔记。": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:4344"
+      ],
+      "frag": true
+    },
+    "emit 不可用": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:4773"
+      ]
+    },
+    "页面缺少元素 #": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:4987"
+      ]
+    },
+    "正在准备界面…": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:5034"
+      ],
+      "frag": true
+    },
+    "就绪": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:5046"
+      ]
+    },
+    "初始化失败：": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:5051"
+      ],
+      "frag": true
+    },
+    "启动失败：": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:5055"
+      ],
+      "frag": true
+    },
+    "正在读取设置…": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:5079"
+      ],
+      "frag": true
+    },
+    "正在生成棋盘…": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:5087"
+      ],
+      "frag": true
+    },
+    "正在恢复进度…": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:5097"
+      ],
+      "frag": true
+    },
+    "→ 失败：": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:5142"
+      ],
+      "frag": true
+    },
+    "→ 已藏进任务栏": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:5143"
+      ],
+      "frag": true
+    },
+    "→ 已恢复": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:5143"
+      ],
+      "frag": true
+    },
+    "已注册": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:5173"
+      ]
+    },
+    "缺失": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:5173"
+      ]
+    },
+    "· 窗口": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:5174"
+      ],
+      "frag": true
+    },
+    "可见": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:5174"
+      ]
+    },
+    "不可见": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:5174"
+      ]
+    },
+    "· 左键开合": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:5175"
+      ],
+      "frag": true
+    },
+    "已接线": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:5175"
+      ]
+    },
+    "未接线": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:5175"
+      ]
+    },
+    "设置": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:1509",
+        "ui\\index.template.html:1656"
+      ]
+    },
+    "最小化": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:1511"
+      ]
+    },
+    "最大化 / 还原": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:1512"
+      ]
+    },
+    "收进托盘（等同老板键）": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:1513"
+      ],
+      "frag": true
+    },
+    "难度（未解锁的档位置灰）": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:1520"
+      ],
+      "frag": true
+    },
+    "当前难度随机一局：换一道同难度的全新题目": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:1531"
+      ]
+    },
+    "本局用时 · 悬停查看本关排行榜": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:1536"
+      ]
+    },
+    "潜行模式：鼠标移出后棋盘原地变透明（不挪窗口）": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:1543"
+      ],
+      "frag": true
+    },
+    "躲边模式：鼠标移出后滑进屏幕边缘，只留一条标签": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:1545"
+      ]
+    },
+    "重开本局：同一道题清空所有填写，计时归零": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:1580"
+      ]
+    },
+    "提示：随机补一个正确答案格": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:1581"
+      ]
+    },
+    "橡皮：清空该格答案与笔记（Del / Backspace）": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:1582"
+      ],
+      "frag": true
+    },
+    "撤销一步（Ctrl+Z）": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:1583"
+      ],
+      "frag": true
+    },
+    "操作指南（悬停查看）": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:1587"
+      ],
+      "frag": true
+    },
+    "种子号：可直接编辑，✓ 或回车进入该关卡": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:1592"
+      ]
+    },
+    "复制种子号": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:1593"
+      ]
+    },
+    "进入该种子号的关卡": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:1594"
+      ]
+    },
+    "关闭设置": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:1658"
+      ]
+    },
+    "把全部设置恢复为方案 §5.3 的默认值": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:1662"
+      ]
+    },
+    "↺ 重开": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:1580"
+      ]
+    },
+    "⌫ 橡皮": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:1582"
+      ]
+    },
+    "↶ 撤销": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:1583"
+      ]
+    },
+    "Sneak Sudoku 摸鱼数独": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:1607"
+      ]
+    },
+    "关闭": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:1618"
+      ]
+    },
+    "下一局": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:1619"
+      ]
+    },
+    "玩法与快捷键": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:1625"
+      ]
+    },
+    "知道了": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:1628",
+        "ui\\index.template.html:1645"
+      ]
+    },
+    "关于 Sneak Sudoku": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:1636"
+      ]
+    },
+    "版本": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:1638"
+      ]
+    },
+    "一个藏在桌面角落的隐藏式数独 —— 支持潜行 / 躲边两种隐藏方式、": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:1640"
+      ],
+      "frag": true
+    },
+    "种子号关卡、五档难度与本地成绩。": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:1640"
+      ],
+      "frag": true
+    },
+    "© 2026 Sneak Sudoku · 保留所有权利。": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:1641"
+      ],
+      "frag": true
+    },
+    "本软件按个人学习 / 非商业用途分发。": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:1642"
+      ],
+      "frag": true
+    },
+    "恢复默认": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:1662"
+      ]
+    },
+    "完成": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:1664"
+      ]
+    },
+    "正在载入…": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html:5383"
+      ],
+      "frag": true
+    },
+    "录制…": {
+      "ns": [
+        "menu"
+      ],
+      "src": [
+        "src-tauri\\src\\menu.rs:279"
+      ],
+      "frag": true
+    },
+    "默认 Ctrl+Alt+F9": {
+      "ns": [
+        "menu"
+      ],
+      "src": [
+        "src-tauri\\src\\menu.rs:283"
+      ]
+    },
+    "重置为 Ctrl+Alt+F9": {
+      "ns": [
+        "menu"
+      ],
+      "src": [
+        "src-tauri\\src\\menu.rs:287"
+      ]
+    },
+    "潜行透明度": {
+      "ns": [
+        "menu"
+      ],
+      "src": [
+        "src-tauri\\src\\menu.rs:319"
+      ]
+    },
+    "滑动动画": {
+      "ns": [
+        "menu"
+      ],
+      "src": [
+        "src-tauri\\src\\menu.rs:330"
+      ]
+    },
+    "立即躲藏 / 恢复": {
+      "ns": [
+        "menu"
+      ],
+      "src": [
+        "src-tauri\\src\\menu.rs:338"
+      ]
+    },
+    "图形": {
+      "ns": [
+        "menu"
+      ],
+      "src": [
+        "src-tauri\\src\\menu.rs:358"
+      ]
+    },
+    "冲突红圈": {
+      "ns": [
+        "menu"
+      ],
+      "src": [
+        "src-tauri\\src\\menu.rs:366"
+      ]
+    },
+    "数字余量": {
+      "ns": [
+        "menu"
+      ],
+      "src": [
+        "src-tauri\\src\\menu.rs:368"
+      ]
+    },
+    "语言": {
+      "ns": [
+        "menu"
+      ],
+      "src": [
+        "src-tauri\\src\\menu.rs:374"
+      ]
+    },
+    "帮助": {
+      "ns": [
+        "menu"
+      ],
+      "src": [
+        "src-tauri\\src\\menu.rs:377"
+      ]
+    },
+    "玩法": {
+      "ns": [
+        "menu"
+      ],
+      "src": [
+        "src-tauri\\src\\menu.rs:379"
+      ]
+    },
+    "快捷键": {
+      "ns": [
+        "menu"
+      ],
+      "src": [
+        "src-tauri\\src\\menu.rs:380"
+      ]
+    },
+    "关于": {
+      "ns": [
+        "menu"
+      ],
+      "src": [
+        "src-tauri\\src\\menu.rs:381",
+        "src-tauri\\src\\menu.rs:425"
+      ]
+    },
+    "隐藏窗口": {
+      "ns": [
+        "menu"
+      ],
+      "src": [
+        "src-tauri\\src\\menu.rs:389"
+      ]
+    },
+    "显示窗口": {
+      "ns": [
+        "menu"
+      ],
+      "src": [
+        "src-tauri\\src\\menu.rs:389"
+      ]
+    },
+    "退出": {
+      "ns": [
+        "menu"
+      ],
+      "src": [
+        "src-tauri\\src\\menu.rs:392"
+      ]
+    },
+    "打开/关闭": {
+      "ns": [
+        "menu"
+      ],
+      "src": [
+        "src-tauri\\src\\menu.rs:422"
+      ]
+    },
+    "托盘图标不存在": {
+      "ns": [
+        "cmd"
+      ],
+      "src": [
+        "src-tauri\\src\\commands.rs:82"
+      ],
+      "internal": true
+    },
+    "取不到显示器信息": {
+      "ns": [
+        "cmd"
+      ],
+      "src": [
+        "src-tauri\\src\\commands.rs:164"
+      ],
+      "internal": true
+    },
+    "Sneak Sudoku 启动失败": {
+      "ns": [
+        "app"
+      ],
+      "src": [
+        "src-tauri\\src\\lib.rs:112"
+      ],
+      "internal": true
+    },
+    "取窗口句柄失败：{e}": {
+      "ns": [
+        "win"
+      ],
+      "src": [
+        "src-tauri\\src\\win.rs:36"
+      ],
+      "internal": true
+    },
+    "不是 Win32 窗口句柄：{other:?}": {
+      "ns": [
+        "win"
+      ],
+      "src": [
+        "src-tauri\\src\\win.rs:39"
+      ],
+      "internal": true
+    },
+    "SetLayeredWindowAttributes 失败": {
+      "ns": [
+        "win"
+      ],
+      "src": [
+        "src-tauri\\src\\win.rs:84"
+      ],
+      "internal": true
+    },
+    "SetWindowPos(置顶) 失败": {
+      "ns": [
+        "win"
+      ],
+      "src": [
+        "src-tauri\\src\\win.rs:101"
+      ],
+      "internal": true
+    },
+    "GetLayeredWindowAttributes 失败": {
+      "ns": [
+        "win"
+      ],
+      "src": [
+        "src-tauri\\src\\win.rs:119"
+      ],
+      "internal": true
+    },
+    "GetWindowRect 失败": {
+      "ns": [
+        "win"
+      ],
+      "src": [
+        "src-tauri\\src\\win.rs:140"
+      ],
+      "internal": true
+    },
+    "SetWindowPos(移动) 失败": {
+      "ns": [
+        "win"
+      ],
+      "src": [
+        "src-tauri\\src\\win.rs:162"
+      ],
+      "internal": true
+    },
+    "取不到当前显示器工作区": {
+      "ns": [
+        "win"
+      ],
+      "src": [
+        "src-tauri\\src\\win.rs:303"
+      ],
+      "internal": true
+    },
+    "未知锚点：{anchor}": {
+      "ns": [
+        "win"
+      ],
+      "src": [
+        "src-tauri\\src\\win.rs:307"
+      ],
+      "internal": true
+    }
+  }
+}

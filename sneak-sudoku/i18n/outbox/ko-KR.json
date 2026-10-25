@@ -1,0 +1,169 @@
+{
+  "_meta": {
+    "lang": "ko-KR",
+    "generated": "2026-10-05 17:23:07",
+    "howto": "把每条的 t 填成译文（留空表示跳过），然后跑 tools/apply.py --lang ko-KR",
+    "keepVerbatim": [
+      "Sneak Sudoku"
+    ]
+  },
+  "items": {
+    "游戏辅助": {
+      "t": "게임 보조",
+      "frag": false,
+      "keep": [],
+      "src": [
+        "ui\\index.template.html:2836"
+      ]
+    },
+    "菜单大小": {
+      "t": "메뉴 크기",
+      "frag": false,
+      "keep": [],
+      "src": [
+        "ui\\index.template.html:2857"
+      ]
+    },
+    "顶1/顶2/底1/底2 四行所有控件的边框高度，16~40，默认 25": {
+      "t": "상단1/상단2/하단1/하단2 행의 모든 컨트롤 테두리 높이, 16~40, 기본 25",
+      "frag": false,
+      "keep": [],
+      "src": [
+        "ui\\index.template.html:2858"
+      ]
+    },
+    "候选数字牌": {
+      "t": "후보 숫자 타일",
+      "frag": false,
+      "keep": [],
+      "src": [
+        "ui\\index.template.html:2869",
+        "ui\\index.template.html:3850"
+      ]
+    },
+    "选中某格时，可填数字正常显示、其余灰显": {
+      "t": "칸을 선택하면 입력 가능한 숫자는 보통으로 표시되고, 나머지는 흐리게 표시됩니다",
+      "frag": false,
+      "keep": [],
+      "src": [
+        "ui\\index.template.html:2869"
+      ]
+    },
+    "数字牌剩余计数": {
+      "t": "숫자 타일 남은 개수",
+      "frag": false,
+      "keep": [],
+      "src": [
+        "ui\\index.template.html:2873"
+      ]
+    },
+    "撤销": {
+      "t": "실행 취소",
+      "frag": false,
+      "keep": [],
+      "src": [
+        "ui\\index.template.html:3843",
+        "ui\\index.template.html:3904"
+      ]
+    },
+    "指南": {
+      "t": "안내",
+      "frag": false,
+      "keep": [],
+      "src": [
+        "ui\\index.template.html:3862"
+      ]
+    },
+    "⚙ 设置": {
+      "t": "⚙ 설정",
+      "frag": false,
+      "keep": [],
+      "src": [
+        "ui\\index.template.html:3863"
+      ]
+    },
+    "棋盘": {
+      "t": "보드",
+      "frag": false,
+      "keep": [],
+      "src": [
+        "ui\\index.template.html:3897"
+      ]
+    },
+    "写答案": {
+      "t": "정답 입력",
+      "frag": false,
+      "keep": [],
+      "src": [
+        "ui\\index.template.html:3901"
+      ]
+    },
+    "写笔记": {
+      "t": "메모 입력",
+      "frag": false,
+      "keep": [],
+      "src": [
+        "ui\\index.template.html:3902"
+      ]
+    },
+    "菜单": {
+      "t": "메뉴",
+      "frag": false,
+      "keep": [],
+      "src": [
+        "ui\\index.template.html:3903",
+        "ui\\index.template.html:3904"
+      ]
+    },
+    "操作": {
+      "t": "조작",
+      "frag": false,
+      "keep": [],
+      "src": [
+        "ui\\index.template.html:3909"
+      ]
+    },
+    "鼠标": {
+      "t": "마우스",
+      "frag": false,
+      "keep": [],
+      "src": [
+        "ui\\index.template.html:3910"
+      ]
+    },
+    "（你）": {
+      "t": "（당신）",
+      "frag": true,
+      "keep": [],
+      "src": [
+        "ui\\index.template.html:3983"
+      ]
+    },
+    "本局用时 · 悬停查看本关排行榜": {
+      "t": "이번 판 경과 시간 · 마우스를 올리면 이 레벨 순위표 표시",
+      "frag": false,
+      "keep": [],
+      "src": [
+        "ui\\index.template.html:1536"
+      ]
+    },
+    "操作指南（悬停查看）": {
+      "t": "조작 안내(마우스를 올려서 보기)",
+      "frag": true,
+      "keep": [],
+      "src": [
+        "ui\\index.template.html:1587"
+      ]
+    },
+    "Sneak Sudoku 摸鱼数独": {
+      "t": "Sneak Sudoku 멍때리기 수독",
+      "frag": false,
+      "keep": [
+        "Sneak Sudoku"
+      ],
+      "src": [
+        "ui\\index.template.html:1607"
+      ]
+    }
+  }
+}

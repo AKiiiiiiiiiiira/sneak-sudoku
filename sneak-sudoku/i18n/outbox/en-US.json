@@ -1,0 +1,169 @@
+{
+  "_meta": {
+    "lang": "en-US",
+    "generated": "2026-10-05 17:23:07",
+    "howto": "把每条的 t 填成译文（留空表示跳过），然后跑 tools/apply.py --lang en-US",
+    "keepVerbatim": [
+      "Sneak Sudoku"
+    ]
+  },
+  "items": {
+    "游戏辅助": {
+      "t": "Game aids",
+      "frag": false,
+      "keep": [],
+      "src": [
+        "ui\\index.template.html:2836"
+      ]
+    },
+    "菜单大小": {
+      "t": "Menu size",
+      "frag": false,
+      "keep": [],
+      "src": [
+        "ui\\index.template.html:2857"
+      ]
+    },
+    "顶1/顶2/底1/底2 四行所有控件的边框高度，16~40，默认 25": {
+      "t": "Border height of all controls in the top1/top2/bottom1/bottom2 rows, 16–40, default 25",
+      "frag": false,
+      "keep": [],
+      "src": [
+        "ui\\index.template.html:2858"
+      ]
+    },
+    "候选数字牌": {
+      "t": "Candidate tiles",
+      "frag": false,
+      "keep": [],
+      "src": [
+        "ui\\index.template.html:2869",
+        "ui\\index.template.html:3850"
+      ]
+    },
+    "选中某格时，可填数字正常显示、其余灰显": {
+      "t": "When a cell is selected, fillable digits show normally; others are dimmed",
+      "frag": false,
+      "keep": [],
+      "src": [
+        "ui\\index.template.html:2869"
+      ]
+    },
+    "数字牌剩余计数": {
+      "t": "Digit tile remaining count",
+      "frag": false,
+      "keep": [],
+      "src": [
+        "ui\\index.template.html:2873"
+      ]
+    },
+    "撤销": {
+      "t": "Undo",
+      "frag": false,
+      "keep": [],
+      "src": [
+        "ui\\index.template.html:3843",
+        "ui\\index.template.html:3904"
+      ]
+    },
+    "指南": {
+      "t": "Guide",
+      "frag": false,
+      "keep": [],
+      "src": [
+        "ui\\index.template.html:3862"
+      ]
+    },
+    "⚙ 设置": {
+      "t": "⚙ Options",
+      "frag": false,
+      "keep": [],
+      "src": [
+        "ui\\index.template.html:3863"
+      ]
+    },
+    "棋盘": {
+      "t": "Board",
+      "frag": false,
+      "keep": [],
+      "src": [
+        "ui\\index.template.html:3897"
+      ]
+    },
+    "写答案": {
+      "t": "Write answer",
+      "frag": false,
+      "keep": [],
+      "src": [
+        "ui\\index.template.html:3901"
+      ]
+    },
+    "写笔记": {
+      "t": "Write note",
+      "frag": false,
+      "keep": [],
+      "src": [
+        "ui\\index.template.html:3902"
+      ]
+    },
+    "菜单": {
+      "t": "Menu",
+      "frag": false,
+      "keep": [],
+      "src": [
+        "ui\\index.template.html:3903",
+        "ui\\index.template.html:3904"
+      ]
+    },
+    "操作": {
+      "t": "Action",
+      "frag": false,
+      "keep": [],
+      "src": [
+        "ui\\index.template.html:3909"
+      ]
+    },
+    "鼠标": {
+      "t": "Mouse",
+      "frag": false,
+      "keep": [],
+      "src": [
+        "ui\\index.template.html:3910"
+      ]
+    },
+    "（你）": {
+      "t": "(you)",
+      "frag": true,
+      "keep": [],
+      "src": [
+        "ui\\index.template.html:3983"
+      ]
+    },
+    "本局用时 · 悬停查看本关排行榜": {
+      "t": "Time on this puzzle · hover to see this level’s leaderboard",
+      "frag": false,
+      "keep": [],
+      "src": [
+        "ui\\index.template.html:1536"
+      ]
+    },
+    "操作指南（悬停查看）": {
+      "t": "How-to guide (hover to view)",
+      "frag": true,
+      "keep": [],
+      "src": [
+        "ui\\index.template.html:1587"
+      ]
+    },
+    "Sneak Sudoku 摸鱼数独": {
+      "t": "Sneak Sudoku Slacker Sudoku",
+      "frag": false,
+      "keep": [
+        "Sneak Sudoku"
+      ],
+      "src": [
+        "ui\\index.template.html:1607"
+      ]
+    }
+  }
+}

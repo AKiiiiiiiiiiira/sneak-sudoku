@@ -1,0 +1,81 @@
+{
+  "generated": "2026-10-05 17:24:33",
+  "sourceGenerated": "2026-10-05 17:23:07",
+  "sourceTotal": 308,
+  "translatable": 296,
+  "internal": 12,
+  "langs": {
+    "en-US": {
+      "translated": 296,
+      "missing": 0,
+      "obsolete": 0,
+      "locked": 1,
+      "coverage": "100.0%",
+      "missingKeys": [],
+      "obsoleteKeys": []
+    },
+    "ja-JP": {
+      "translated": 296,
+      "missing": 0,
+      "obsolete": 0,
+      "locked": 1,
+      "coverage": "100.0%",
+      "missingKeys": [],
+      "obsoleteKeys": []
+    },
+    "zh-TW": {
+      "translated": 296,
+      "missing": 0,
+      "obsolete": 0,
+      "locked": 1,
+      "coverage": "100.0%",
+      "missingKeys": [],
+      "obsoleteKeys": []
+    },
+    "ko-KR": {
+      "translated": 296,
+      "missing": 0,
+      "obsolete": 0,
+      "locked": 1,
+      "coverage": "100.0%",
+      "missingKeys": [],
+      "obsoleteKeys": []
+    },
+    "es-ES": {
+      "translated": 296,
+      "missing": 0,
+      "obsolete": 0,
+      "locked": 1,
+      "coverage": "100.0%",
+      "missingKeys": [],
+      "obsoleteKeys": []
+    },
+    "fr-FR": {
+      "translated": 296,
+      "missing": 0,
+      "obsolete": 0,
+      "locked": 1,
+      "coverage": "100.0%",
+      "missingKeys": [],
+      "obsoleteKeys": []
+    },
+    "de-DE": {
+      "translated": 296,
+      "missing": 0,
+      "obsolete": 0,
+      "locked": 1,
+      "coverage": "100.0%",
+      "missingKeys": [],
+      "obsoleteKeys": []
+    },
+    "ru-RU": {
+      "translated": 296,
+      "missing": 0,
+      "obsolete": 0,
+      "locked": 1,
+      "coverage": "100.0%",
+      "missingKeys": [],
+      "obsoleteKeys": []
+    }
+  }
+}

@@ -1,0 +1,169 @@
+{
+  "_meta": {
+    "lang": "es-ES",
+    "generated": "2026-10-05 17:23:07",
+    "howto": "把每条的 t 填成译文（留空表示跳过），然后跑 tools/apply.py --lang es-ES",
+    "keepVerbatim": [
+      "Sneak Sudoku"
+    ]
+  },
+  "items": {
+    "游戏辅助": {
+      "t": "Ayudas de juego",
+      "frag": false,
+      "keep": [],
+      "src": [
+        "ui\\index.template.html:2836"
+      ]
+    },
+    "菜单大小": {
+      "t": "Tamaño del menú",
+      "frag": false,
+      "keep": [],
+      "src": [
+        "ui\\index.template.html:2857"
+      ]
+    },
+    "顶1/顶2/底1/底2 四行所有控件的边框高度，16~40，默认 25": {
+      "t": "Altura del borde de todos los controles en las filas superior1/superior2/inferior1/inferior2, 16–40, predeterminado 25",
+      "frag": false,
+      "keep": [],
+      "src": [
+        "ui\\index.template.html:2858"
+      ]
+    },
+    "候选数字牌": {
+      "t": "Fichas candidatas",
+      "frag": false,
+      "keep": [],
+      "src": [
+        "ui\\index.template.html:2869",
+        "ui\\index.template.html:3850"
+      ]
+    },
+    "选中某格时，可填数字正常显示、其余灰显": {
+      "t": "Al seleccionar una celda, los dígitos posibles se muestran con normalidad; los demás se atenúan",
+      "frag": false,
+      "keep": [],
+      "src": [
+        "ui\\index.template.html:2869"
+      ]
+    },
+    "数字牌剩余计数": {
+      "t": "Recuento restante en las fichas",
+      "frag": false,
+      "keep": [],
+      "src": [
+        "ui\\index.template.html:2873"
+      ]
+    },
+    "撤销": {
+      "t": "Deshacer",
+      "frag": false,
+      "keep": [],
+      "src": [
+        "ui\\index.template.html:3843",
+        "ui\\index.template.html:3904"
+      ]
+    },
+    "指南": {
+      "t": "Guía",
+      "frag": false,
+      "keep": [],
+      "src": [
+        "ui\\index.template.html:3862"
+      ]
+    },
+    "⚙ 设置": {
+      "t": "⚙ Ajustes",
+      "frag": false,
+      "keep": [],
+      "src": [
+        "ui\\index.template.html:3863"
+      ]
+    },
+    "棋盘": {
+      "t": "Tablero",
+      "frag": false,
+      "keep": [],
+      "src": [
+        "ui\\index.template.html:3897"
+      ]
+    },
+    "写答案": {
+      "t": "Escribir respuesta",
+      "frag": false,
+      "keep": [],
+      "src": [
+        "ui\\index.template.html:3901"
+      ]
+    },
+    "写笔记": {
+      "t": "Escribir nota",
+      "frag": false,
+      "keep": [],
+      "src": [
+        "ui\\index.template.html:3902"
+      ]
+    },
+    "菜单": {
+      "t": "Menú",
+      "frag": false,
+      "keep": [],
+      "src": [
+        "ui\\index.template.html:3903",
+        "ui\\index.template.html:3904"
+      ]
+    },
+    "操作": {
+      "t": "Acción",
+      "frag": false,
+      "keep": [],
+      "src": [
+        "ui\\index.template.html:3909"
+      ]
+    },
+    "鼠标": {
+      "t": "Ratón",
+      "frag": false,
+      "keep": [],
+      "src": [
+        "ui\\index.template.html:3910"
+      ]
+    },
+    "（你）": {
+      "t": "(tú)",
+      "frag": true,
+      "keep": [],
+      "src": [
+        "ui\\index.template.html:3983"
+      ]
+    },
+    "本局用时 · 悬停查看本关排行榜": {
+      "t": "Tiempo de esta partida · pasa el cursor para ver la tabla de clasificación de este nivel",
+      "frag": false,
+      "keep": [],
+      "src": [
+        "ui\\index.template.html:1536"
+      ]
+    },
+    "操作指南（悬停查看）": {
+      "t": "Guía de uso (pasa el cursor para ver)",
+      "frag": true,
+      "keep": [],
+      "src": [
+        "ui\\index.template.html:1587"
+      ]
+    },
+    "Sneak Sudoku 摸鱼数独": {
+      "t": "Sneak Sudoku Sudoku vago",
+      "frag": false,
+      "keep": [
+        "Sneak Sudoku"
+      ],
+      "src": [
+        "ui\\index.template.html:1607"
+      ]
+    }
+  }
+}

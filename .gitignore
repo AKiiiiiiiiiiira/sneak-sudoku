@@ -1,0 +1,18 @@
+# ---- Rust / Tauri 构建产物（约 5.9G，build.bat 可再生，切勿入库）----
+sneak-sudoku/src-tauri/target/
+
+# ---- Tauri 打包输出（安装包 exe，属构建产物）----
+sneak-sudoku/dist/
+
+# ---- 第三方运行时（vendor/jre 约 127M，可重新下载）----
+# 如需纳入版本管理：删除本行，并改用 Git LFS 管理
+vendor/jre/
+
+# ---- WorkBuddy 智能体项目数据 ----
+.workbuddy/
+
+# ---- 临时文件 / 垃圾文件 ----
+.tmp/
+nul
+*.log
+node_modules/

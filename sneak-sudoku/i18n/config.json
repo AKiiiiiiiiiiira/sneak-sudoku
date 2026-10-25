@@ -1,0 +1,99 @@
+{
+  "_readme": [
+    "Sneak Sudoku i18n 配置。",
+    "工作流：中文源（source/zh-CN.json）是唯一真源 -> tools/extract.py 从代码抽取 ->",
+    "tools/sync.py 与各语言包 diff 产出 outbox/<lang>.json 待翻译清单 ->",
+    "翻译填好后 tools/apply.py 写回 locale/<lang>.json。",
+    "日常只需维护中文，其它语言靠脚本同步，不要手改 locale/ 之外的东西。"
+  ],
+  "sourceLang": "zh-CN",
+  "targetLangs": [
+    "en-US",
+    "ja-JP",
+    "zh-TW",
+    "ko-KR",
+    "es-ES",
+    "fr-FR",
+    "de-DE",
+    "ru-RU"
+  ],
+  "appName": "Sneak Sudoku 摸鱼数独",
+  "_locked_note": "锁定项：所有语言一律写原文，不翻译、不计入缺失统计。游戏名（窗口标题/标签栏/关于页）必须永远是「Sneak Sudoku 摸鱼数独」；摸鱼语料库（ui/index.template.html 的 IDLE_QUIPS 数组，每条以「👀~」开头、以「~」结尾）同样锁定不翻译，靠 lockedContains 的「👀~」拦截抽取。",
+  "lockedExact": [
+    "Sneak Sudoku",
+    "Sneak Sudoku 摸鱼数独",
+    "摸鱼数独"
+  ],
+  "lockedContains": [
+    "Sneak Sudoku",
+    "摸鱼数独",
+    "👀~"
+  ],
+  "sources": [
+    {
+      "path": "../ui/index.template.html",
+      "ns": "ui",
+      "kind": "html"
+    },
+    {
+      "path": "../src-tauri/src/menu.rs",
+      "ns": "menu",
+      "kind": "rust"
+    },
+    {
+      "path": "../src-tauri/src/tray.rs",
+      "ns": "tray",
+      "kind": "rust"
+    },
+    {
+      "path": "../src-tauri/src/commands.rs",
+      "ns": "cmd",
+      "kind": "rust",
+      "internal": true
+    },
+    {
+      "path": "../src-tauri/src/lib.rs",
+      "ns": "app",
+      "kind": "rust",
+      "internal": true
+    },
+    {
+      "path": "../src-tauri/src/boss.rs",
+      "ns": "boss",
+      "kind": "rust"
+    },
+    {
+      "path": "../src-tauri/src/win.rs",
+      "ns": "win",
+      "kind": "rust",
+      "internal": true
+    }
+  ],
+  "_internal_note": "标 internal 的源文件：里面中文多是返回给 Rust 侧的错误串（Win32 API 名、内部异常），不进各语言包，只在报告里列出。",
+  "_manualExclude_note": "脚本抽出来的漏网噪声（藏在 CSS/JS 注释里的中文），手工点名排除。",
+  "manualExclude": [
+    "关卡入口",
+    "selftest_fill 失败",
+    "' + tr('点击后按键') + '",
+    "日本語",
+    "繁體中文",
+    "简体中文",
+    "这是悬浮窗触发器"
+  ],
+  "_exclude_note": "命中任一正则的字符串不收进词条（HTML 片段 / 实体 / CSS 注释 / 选择器，不是 UI 文案）。",
+  "excludePatterns": [
+    "^[.#:>+~[]",
+    "^(var|-{2})",
+    "[{}]\\s*[:;]",
+    "^\\s*<\\s*/?\\s*[a-zA-Z]",
+    "console\\.(log|warn|error|debug)",
+    "^https?://",
+    "^[A-Za-z0-9_./-]+$",
+    "<[a-zA-Z/!]",
+    "&#\\d+;",
+    "/\\*|\\*/",
+    "\""
+  ],
+  "maxLen": 120,
+  "minLen": 1
+}
