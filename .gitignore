@@ -16,3 +16,9 @@ vendor/jre/
 nul
 *.log
 node_modules/
+*.bak
+
+# ---- 验证/截图脚本的临时产物（verify_cat.js 每次重新生成）----
+sneak-sudoku/tools/.tmp_*.png
+# tools/ 下零散的调试截图（没有任何脚本引用）；需要留的图请放 shots/
+sneak-sudoku/tools/*.png

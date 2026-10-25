@@ -1,0 +1,48 @@
+/* ---------- 趴边小猫（躲边时趴在露出的边栏上）----------
+   26×12 像素格 × 2px = 52×24，横躺在边栏上：猫背朝屏幕内侧、肚皮贴边。
+   上/下躲边 = 横条，猫正着趴；左/右躲边 = 竖条，整只猫转 ∓90°（.ec 负责旋转，
+   呼吸/摆尾动画落在内层 span 上，两者的 transform 互不覆盖）。
+   位置：沿长边靠起点 10~14%，避开居中的「Sneak Sudoku」文字。 */
+.edgecat{ position:absolute; z-index:2; width:52px; height:24px; pointer-events:none; }
+.edgecat .ec{ position:absolute; inset:0; }
+.edgecat .ec-a, .edgecat .ec-b{ position:absolute; inset:0; transform-origin:50% 100%; }
+.edgecat .ec-b{ opacity:0; }
+.edgecat svg{ display:block; width:100%; height:100%; shape-rendering:crispEdges; }
+.edgecat .ec-z{
+  position:absolute; font:700 7px/1 ui-monospace,Consolas,monospace; font-style:normal;
+  color:var(--dim); opacity:0;
+}
+.edgecat .ec-z:nth-of-type(1){ left:8px;  top:6px; }
+.edgecat .ec-z:nth-of-type(2){ left:14px; top:3px; font-size:8px; }
+.edgecat .ec-z:nth-of-type(3){ left:20px; top:0;   font-size:9px; }
+body[data-edge="top"]    .edgecat,
+body[data-edge="bottom"] .edgecat{ left:12%; top:calc((var(--tagt,32px) - 24px) / 2); }
+body[data-edge="left"]   .edgecat,
+body[data-edge="right"]  .edgecat{
+  width:24px; height:52px; top:10%; left:calc((var(--tagt,32px) - 24px) / 2);
+}
+body[data-edge="left"]  .edgecat .ec,
+body[data-edge="right"] .edgecat .ec{
+  inset:auto; left:50%; top:50%; width:52px; height:24px;
+}
+body[data-edge="left"]  .edgecat .ec{ transform:translate(-50%,-50%) rotate(90deg); }
+body[data-edge="right"] .edgecat .ec{ transform:translate(-50%,-50%) rotate(-90deg); }
+@media (prefers-reduced-motion: no-preference){
+  /* 摆尾：A/B 两帧硬切（steps），呼吸：整只轻微起伏 */
+  .edgecat .ec-a{ animation:ec-tail-a 1.8s steps(1) infinite, ec-breathe 3.6s ease-in-out infinite; }
+  .edgecat .ec-b{ animation:ec-tail-b 1.8s steps(1) infinite, ec-breathe 3.6s ease-in-out infinite; }
+  .edgecat .ec-z{ animation:ec-zzz 3.6s ease-out infinite; }
+  .edgecat .ec-z:nth-of-type(2){ animation-delay:.9s; }
+  .edgecat .ec-z:nth-of-type(3){ animation-delay:1.8s; }
+  @keyframes ec-tail-a{ 0%{opacity:1} 60%{opacity:0} 100%{opacity:0} }
+  @keyframes ec-tail-b{ 0%{opacity:0} 60%{opacity:1} 100%{opacity:1} }
+  @keyframes ec-breathe{ 0%,100%{transform:scaleY(1)} 50%{transform:scaleY(1.07)} }
+  @keyframes ec-zzz{
+    0%{ opacity:0; translate:0 3px; }
+    25%{ opacity:.9; }
+    100%{ opacity:0; translate:3px -4px; }
+  }
+}
+@media (prefers-reduced-motion: reduce){
+  .edgecat .ec-z{ opacity:.7; }
+}
