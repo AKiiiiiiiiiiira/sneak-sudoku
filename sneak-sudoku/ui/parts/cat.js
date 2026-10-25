@@ -133,10 +133,12 @@ function edgeCatSvg(over) {
 }
 
 /* ---- 通关庆祝猫：同一只起司猫的全身正面像 20×20 ----
-   WINCAT_BASE = 身体（手臂另行覆盖）；ARMS_DOWN = 双手叉在身侧，ARMS_UP = 双手高举。
-   右边欢呼猫：A=叉腰 / B=举手（配合 CSS wc-hop 跳起）。
+   WINCAT_BASE = 身体（手臂另行覆盖）；ARMS_DOWN = 双手叉在身侧。
    左边喇叭猫：叉腰身体右侧补 4 列，嘴边伸出一支金色喇叭（Y = --cat-i 金黄）；
-   B 帧闭眼 + 腮红加宽 = 鼓腮用力吹。每行字符数必须固定（20，喇叭猫 24）。 */
+     B 帧闭眼 + 腮红加宽 = 鼓腮用力吹。
+   右边奖杯猫：20×20，双手把金奖杯（TROPHY）捧在胸前，爪子扣住两侧把手；
+     B 帧把奖杯举到下巴、眼睛眯成笑、两侧闪光（配合 CSS wc-hop 跳起）。
+   每行字符数必须固定（20，喇叭猫 24）。 */
 var WINCAT_BASE = [
   '....O..........O....',
   '...OCO........OWO...',
@@ -166,21 +168,21 @@ var WINCAT_ARMS_DOWN = [
   [15, '..OPOWWCWWWWWWWOPO..'],
   [16, '..OOOWWWWWWWWWWOOO..']
 ];
-var WINCAT_ARMS_UP = [
-  [1,  'OO.OCO........OWO.OO'],
-  [2,  'OP.OCCOOOOOOOOWWO.PO'],
-  [3,  'OWOCCCCWWWWWWWWWWOWO'],
-  [4,  'OWOCCCWWWWWWWWWWWOWO'],
-  [5,  'OWOCCHEWWWWWWHEWWOWO'],
-  [6,  'OWOCCEEWWWWWWEEWWOWO'],
-  [7,  'OWOCLWWWWPPWWWWLWOWO'],
-  [8,  'OWOWWWWWOPPOWWWWWOWO'],
-  [9,  'OWOWWWWWWOOWWWWWWOWO'],
-  [10, 'OW.OWWWWWWWWWWWWO.WO'],
-  [11, '.OW.OOWWWWWWWWOO.WO.'],
-  [12, '...OOOWWWWWWWWOOO...']
+/* 金奖杯 10×9：杯口 + 两侧细把手 + 加高的杯身（G 亮金 / Y 暗金做右侧阴影 / H 高光）+ 杯脚 + 底座；
+   '.' = 透明（不覆盖底下的像素） */
+var TROPHY = [
+  '.OOOOOOOO.',
+  'OOGGGHGYOO',
+  'O.OGGHGO.O',
+  'O.OGGGYO.O',
+  '.OOGGGYOO.',
+  '..OGGGYO..',
+  '...OGYO...',
+  '...OGYO...',
+  '..OOOOOO..'
 ];
-var WIN_PAL = { Y: '--cat-i' };
+/* G 用固定色值（各主题都没有「亮金」变量）；pixelSvg 遇到 # 开头的值直接当颜色用 */
+var WIN_PAL = { Y: '--cat-i', G: '#f5c542' };
 for (var _k in CAT_PAL) WIN_PAL[_k] = CAT_PAL[_k];
 
 function spriteRows(base, over, pad) {
@@ -208,11 +210,36 @@ function trumpetRows(blowing) {
   }
   return rows;
 }
+/* 把 s 盖到第 y 行第 x 列起；s 里的 '.' 不覆盖（保留底下的像素） */
+function overlay(rows, y, x, s) {
+  if (y < 0 || y >= rows.length) return;
+  var r = rows[y].split('');
+  for (var i = 0; i < s.length; i++) if (s.charAt(i) !== '.' && x + i >= 0 && x + i < r.length) r[x + i] = s.charAt(i);
+  rows[y] = r.join('');
+}
+function trophyRows(raised) {
+  /* 短手臂最自然的姿势 = 双手把奖杯捧在胸前：杯子从下巴下方一直挡到脚边，
+     两只爪子从身体两侧伸出来扣住两边的把手（爪子画在奖杯之后 = 在杯子前面）。
+     A 帧杯口在第 11 行（下巴下面），B 帧往上举 1 行到下巴 */
+  var rows = spriteRows(WINCAT_BASE), top = raised ? 10 : 11, j;
+  for (j = 0; j < TROPHY.length; j++) overlay(rows, top + j, 5, TROPHY[j]);
+  var py = top + 2;                                       // 把手所在的两行
+  overlay(rows, py,     2, 'OWW'); overlay(rows, py,     15, 'WWO');
+  overlay(rows, py + 1, 2, 'OWP'); overlay(rows, py + 1, 15, 'PWO');   // P = 粉色肉垫露一点
+  overlay(rows, py + 2, 2, '.OO'); overlay(rows, py + 2, 15, 'OO.');
+  if (raised) {
+    overlay(rows, 5, 5, 'WW'); overlay(rows, 5, 13, 'WW');   // 眼睛眯成笑（只剩下眼线）
+    overlay(rows, 0, 0, '.Y.'); overlay(rows, 1, 0, 'YHY'); overlay(rows, 2, 0, '.Y.');      // 左上闪光
+    overlay(rows, 0, 17, '.Y.'); overlay(rows, 1, 17, 'YHY'); overlay(rows, 2, 17, '.Y.');   // 右上闪光
+  }
+  return rows;
+}
 function pixelSvg(rows) {
   var w = rows[0].length, h = rows.length, o = '', x, y, v;
   for (y = 0; y < h; y++) for (x = 0; x < w; x++) {
     v = WIN_PAL[rows[y].charAt(x)];
-    if (v) o += '<rect x="' + x + '" y="' + y + '" width="1" height="1" fill="var(' + v + ')"/>';
+    if (v) o += '<rect x="' + x + '" y="' + y + '" width="1" height="1" fill="' +
+      (v.charAt(0) === '#' ? v : 'var(' + v + ')') + '"/>';
   }
   return '<svg viewBox="0 0 ' + w + ' ' + h + '" aria-hidden="true">' + o + '</svg>';
 }
@@ -223,8 +250,8 @@ function paintWinCats() {
     el.winCatL.children[1].innerHTML = pixelSvg(trumpetRows(true));
   }
   if (el.winCatR) {
-    el.winCatR.children[0].innerHTML = pixelSvg(spriteRows(WINCAT_BASE, WINCAT_ARMS_DOWN));
-    el.winCatR.children[1].innerHTML = pixelSvg(spriteRows(WINCAT_BASE, WINCAT_ARMS_UP));
+    el.winCatR.children[0].innerHTML = pixelSvg(trophyRows(false));
+    el.winCatR.children[1].innerHTML = pixelSvg(trophyRows(true));
   }
 }
 /* 两只猫脚踩结算卡片的上沿，分站左右两端；卡片太靠上放不下时贴着浮层顶边。
@@ -233,11 +260,14 @@ function placeWinCats() {
   var ov = el.winOverlay, card = ov && ov.querySelector('.card');
   if (!card || ov.hidden || !ov.classList.contains('celebrate')) return;
   var o = ov.getBoundingClientRect(), r = card.getBoundingClientRect();
-  var top = Math.max(2, r.top - o.top - 60 + 4);
+  /* 两只猫高度不同（奖杯猫头顶多出奖杯），按各自高度对齐脚底：脚踩卡片上沿往下 4px。
+     卡片太靠上时整体往下挪，两只猫的脚仍在同一条线上。 */
+  var hl = el.winCatL.offsetHeight || 60, hr = el.winCatR.offsetHeight || 60;
+  var foot = Math.max(Math.max(hl, hr) + 2, r.top - o.top + 4);
   el.winCatL.style.left = Math.max(2, r.left - o.left - 10) + 'px';
-  el.winCatL.style.top = top + 'px';
+  el.winCatL.style.top = (foot - hl) + 'px';
   el.winCatR.style.left = Math.min(o.width - 62, r.right - o.left - 50) + 'px';
-  el.winCatR.style.top = top + 'px';
+  el.winCatR.style.top = (foot - hr) + 'px';
 }
 window.addEventListener('resize', placeWinCats);
 

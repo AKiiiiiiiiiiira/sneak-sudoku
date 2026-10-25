@@ -786,8 +786,8 @@ body[data-theme="glass"] .card{backdrop-filter:blur(18px)}
   font-weight:700;text-align:center;font-size:13px}
 .card .note{font-size:12px; color:var(--faint); line-height:1.7}
 /* ---------- 通关庆祝猫（结算卡片上沿两端）----------
-   左：喇叭猫 24×20 像素格，右：欢呼猫 20×20，均 × 3px。
-   A/B 两帧硬切（steps）：右猫 B 帧举手的同时整只跳起 5px；左猫闭眼鼓腮 + 喇叭口飘音符。
+   左：喇叭猫 24×20 像素格，右：奖杯猫 20×20（双手捧着奖杯），均 × 3px。
+   A/B 两帧硬切（steps）：右猫 B 帧把奖杯举到下巴的同时整只跳起；左猫闭眼鼓腮 + 喇叭口飘音符。
    .card 是 overflow:auto，猫不能放进去（会被裁），所以是浮层的直接子元素，由 JS 摆位。
    伪装皮肤下跟其它猫一样由 .catface 统一灰化。 */
 .wincat{ display:none; position:absolute; z-index:61; pointer-events:none; line-height:0; }
@@ -803,22 +803,42 @@ body[data-theme="glass"] .card{backdrop-filter:blur(18px)}
 }
 .wincat .wc-note:nth-of-type(1){ left:60px; top:8px; }
 .wincat .wc-note:nth-of-type(2){ left:54px; top:0; }
+/* 换帧的 keyframes 放在媒体查询外：「减少动态效果」打开时也要用到 */
+@keyframes wc-a{ 0%{opacity:1} 50%{opacity:0} 100%{opacity:0} }
+@keyframes wc-b{ 0%{opacity:0} 50%{opacity:1} 100%{opacity:1} }
 @media (prefers-reduced-motion: no-preference){
-  .wincat .wc-a{ animation:wc-a .8s steps(1) infinite; }
-  .wincat .wc-b{ animation:wc-b .8s steps(1) infinite; }
-  .wincat-r{ animation:wc-hop .8s steps(1) infinite; }
-  .wincat-l{ animation:wc-bob .8s ease-in-out infinite; transform-origin:50% 100%; }
-  .wincat .wc-note{ animation:wc-note 1.6s ease-out infinite; }
-  .wincat .wc-note:nth-of-type(2){ animation-delay:.8s; }
-  @keyframes wc-a{ 0%{opacity:1} 50%{opacity:0} 100%{opacity:0} }
-  @keyframes wc-b{ 0%{opacity:0} 50%{opacity:1} 100%{opacity:1} }
-  @keyframes wc-hop{ 0%{translate:0 0} 50%{translate:0 -5px} 100%{translate:0 -5px} }
-  @keyframes wc-bob{ 0%,100%{scale:1 1} 50%{scale:1.04 .95} }
-  @keyframes wc-note{
-    0%{ opacity:0; translate:0 4px; }
-    30%{ opacity:1; }
-    100%{ opacity:0; translate:10px -16px; }
+  .wincat .wc-a{ animation:wc-a .9s steps(1) infinite; }
+  .wincat .wc-b{ animation:wc-b .9s steps(1) infinite; }
+  .wincat-r{ animation:wc-hop .9s ease-in-out infinite; transform-origin:50% 100%; }
+  .wincat-l{ animation:wc-bob .9s ease-in-out infinite; transform-origin:50% 100%; }
+  .wincat .wc-note{ animation:wc-note 1.8s ease-out infinite; }
+  .wincat .wc-note:nth-of-type(2){ animation-delay:.9s; }
+  /* 右猫：后半拍（B 帧举杯）跳起 10px，空中左右扭一下再落地 */
+  /* 位移/旋转一律写在 transform 里（不用独立的 translate/rotate/scale 属性，兼容面最广）；
+     .wincat 本身靠 left/top 摆位，transform 是空着的，不会互相覆盖 */
+  @keyframes wc-hop{
+    0%, 50%{ transform:translateY(0)     rotate(0deg); }
+    68%{     transform:translateY(-10px) rotate(-5deg); }
+    84%{     transform:translateY(-6px)  rotate(5deg); }
+    100%{    transform:translateY(0)     rotate(0deg); }
   }
+  /* 左猫：吹的那一下（B 帧）身体往后仰、压扁，松口时回弹 */
+  @keyframes wc-bob{
+    0%, 100%{ transform:scale(1, 1)       rotate(0deg); }
+    55%{      transform:scale(1.06, .92)  rotate(-6deg); }
+    78%{      transform:scale(.98, 1.05)  rotate(2deg); }
+  }
+  @keyframes wc-note{
+    0%{ opacity:0; transform:translate(0, 4px); }
+    25%{ opacity:1; }
+    100%{ opacity:0; transform:translate(16px, -24px); }
+  }
+}
+/* 系统开了「减少动态效果」：不位移、不旋转，但仍慢速换帧，猫不至于完全静止 */
+@media (prefers-reduced-motion: reduce){
+  .wincat .wc-a{ animation:wc-a 1.4s steps(1) infinite; }
+  .wincat .wc-b{ animation:wc-b 1.4s steps(1) infinite; }
+  .wincat .wc-note{ opacity:.85; }
 }
 /* ---------- 摸鱼统计页 ---------- */
 .stat-hero{ text-align:center; padding:4px 0 10px; border-bottom:1px dashed var(--line); margin-bottom:6px; }
@@ -842,6 +862,11 @@ body[data-theme="glass"] .card{backdrop-filter:blur(18px)}
   padding:2px 0 4px; border-bottom:1px dashed var(--line); word-break:break-all;
 }
 .dbgpanel .dbgsec{ font-size:11px; color:var(--faint); margin-top:4px; }
+.dbgpanel .dbgout{
+  font:11px/1.45 ui-monospace,Consolas,monospace; color:var(--dim);
+  word-break:break-all; user-select:text; max-height:120px; overflow:auto;
+}
+.dbgpanel .dbgout:empty{ display:none; }
 .dbgpanel button{
   text-align:left; padding:3px 8px; cursor:pointer; font:inherit; color:var(--ink);
   border:1px solid var(--line); border-radius:6px; background:var(--bg);
@@ -1425,7 +1450,7 @@ body[data-theme="glass"] #boot{ backdrop-filter:blur(18px); background:rgba(16,2
 <div class="menu sub" id="submenu" hidden></div>
 <div class="overlay" id="winOverlay" hidden>
   <!-- 通关庆祝猫：站在结算卡片上沿的左右两端（位置由 placeWinCats() 按卡片实测摆放），
-       左边吹喇叭、右边举手欢呼。只在 #winOverlay.celebrate 时显示（最佳成绩/统计复用这个浮层时不显示）。 -->
+       左边吹喇叭、右边双手捧着奖杯。只在 #winOverlay.celebrate 时显示（最佳成绩/统计复用这个浮层时不显示）。 -->
   <span class="wincat wincat-l catface" id="winCatL" aria-hidden="true"><span class="wc-a"></span><span class="wc-b"></span><i class="wc-note">♪</i><i class="wc-note">♫</i></span>
   <span class="wincat wincat-r catface" id="winCatR" aria-hidden="true"><span class="wc-a"></span><span class="wc-b"></span></span>
   <div class="card">
@@ -2063,6 +2088,17 @@ function officeSkin() {
 function motionOK() {
   return !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 }
+/* 当前主题强调色 → rgba(…, a)。WAAPI 关键帧里不用 color-mix()：
+   不认它的内核会把整条关键帧当非法值丢掉，动画就静默失效。 */
+function accentRGBA(a) {
+  var c = (getComputedStyle(document.body).getPropertyValue('--accent') || '').trim(), m;
+  if ((m = /^#([0-9a-f])([0-9a-f])([0-9a-f])$/i.exec(c))) c = '#' + m[1] + m[1] + m[2] + m[2] + m[3] + m[3];
+  if ((m = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})/i.exec(c)))
+    return 'rgba(' + parseInt(m[1], 16) + ',' + parseInt(m[2], 16) + ',' + parseInt(m[3], 16) + ',' + a + ')';
+  if ((m = /^rgba?\(\s*([\d.]+)[\s,]+([\d.]+)[\s,]+([\d.]+)/i.exec(c)))
+    return 'rgba(' + m[1] + ',' + m[2] + ',' + m[3] + ',' + a + ')';
+  return 'rgba(47,111,237,' + a + ')';
+}
 
 /* 数字牌弹一下 + 棋盘上这 9 格由近及远闪一道淡色波。
    用 WAAPI 而不是 CSS 类：paint() 会整串重写 className，挂的类会被冲掉。
@@ -2070,13 +2106,12 @@ function motionOK() {
 function celebrateDigit(n) {
   setStatus(officeSkin() ? tr('已校验：') + n : tr('✨ 数字 ') + n + tr(' 已填满'));
   if (!motionOK()) return;
-  var accent = (getComputedStyle(document.body).getPropertyValue('--accent') || '#2f6fed').trim();
   var k = el.pad && el.pad.children[n - 1];
   if (k && k.animate) {
     k.animate([
-      { transform: 'scale(1)', boxShadow: '0 0 0 0 color-mix(in srgb,' + accent + ' 55%,transparent)' },
-      { transform: 'scale(1.14)', boxShadow: '0 0 0 4px color-mix(in srgb,' + accent + ' 22%,transparent)', offset: .35 },
-      { transform: 'scale(1)', boxShadow: '0 0 0 8px transparent' }
+      { transform: 'scale(1)', boxShadow: '0 0 0 0 ' + accentRGBA(.55) },
+      { transform: 'scale(1.14)', boxShadow: '0 0 0 4px ' + accentRGBA(.22), offset: .35 },
+      { transform: 'scale(1)', boxShadow: '0 0 0 8px rgba(0,0,0,0)' }
     ], { duration: 550, easing: 'ease-out' });
   }
   var hit = [], i;
@@ -2090,8 +2125,8 @@ function celebrateDigit(n) {
   hit.forEach(function (ci, j) {
     var box = cells[ci] && cells[ci].box;
     if (box && box.animate) box.animate([
-      { backgroundColor: 'color-mix(in srgb,' + accent + ' 34%,transparent)' },
-      { backgroundColor: 'transparent' }
+      { backgroundColor: accentRGBA(.34) },
+      { backgroundColor: 'rgba(0,0,0,0)' }
     ], { duration: 650, delay: j * 55, easing: 'ease-out', fill: 'backwards' });
   });
 }
@@ -2128,17 +2163,17 @@ function scanUnits(quiet) {
   S.unitDone = m;
   if (quiet || !fresh) return;
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var accent = (getComputedStyle(document.body).getPropertyValue('--accent') || '#2f6fed').trim();
-  for (k = 0; k < UNITS.length; k++) if (fresh & (1 << k)) flashUnit(UNITS[k], accent);
+  for (k = 0; k < UNITS.length; k++) if (fresh & (1 << k)) flashUnit(UNITS[k]);
 }
 /* WAAPI 而不是 CSS 类：paint() 会整串重写格子的 className，挂上的类会被冲掉 */
-function flashUnit(u, accent) {
+function flashUnit(u) {
+  var c1 = accentRGBA(.38), c2 = accentRGBA(.18);
   u.forEach(function (ci, j) {
     var box = cells[ci] && cells[ci].box;
     if (box && box.animate) box.animate([
-      { backgroundColor: 'color-mix(in srgb,' + accent + ' 38%,transparent)', offset: 0 },
-      { backgroundColor: 'color-mix(in srgb,' + accent + ' 18%,transparent)', offset: .45 },
-      { backgroundColor: 'transparent', offset: 1 }
+      { backgroundColor: c1, offset: 0 },
+      { backgroundColor: c2, offset: .45 },
+      { backgroundColor: 'rgba(0,0,0,0)', offset: 1 }
     ], { duration: 520, delay: j * 38, easing: 'ease-out', fill: 'backwards' });
   });
 }
@@ -4676,6 +4711,42 @@ var SneakDebugApi = {
                 top: '🛠 模拟躲边：上', bottom: '🛠 模拟躲边：下' }[e]);
   },
   /* 清空局面存档 + 进度（含统计），保留个人设置，然后刷新。点两次才执行 */
+  /* 动画自检：把「这台机器上动画为什么不动」需要的事实一次性量出来，
+     结果写在面板底部并打到控制台（console.log），方便直接截图/复制。 */
+  animTest: function () {
+    var out = dbgEl && dbgEl.querySelector('.dbgout');
+    var mm = function (q) { return !!(window.matchMedia && matchMedia(q).matches); };
+    var sup = function (p, v) { return !!(window.CSS && CSS.supports && CSS.supports(p, v)); };
+    var r = {
+      ua: (navigator.userAgent.match(/(Edg|Chrome|Firefox|Version)\/[\d.]+/g) || []).join(' '),
+      shell: document.documentElement.dataset.shell || '?',
+      reduceMotion: mm('(prefers-reduced-motion: reduce)'),
+      hidden: document.hidden,
+      waapi: !!Element.prototype.animate,
+      colorMix: sup('color', 'color-mix(in srgb, red 50%, transparent)'),
+      indivTransform: sup('translate', '0 1px')
+    };
+    /* 1) 动画时钟在不在走  2) 一条 CSS 动画和一条 WAAPI 动画 300ms 后有没有真的改变计算值 */
+    var probe = document.createElement('i');
+    probe.style.cssText = 'position:fixed;left:-50px;top:0;width:10px;height:10px;opacity:1';
+    document.body.appendChild(probe);
+    var cssAnim = probe.animate ? null : 'n/a';
+    var t0 = document.timeline ? document.timeline.currentTime : null, p0 = performance.now();
+    var wa = probe.animate ? probe.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 600, fill: 'forwards' }) : null;
+    if (out) out.textContent = '🛠 自检中…';
+    setTimeout(function () {
+      var t1 = document.timeline ? document.timeline.currentTime : null;
+      r.timelineMs = (t0 == null || t1 == null) ? 'n/a' : Math.round(t1 - t0) + '/' + Math.round(performance.now() - p0);
+      r.waapiOpacity = +(+getComputedStyle(probe).opacity).toFixed(2);   // 应在 0.4~0.6 之间；还是 1 = 时钟没走
+      r.waapiState = wa ? wa.playState : cssAnim;
+      var cat = document.querySelector('#winCatR .wc-a');
+      if (cat) r.winCatAnim = cat.getAnimations ? cat.getAnimations().map(function (x) { return x.animationName + ':' + x.playState; }).join(',') || 'none' : '?';
+      probe.parentNode.removeChild(probe);
+      var msg = JSON.stringify(r);
+      if (out) out.textContent = msg;
+      if (window.console) console.log('[SneakDebug.animTest]', r);
+    }, 300);
+  },
   reset: function (force) {
     if (!force && !dbgResetArmed) {
       dbgResetArmed = true;
@@ -4722,6 +4793,7 @@ function dbgToggle(on) {
     ['add', '🛠 统计 +10 分钟（带薪）'],
     ['sec', '🛠 其他'],
     ['edge', '🛠 模拟躲边（右→左→上→下→还原）'],
+    ['animTest', '🛠 动画自检'],
     ['reset', '🛠 清空存档并刷新'],
   ];
   dbgEl = document.createElement('div');
@@ -4731,7 +4803,8 @@ function dbgToggle(on) {
     B.map(function (b) {
       return b[0] === 'sec' ? '<div class="dbgsec">' + b[1] + '</div>'
         : '<button data-dbg="' + b[0] + '"' + (b[0] === 'reset' ? ' class="warn"' : '') + '>' + b[1] + '</button>';
-    }).join('');
+    }).join('') +
+    '<div class="dbgout"></div>';      // 动画自检的结果写在这里
   dbgEl.addEventListener('click', function (e) {
     var t = e.target.closest ? e.target.closest('[data-dbg]') : null;
     if (!t) return;
@@ -4745,6 +4818,7 @@ function dbgToggle(on) {
       case 'fake12': A.fakeStats(12); break;
       case 'add': A.addTime(10, true); break;
       case 'edge': A.edge(); break;
+      case 'animTest': A.animTest(); break;
       case 'reset': A.reset(); break;
     }
     t.blur();                      // 交还焦点，数字键继续给棋盘

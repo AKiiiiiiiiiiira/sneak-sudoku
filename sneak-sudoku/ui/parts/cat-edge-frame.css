@@ -38,9 +38,9 @@ body[data-edge="right"] .edgecat .ec{ transform:translate(-50%,-50%) rotate(-90d
   @keyframes ec-tail-b{ 0%{opacity:0} 60%{opacity:1} 100%{opacity:1} }
   @keyframes ec-breathe{ 0%,100%{transform:scaleY(1)} 50%{transform:scaleY(1.07)} }
   @keyframes ec-zzz{
-    0%{ opacity:0; translate:0 3px; }
+    0%{ opacity:0; transform:translate(0, 3px); }
     25%{ opacity:.9; }
-    100%{ opacity:0; translate:3px -4px; }
+    100%{ opacity:0; transform:translate(3px, -4px); }
   }
 }
 @media (prefers-reduced-motion: reduce){
