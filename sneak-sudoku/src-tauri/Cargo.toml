@@ -46,6 +46,12 @@ windows-sys = { version = "0.59", features = [
 # 默认关闭：dev 走 debug 构建，release 走自定义 tauri.conf.json
 default = []
 
+# dev 构建只保留行号表：panic 行号、断点、单步都可用，砍掉变量级调试信息。
+# 默认全量 debuginfo 会让 windows-sys / tauri 等大 crate 的产物膨胀数倍
+# （实测 windows-sys 单 crate 118M、本 crate staticlib 779M）。
+[profile.dev]
+debug = "line-tables-only"
+
 [profile.release]
 panic = "abort"
 codegen-units = 1
