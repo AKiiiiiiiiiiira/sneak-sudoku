@@ -926,6 +926,70 @@ body[data-theme="glass"] .card{backdrop-filter:blur(18px)}
   background:var(--hl2);border:1px solid var(--accent);color:var(--accent);
   font-weight:700;text-align:center;font-size:13px}
 .card .note{font-size:12px; color:var(--faint); line-height:1.7}
+/* ---------- 通关庆祝猫（结算卡片上沿两端）----------
+   左：喇叭猫 24×20 像素格，右：欢呼猫 20×20，均 × 3px。
+   A/B 两帧硬切（steps）：右猫 B 帧举手的同时整只跳起 5px；左猫闭眼鼓腮 + 喇叭口飘音符。
+   .card 是 overflow:auto，猫不能放进去（会被裁），所以是浮层的直接子元素，由 JS 摆位。
+   伪装皮肤下跟其它猫一样由 .catface 统一灰化。 */
+.wincat{ display:none; position:absolute; z-index:61; pointer-events:none; line-height:0; }
+#winOverlay.celebrate .wincat{ display:block; }
+.wincat-l{ width:72px; height:60px; }
+.wincat-r{ width:60px; height:60px; }
+.wincat .wc-a, .wincat .wc-b{ position:absolute; inset:0; }
+.wincat .wc-b{ opacity:0; }
+.wincat svg{ display:block; width:100%; height:100%; shape-rendering:crispEdges; }
+.wincat .wc-note{
+  position:absolute; font:700 14px/1 system-ui,sans-serif; font-style:normal;
+  color:var(--accent); opacity:0;
+}
+.wincat .wc-note:nth-of-type(1){ left:60px; top:8px; }
+.wincat .wc-note:nth-of-type(2){ left:54px; top:0; }
+@media (prefers-reduced-motion: no-preference){
+  .wincat .wc-a{ animation:wc-a .8s steps(1) infinite; }
+  .wincat .wc-b{ animation:wc-b .8s steps(1) infinite; }
+  .wincat-r{ animation:wc-hop .8s steps(1) infinite; }
+  .wincat-l{ animation:wc-bob .8s ease-in-out infinite; transform-origin:50% 100%; }
+  .wincat .wc-note{ animation:wc-note 1.6s ease-out infinite; }
+  .wincat .wc-note:nth-of-type(2){ animation-delay:.8s; }
+  @keyframes wc-a{ 0%{opacity:1} 50%{opacity:0} 100%{opacity:0} }
+  @keyframes wc-b{ 0%{opacity:0} 50%{opacity:1} 100%{opacity:1} }
+  @keyframes wc-hop{ 0%{translate:0 0} 50%{translate:0 -5px} 100%{translate:0 -5px} }
+  @keyframes wc-bob{ 0%,100%{scale:1 1} 50%{scale:1.04 .95} }
+  @keyframes wc-note{
+    0%{ opacity:0; translate:0 4px; }
+    30%{ opacity:1; }
+    100%{ opacity:0; translate:10px -16px; }
+  }
+}
+/* ---------- 摸鱼统计页 ---------- */
+.stat-hero{ text-align:center; padding:4px 0 10px; border-bottom:1px dashed var(--line); margin-bottom:6px; }
+.stat-hero .lab{ font-size:12px; color:var(--dim); }
+.stat-hero .big{ display:block; margin:2px 0; color:var(--accent); }
+.stat-hero .rank{ display:inline-block; margin-top:2px; padding:1px 8px; border-radius:10px;
+  font-size:12px; font-weight:650; background:var(--hl2); color:var(--accent); }
+.stat-joke{ font-size:12px; color:var(--dim); line-height:1.8; margin:4px 0 8px; }
+.stat-sec{ font-size:12px; color:var(--faint); margin:10px 0 2px; letter-spacing:.05em; }
+/* ---------- 调试面板（?debug=1 或 Ctrl+Alt+Shift+D；正常启动不出现）---------- */
+.dbgpanel{
+  position:fixed; left:8px; top:64px; z-index:120; width:210px;
+  display:flex; flex-direction:column; gap:4px; padding:8px;
+  background:var(--panel); color:var(--ink);
+  border:1px dashed var(--accent); border-radius:10px;
+  box-shadow:var(--shadow); font-size:12px;
+}
+.dbgpanel .dbghead{ display:flex; align-items:center; gap:6px; font-weight:700; color:var(--accent); }
+.dbgpanel .dbginfo{
+  font-weight:400; color:var(--dim); font-size:11px; line-height:1.5;
+  padding:2px 0 4px; border-bottom:1px dashed var(--line); word-break:break-all;
+}
+.dbgpanel .dbgsec{ font-size:11px; color:var(--faint); margin-top:4px; }
+.dbgpanel button{
+  text-align:left; padding:3px 8px; cursor:pointer; font:inherit; color:var(--ink);
+  border:1px solid var(--line); border-radius:6px; background:var(--bg);
+}
+.dbgpanel button:hover{ border-color:var(--accent); color:var(--accent); }
+.dbgpanel button.warn{ border-color:var(--err-ink,#d64545); color:var(--err-ink,#d64545); }
+.dbgpanel .dbghead button{ margin-left:auto; padding:0 6px; border:none; background:none; }
 .helpbody{font-size:13px; line-height:1.9}
 .helpbody b{color:var(--accent)}
 .helpbody kbd{
@@ -1776,6 +1840,10 @@ body[data-theme="office3"] #boot .bfill{ background:#B7472A; border-radius:0 }
 <!-- 二级菜单：同一时刻最多一个，挂在 body 下由 openSub 定位 -->
 <div class="menu sub" id="submenu" hidden></div>
 <div class="overlay" id="winOverlay" hidden>
+  <!-- 通关庆祝猫：站在结算卡片上沿的左右两端（位置由 placeWinCats() 按卡片实测摆放），
+       左边吹喇叭、右边举手欢呼。只在 #winOverlay.celebrate 时显示（最佳成绩/统计复用这个浮层时不显示）。 -->
+  <span class="wincat wincat-l catface" id="winCatL" aria-hidden="true"><span class="wc-a"></span><span class="wc-b"></span><i class="wc-note">♪</i><i class="wc-note">♫</i></span>
+  <span class="wincat wincat-r catface" id="winCatR" aria-hidden="true"><span class="wc-a"></span><span class="wc-b"></span></span>
   <div class="card">
     <h2 id="winTitle">完成！</h2>
     <div id="winBody"></div>
@@ -2147,7 +2215,8 @@ var S = {
      凭空计时。凡是"新开一局"的调用点传 resume=false 置位，
      syncHidePause 恢复时传 resume=true 只恢复不置位。 */
   begun: false,
-  hints: 0, hintsLeft: 3, finished: false
+  hints: 0, hintsLeft: 3, finished: false,
+  unitDone: 0                    // 已「9 格全部填对」的行/列/宫位掩码（bit k = UNITS[k]），只在刚达成时闪一次
 };
 
 var STORE_SAVE = 'sneak.save.v1';       // 当前局面
@@ -2289,7 +2358,20 @@ function factoryProgress() {
     best:    {},                                 // 各档单人最佳用时（ms），每档只留一个
     cleared: {},                                 // 已通关题号 → 随机选局时剔除
     diff:    1,                                  // 当前难度（首启默认 菜鸟⭐）
-    all:     0                                   // 1 = 解锁码已启用
+    all:     0,                                  // 1 = 解锁码已启用
+    stats:   freshStats()                        // 摸鱼统计（见 showStats）
+  };
+}
+
+/* 摸鱼统计的存档结构。games/ms 只在真实通关时累加 ——
+   不用 clears：解锁码会把 clears 直接拉到门槛值，拿它算平均会失真。 */
+function freshStats() {
+  return {
+    games: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 },     // 各档通关局数
+    ms:    { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 },     // 各档通关用时之和（算平均用）
+    clean: 0,                                    // 纯净局（一次提示都没用）
+    playMs: 0,                                   // 累计计时在走的时长
+    week: { id: '', ms: 0, paid: 0 }             // 本周：游戏时长 / 其中工作日 9:00–18:00 的「带薪」时长
   };
 }
 
@@ -2319,6 +2401,16 @@ function loadProg() {
     if (p.cleared) PROG.cleared = p.cleared;
     if (p.diff)    PROG.diff = clampDiff(p.diff);
     if (p.all)     PROG.all = 1;
+    if (p.stats && typeof p.stats === 'object') {         // 旧存档没有 stats：保持 freshStats()
+      var st = PROG.stats, q = p.stats;
+      for (var k = 1; k <= 5; k++) {
+        if (q.games) st.games[k] = q.games[k] | 0;
+        if (q.ms)    st.ms[k]    = +q.ms[k] || 0;
+      }
+      st.clean  = q.clean | 0;
+      st.playMs = +q.playMs || 0;
+      if (q.week && q.week.id) st.week = { id: String(q.week.id), ms: +q.week.ms || 0, paid: +q.week.paid || 0 };
+    }
   }
   if (!unlocked(PROG.diff)) PROG.diff = highestUnlocked();   // 存档被改过时的自愈
 }
@@ -2354,7 +2446,42 @@ function afterChange() {
   S.conflicts = conflictsOf(S.val);
   paint();
   saveGame();
-  if (!S.finished && isSolved(S.val)) finish();
+  var solved = !S.finished && isSolved(S.val);
+  scanUnits(solved);               // 整盘做完时不再单独闪，交给结算的庆祝猫
+  if (solved) finish();
+}
+
+/* ---- 行 / 列 / 宫完成反馈 ----
+   一个单元的 9 格全部等于标准答案 → 沿着这条线依次闪一道淡色（行从左到右、
+   列从上到下、宫按阅读顺序）。以标准答案为准，填满但有错的不算。
+   撤销/擦除让单元变回未完成时静默收回位，之后再填满还会再闪。 */
+function unitMask() {
+  var m = 0, k, j, u;
+  for (k = 0; k < UNITS.length; k++) {
+    u = UNITS[k];
+    for (j = 0; j < 9; j++) if (!S.val[u[j]] || S.val[u[j]] !== S.sol[u[j]]) break;
+    if (j === 9) m |= 1 << k;
+  }
+  return m;
+}
+function scanUnits(quiet) {
+  var m = unitMask(), fresh = m & ~S.unitDone, k;
+  S.unitDone = m;
+  if (quiet || !fresh) return;
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var accent = (getComputedStyle(document.body).getPropertyValue('--accent') || '#2f6fed').trim();
+  for (k = 0; k < UNITS.length; k++) if (fresh & (1 << k)) flashUnit(UNITS[k], accent);
+}
+/* WAAPI 而不是 CSS 类：paint() 会整串重写格子的 className，挂上的类会被冲掉 */
+function flashUnit(u, accent) {
+  u.forEach(function (ci, j) {
+    var box = cells[ci] && cells[ci].box;
+    if (box && box.animate) box.animate([
+      { backgroundColor: 'color-mix(in srgb,' + accent + ' 38%,transparent)', offset: 0 },
+      { backgroundColor: 'color-mix(in srgb,' + accent + ' 18%,transparent)', offset: .45 },
+      { backgroundColor: 'transparent', offset: 1 }
+    ], { duration: 520, delay: j * 38, easing: 'ease-out', fill: 'backwards' });
+  });
 }
 
 /* 提示填入的格子 = 锁定：三条输入通道与橡皮全部失效 */
@@ -2612,6 +2739,7 @@ function tryRestore() {
   S.hintsLeft = (typeof s.hintsLeft === 'number') ? s.hintsLeft : Math.max(0, HINT_MAX - S.hints);
   S.finished = !!s.finished;
   S.conflicts = conflictsOf(S.val);
+  S.unitDone = unitMask();       // 恢复存档：已完成的单元不重放动效
   paint(); tick();
   setStatus(S.finished ? tr('已恢复上次的局面（此局已完成）') : tr('已恢复上次的局面，计时继续'));
   return true;
@@ -2647,6 +2775,9 @@ function finish() {
   PROG.diff = S.nextDiff;
 
   var isNew = addRecord(ms, d);
+  PROG.stats.games[d] = (PROG.stats.games[d] | 0) + 1;
+  PROG.stats.ms[d] = (+PROG.stats.ms[d] || 0) + ms;
+  if (!S.hints) PROG.stats.clean++;
   saveProg();
   paintDiff();                       // 解锁后下拉框的置灰状态要跟着变
   /* ③的下半段：下拉框也切过去，否则"当前难度"和下一局的目标不一致 */
@@ -2671,7 +2802,9 @@ function finish() {
         : justUnlocked ? tr('　🎉 已解锁「') + DNAME[d + 1] + tr('」')
           : PROG.all ? tr('　（全难度已解锁）')
             : tr('（再 ') + needMore(d + 1) + tr(' 局解锁「') + DNAME[d + 1] + tr('」）')));
+  el.winOverlay.classList.add('celebrate');   // 两只庆祝猫登场
   el.winOverlay.hidden = false;
+  placeWinCats();        // 浮层显示后才量得到卡片位置
   syncModalLock();       // 结算浮层期间强制实色，否则读不清成绩
 }
 function row(k, v) {
@@ -3078,7 +3211,116 @@ function paintCats() {
   if (el.statusCat) el.statusCat.innerHTML = s;
   if (el.frameCat)  el.frameCat.innerHTML  = frameCatSvg();   // 边框猫：32×32
 }
-function initCats() { paintCats(); paintPaws(); }   // bootInner() 里 el 注册完调用一次
+/* ---- 通关庆祝猫：同一只起司猫的全身正面像 20×20 ----
+   WINCAT_BASE = 身体（手臂另行覆盖）；ARMS_DOWN = 双手叉在身侧，ARMS_UP = 双手高举。
+   右边欢呼猫：A=叉腰 / B=举手（配合 CSS wc-hop 跳起）。
+   左边喇叭猫：叉腰身体右侧补 4 列，嘴边伸出一支金色喇叭（Y = --cat-i 金黄）；
+   B 帧闭眼 + 腮红加宽 = 鼓腮用力吹。每行字符数必须固定（20，喇叭猫 24）。 */
+var WINCAT_BASE = [
+  '....O..........O....',
+  '...OCO........OWO...',
+  '...OCCOOOOOOOOWWO...',
+  '..OCCCCWWWWWWWWWWO..',
+  '..OCCCWWWWWWWWWWWO..',
+  '..OCCHEWWWWWWHEWWO..',
+  '..OCCEEWWWWWWEEWWO..',
+  '..OCLWWWWPPWWWWLWO..',
+  '..OWWWWWOPPOWWWWWO..',
+  '..OWWWWWWOOWWWWWWO..',
+  '...OWWWWWWWWWWWWO...',
+  '....OOWWWWWWWWOO....',
+  '.....OWWWWWWWWO.....',
+  '....OWWCCWWWWWWO....',
+  '....OWCCCWWWWWWO....',
+  '....OWWCWWWWWWWO....',
+  '....OWWWWWWWWWWO....',
+  '.....OWWWOOWWWO.....',
+  '.....OWWO..OWWO.....',
+  '.....OOOO..OOOO.....'
+];
+var WINCAT_ARMS_DOWN = [
+  [12, '...OOOWWWWWWWWOOO...'],
+  [13, '..OWOWWCCWWWWWWOWO..'],
+  [14, '..OWOWCCCWWWWWWOWO..'],
+  [15, '..OPOWWCWWWWWWWOPO..'],
+  [16, '..OOOWWWWWWWWWWOOO..']
+];
+var WINCAT_ARMS_UP = [
+  [1,  'OO.OCO........OWO.OO'],
+  [2,  'OP.OCCOOOOOOOOWWO.PO'],
+  [3,  'OWOCCCCWWWWWWWWWWOWO'],
+  [4,  'OWOCCCWWWWWWWWWWWOWO'],
+  [5,  'OWOCCHEWWWWWWHEWWOWO'],
+  [6,  'OWOCCEEWWWWWWEEWWOWO'],
+  [7,  'OWOCLWWWWPPWWWWLWOWO'],
+  [8,  'OWOWWWWWOPPOWWWWWOWO'],
+  [9,  'OWOWWWWWWOOWWWWWWOWO'],
+  [10, 'OW.OWWWWWWWWWWWWO.WO'],
+  [11, '.OW.OOWWWWWWWWOO.WO.'],
+  [12, '...OOOWWWWWWWWOOO...']
+];
+var WIN_PAL = { Y: '--cat-i' };
+for (var _k in CAT_PAL) WIN_PAL[_k] = CAT_PAL[_k];
+
+function spriteRows(base, over, pad) {
+  pad = pad || '';
+  var rows = base.map(function (r) { return r + pad; });
+  (over || []).forEach(function (o) { rows[o[0]] = o[1] + pad; });
+  return rows;
+}
+function trumpetRows(blowing) {
+  var rows = spriteRows(WINCAT_BASE, WINCAT_ARMS_DOWN, '....');
+  function put(y, x0, x1, ch) {
+    rows[y] = rows[y].slice(0, x0) + new Array(x1 - x0 + 2).join(ch) + rows[y].slice(x1 + 1);
+  }
+  /* 喇叭：嘴边吹口 → 管身横穿脸颊 → 右端喇叭口外扩 */
+  put(5, 22, 23, 'O');
+  put(6, 20, 21, 'O'); put(6, 22, 22, 'Y'); put(6, 23, 23, 'O');
+  put(7, 11, 19, 'O'); put(7, 20, 22, 'Y'); put(7, 23, 23, 'O');
+  put(8, 10, 10, 'O'); put(8, 11, 22, 'Y'); put(8, 23, 23, 'O');
+  put(9, 11, 19, 'O'); put(9, 20, 22, 'Y'); put(9, 23, 23, 'O');
+  put(10, 20, 21, 'O'); put(10, 22, 22, 'Y'); put(10, 23, 23, 'O');
+  put(11, 22, 23, 'O');
+  if (blowing) {                     // 闭眼（只留下眼线）+ 腮红外扩 = 鼓腮
+    put(5, 5, 6, 'W'); put(5, 13, 14, 'W');
+    put(6, 3, 3, 'L'); put(7, 3, 3, 'L');
+  }
+  return rows;
+}
+function pixelSvg(rows) {
+  var w = rows[0].length, h = rows.length, o = '', x, y, v;
+  for (y = 0; y < h; y++) for (x = 0; x < w; x++) {
+    v = WIN_PAL[rows[y].charAt(x)];
+    if (v) o += '<rect x="' + x + '" y="' + y + '" width="1" height="1" fill="var(' + v + ')"/>';
+  }
+  return '<svg viewBox="0 0 ' + w + ' ' + h + '" aria-hidden="true">' + o + '</svg>';
+}
+/* 只画一次（不跟 setCatMood 走）：造型固定，没必要每次换心情都重建 ~1500 个 rect */
+function paintWinCats() {
+  if (el.winCatL) {
+    el.winCatL.children[0].innerHTML = pixelSvg(trumpetRows(false));
+    el.winCatL.children[1].innerHTML = pixelSvg(trumpetRows(true));
+  }
+  if (el.winCatR) {
+    el.winCatR.children[0].innerHTML = pixelSvg(spriteRows(WINCAT_BASE, WINCAT_ARMS_DOWN));
+    el.winCatR.children[1].innerHTML = pixelSvg(spriteRows(WINCAT_BASE, WINCAT_ARMS_UP));
+  }
+}
+/* 两只猫脚踩结算卡片的上沿，分站左右两端；卡片太靠上放不下时贴着浮层顶边。
+   窗口尺寸变了重摆一次（卡片是居中的，位置会跟着变）。 */
+function placeWinCats() {
+  var ov = el.winOverlay, card = ov && ov.querySelector('.card');
+  if (!card || ov.hidden || !ov.classList.contains('celebrate')) return;
+  var o = ov.getBoundingClientRect(), r = card.getBoundingClientRect();
+  var top = Math.max(2, r.top - o.top - 60 + 4);
+  el.winCatL.style.left = Math.max(2, r.left - o.left - 10) + 'px';
+  el.winCatL.style.top = top + 'px';
+  el.winCatR.style.left = Math.min(o.width - 62, r.right - o.left - 50) + 'px';
+  el.winCatR.style.top = top + 'px';
+}
+window.addEventListener('resize', placeWinCats);
+
+function initCats() { paintCats(); paintPaws(); paintWinCats(); }   // bootInner() 里 el 注册完调用一次
 
 /* ---- 自适应布局：单格边长由可用宽高共同决定，窗口怎么缩放都填满 ---- */
 var LAYOUT = { pad: 14, gap1: 10, gap2: 5, cntw: 20, bb: 4, ratio: 9.92 };
@@ -4137,6 +4379,7 @@ function loadPuzzle(p, keepTimer) {
   }
   S.sel = -1; S.undo = []; S.redo = [];
   S.conflicts = conflictsOf(S.val);
+  S.unitDone = unitMask();       // 预设里本来就完整的行/列/宫不算"刚完成"
   if (!keepTimer) {
     S.hints = 0; S.hintsLeft = HINT_MAX;      // 每局重置 3 盏灯
     S.acc = 0; S.finished = false;
@@ -4364,6 +4607,7 @@ var MENU_ITEMS = [
   { id: 'sep' },
   /* 第4段：信息 / 帮助 / 退出 */
   { id: 'records',  label: tr('🏆 最佳成绩和成就') },
+  { id: 'stats',    label: tr('📊 摸鱼统计') },
   { id: 'guide',    label: '📖 ' + tr('指南') },
   { id: 'settings', label: tr('⚙ 设置') },
   { id: 'quit',     label: tr('退出 Sneak Sudoku') }
@@ -4785,6 +5029,7 @@ function menuAction(id) {
       }
       break;
     case 'records': showRecords(); break;
+    case 'stats':   showStats(); break;
     case 'settings': openSettings(); break;
     case 'help':    showHelp(); break;
     case 'about':   openAbout(); break;
@@ -4874,8 +5119,260 @@ function showRecords() {
     tr('题库共 ') + PUZZLES.length + tr(' 题（5 档 × ') + perDiff + tr('），已通关的题目不再随机出现。') + '<br>' +
     (PROG.all ? tr('★ 解锁码已启用：全部难度开放。') : '') +
     '</div>';
+  el.winOverlay.classList.remove('celebrate');   // 复用结算浮层，但这里不要庆祝猫
   el.winOverlay.hidden = false;
   syncModalLock();       // 模态期间强制实色，否则读不清文字
+}
+
+/* ---- 摸鱼统计 ----
+   计时在走时每 15s 采样一次，按真实流逝的时间累加（不按 15s 整数记），
+   周一 0 点换周清零；工作日 9:00–18:00 的部分另记为「带薪」。
+   采样写进 PROG.stats，跟进度一起存（初始化秘籍会一并清空）。 */
+var STAT_TICK_MS = 15000;
+var _statLast = 0;
+function weekId(d) {
+  var m = new Date(d.getFullYear(), d.getMonth(), d.getDate() - ((d.getDay() + 6) % 7));
+  return m.getFullYear() + '-' + (m.getMonth() + 1) + '-' + m.getDate();
+}
+function statTick() {
+  var now = Date.now();
+  var dt = _statLast ? Math.min(now - _statLast, 2 * STAT_TICK_MS) : 0;   // 休眠唤醒后的大跳变不算
+  _statLast = now;
+  if (!S.running || !dt) return;
+  var st = PROG.stats, d = new Date(now), wk = weekId(d);
+  if (st.week.id !== wk) st.week = { id: wk, ms: 0, paid: 0 };
+  st.week.ms += dt;
+  st.playMs += dt;
+  var day = d.getDay(), h = d.getHours();
+  if (day >= 1 && day <= 5 && h >= 9 && h < 18) st.week.paid += dt;
+  saveProg();
+}
+function statStart() { setInterval(statTick, STAT_TICK_MS); }
+
+function fmtDur(ms) {
+  var min = Math.floor((ms || 0) / 60000), h = Math.floor(min / 60);
+  if (min < 1) return tr('不到 1 分钟');
+  return h ? h + tr(' 小时 ') + (min % 60) + tr(' 分') : min + tr(' 分钟');
+}
+/* 称号按本周带薪分钟数分档 */
+function slackRank(paidMin) {
+  if (paidMin < 30)  return tr('摸鱼见习生');
+  if (paidMin < 120) return tr('带薪练习生');
+  if (paidMin < 300) return tr('摸鱼主管');
+  if (paidMin < 600) return tr('摸鱼总监');
+  return tr('首席摸鱼官');
+}
+
+function showStats() {
+  var st = PROG.stats, d, total = 0, html = '';
+  for (d = 1; d <= 5; d++) total += st.games[d] | 0;
+  var wk = st.week.id === weekId(new Date()) ? st.week : { ms: 0, paid: 0 };
+  var paidMin = Math.floor(wk.paid / 60000);
+  /* 办公皮肤下换成"工时"口吻，被人瞄到也不露馅 */
+  var office = CFG.theme === 'sheet' || CFG.theme === 'office2' || CFG.theme === 'office3';
+
+  html += '<div class="stat-hero">' +
+    '<div class="lab">' + (office ? tr('本周有效工时') : tr('本周带薪数独时长')) + '</div>' +
+    '<span class="big">' + fmtDur(wk.paid) + '</span>' +
+    (office ? '' : '<span class="rank">' + slackRank(paidMin) + '</span>') +
+    '</div>';
+  if (!office && paidMin >= 6) {
+    html += '<div class="stat-joke">' +
+      tr('≈ 开了 ') + Math.floor(paidMin / 30) + tr(' 场「本可以发邮件解决」的会') + '<br>' +
+      tr('≈ 带薪如厕 ') + Math.floor(paidMin / 6) + tr(' 次') + '<br>' +
+      tr('≈ 假装在看报表 ') + Math.floor(paidMin / 3) + tr(' 张') +
+      '</div>';
+  }
+  html += row(tr('本周游戏时长'), fmtDur(wk.ms)) +
+          row(tr('累计摸鱼'), fmtDur(st.playMs)) +
+          row(tr('总通关局数'), total + tr(' 局')) +
+          row(tr('纯净局（零提示）'), (st.clean | 0) + tr(' 局'));
+  html += '<div class="stat-sec">' + tr('各难度') + '</div>';
+  for (d = 1; d <= 5; d++) {
+    var g = st.games[d] | 0;
+    html += row(DNAME[d], g ? g + tr(' 局 · 平均 ') + fmt(st.ms[d] / g) : '—');
+  }
+  html += '<div class="note" style="margin-top:8px">' +
+    tr('「带薪」= 工作日 9:00–18:00 内计时在走的时间，按本机时钟统计；每周一清零。') + '</div>';
+
+  el.winTitle.textContent = office ? tr('工时统计') : tr('摸鱼统计');
+  el.winBody.innerHTML = html;
+  el.winOverlay.classList.remove('celebrate');
+  el.winOverlay.hidden = false;
+  syncModalLock();
+}
+
+/* ------------------------------------------------------------------ *
+ * 调试面板（开发用）
+ *   打开：网址加 ?debug=1，或任何时候按 Ctrl+Alt+Shift+D（再按一次关闭）。
+ *   打开后控制台里可用 SneakDebug.solve() 等同名函数；关闭时摘掉。
+ *   正常启动既不出现、也不注册任何全局对象。
+ *   文案一律以「🛠」开头：i18n/config.json 的 lockedContains 靠它把调试文案挡在词条外。
+ * ------------------------------------------------------------------ */
+var dbgEl = null, dbgResetArmed = false, dbgEdgeIdx = 0;
+var DBG_EDGES = ['', 'right', 'left', 'top', 'bottom'];
+
+var SneakDebugApi = {
+  /* 把所有空格/错格填成标准答案 → 走正常的通关流程（会记成绩、计入统计） */
+  solve: function () {
+    if (!S.puz || S.finished) { setStatus('🛠 这局已经结束，先开新局'); return; }
+    for (var i = 0; i < N; i++) if (!S.given[i]) { S.val[i] = S.sol[i]; S.notes[i] = 0; }
+    S.undo = []; S.redo = [];
+    afterChange();
+  },
+  /* 只弹结算浮层 + 庆祝猫，不改进度、不记成绩 */
+  celebrate: function () {
+    el.winTitle.textContent = tr('完成！');
+    el.winBody.innerHTML = '<div class="big">00:42</div>' +
+      row('🛠 这是预览', '🛠 不记成绩、不改进度');
+    el.winOverlay.classList.add('celebrate');
+    el.winOverlay.hidden = false;
+    placeWinCats();
+    syncModalLock();
+  },
+  /* 把第一条还没完成的行（kind='row'）/列（'col'）/宫（'box'）补成正确答案 → 触发完成闪光 */
+  fillUnit: function (kind) {
+    kind = kind || 'row';
+    var from = { row: 0, col: 9, box: 18 }[kind];
+    var msg = {                      // 整句写死（每句都带 🛠），不拼碎片 —— 否则碎片会被 extract.py 收成词条
+      row: ['🛠 已补满第 %d 行', '🛠 所有行都已完成'],
+      col: ['🛠 已补满第 %d 列', '🛠 所有列都已完成'],
+      box: ['🛠 已补满第 %d 宫', '🛠 所有宫都已完成']
+    }[kind];
+    if (!S.puz || S.finished) { setStatus('🛠 这局已经结束，先开新局'); return; }
+    for (var k = from; k < from + 9; k++) {
+      var need = UNITS[k].filter(function (i) { return !S.given[i] && S.val[i] !== S.sol[i]; });
+      if (!need.length) continue;
+      need.forEach(function (i) { setAnswer(i, S.sol[i]); });
+      if (!S.finished) setStatus(msg[0].replace('%d', k - from + 1));
+      return;
+    }
+    setStatus(msg[1]);
+  },
+  /* 往统计里写一份像样的假数据并打开统计页。hours = 本周带薪小时数，用来切换称号档位 */
+  fakeStats: function (hours) {
+    var st = PROG.stats, d, paid = (hours == null ? 3.4 : +hours) * 3600000;
+    st.week = { id: weekId(new Date()), ms: Math.round(paid * 1.3), paid: Math.round(paid) };
+    st.playMs = Math.max(st.playMs, 37 * 3600000);
+    for (d = 1; d <= 5; d++) if (!st.games[d]) {
+      st.games[d] = 3 * (6 - d);
+      st.ms[d] = st.games[d] * (d * 4 + 2) * 60000;
+    }
+    st.clean = Math.max(st.clean, 5);
+    saveProg();
+    showStats();
+  },
+  /* 统计采样快进：直接加 min 分钟（默认 10），带薪与否看 paid */
+  addTime: function (min, paid) {
+    var st = PROG.stats, ms = (min || 10) * 60000, wk = weekId(new Date());
+    if (st.week.id !== wk) st.week = { id: wk, ms: 0, paid: 0 };
+    st.week.ms += ms; st.playMs += ms;
+    if (paid !== false) st.week.paid += ms;
+    saveProg();
+    setStatus((paid !== false ? '🛠 统计 +%d 分钟（带薪）' : '🛠 统计 +%d 分钟').replace('%d', min || 10));
+  },
+  /* 网页预览里没有 Rust 外壳，躲边不会真的发生：这里只把页面切成躲边时的样子，
+     依次 右 → 左 → 上 → 下 → 还原。桌面版里 Rust 一发 edge-changed 就会改回去。 */
+  edge: function () {
+    var b = document.body;
+    dbgEdgeIdx = (dbgEdgeIdx + 1) % DBG_EDGES.length;
+    var e = DBG_EDGES[dbgEdgeIdx];
+    if (!e) {
+      delete b.dataset.hidden; delete b.dataset.tag; delete b.dataset.edge;
+      setStatus('🛠 已还原（不躲边）');
+      return;
+    }
+    b.dataset.mode = 'edge'; b.dataset.edge = e; b.dataset.hidden = '1'; b.dataset.tag = 'in';
+    b.style.setProperty('--tagt', (CFG.peekPx || 32) + 'px');
+    setStatus({ right: '🛠 模拟躲边：右', left: '🛠 模拟躲边：左',
+                top: '🛠 模拟躲边：上', bottom: '🛠 模拟躲边：下' }[e]);
+  },
+  /* 清空局面存档 + 进度（含统计），保留个人设置，然后刷新。点两次才执行 */
+  reset: function (force) {
+    if (!force && !dbgResetArmed) {
+      dbgResetArmed = true;
+      setStatus('🛠 再点一次「清空存档」才会执行（设置会保留）');
+      setTimeout(function () { dbgResetArmed = false; }, 4000);
+      return;
+    }
+    /* 刷新前的 pagehide/beforeunload 会调 saveGame() 把局面写回去，统计采样也可能再写一次进度：
+       先把 S.puz 置空（saveGame 见空直接返回）、停表（statTick 见停直接返回），再删键 */
+    S.puz = null; S.running = false;
+    try { localStorage.removeItem(STORE_SAVE); localStorage.removeItem(STORE_PROG); } catch (e) {}
+    location.reload();
+  }
+};
+
+function dbgInfo() {
+  if (!dbgEl) return;
+  var box = dbgEl.querySelector('.dbginfo'), st = PROG.stats, n = 0, m = S.unitDone, k;
+  for (k = 0; k < 27; k++) if (m & (1 << k)) n++;
+  /* 状态行刻意用英文/符号：不含汉字就不会被 extract.py 收进词条 */
+  box.textContent = (S.puz ? '#' + S.puz.id + ' · d' + S.puz.d : '—') +
+    ' · ⏱' + (S.running ? 'on' : 'off') + (S.finished ? ' · solved' : '') +
+    ' · units ' + n + '/27 · paid ' + Math.floor(st.week.paid / 60000) + 'm' +
+    ' · play ' + Math.floor(st.playMs / 60000) + 'm';
+}
+
+function dbgToggle(on) {
+  if (on === undefined) on = !dbgEl;
+  if (!on) {
+    if (dbgEl) { dbgEl.parentNode.removeChild(dbgEl); dbgEl = null; }
+    try { delete window.SneakDebug; } catch (e) { window.SneakDebug = undefined; }
+    return;
+  }
+  if (dbgEl) return;
+  var B = [
+    ['sec', '🛠 通关'],
+    ['solve', '🛠 立刻通关（记成绩）'],
+    ['celebrate', '🛠 只看庆祝猫（不记成绩）'],
+    ['sec', '🛠 完成动效'],
+    ['row', '🛠 补满一行'], ['col', '🛠 补满一列'], ['box', '🛠 补满一宫'],
+    ['sec', '🛠 统计'],
+    ['fake', '🛠 假数据：本周带薪 3.4 小时'],
+    ['fake12', '🛠 假数据：本周带薪 12 小时'],
+    ['add', '🛠 统计 +10 分钟（带薪）'],
+    ['sec', '🛠 其他'],
+    ['edge', '🛠 模拟躲边（右→左→上→下→还原）'],
+    ['reset', '🛠 清空存档并刷新'],
+  ];
+  dbgEl = document.createElement('div');
+  dbgEl.className = 'dbgpanel';
+  dbgEl.innerHTML = '<div class="dbghead">🛠 调试面板<button data-dbg="close" title="Ctrl+Alt+Shift+D">×</button></div>' +
+    '<div class="dbginfo"></div>' +
+    B.map(function (b) {
+      return b[0] === 'sec' ? '<div class="dbgsec">' + b[1] + '</div>'
+        : '<button data-dbg="' + b[0] + '"' + (b[0] === 'reset' ? ' class="warn"' : '') + '>' + b[1] + '</button>';
+    }).join('');
+  dbgEl.addEventListener('click', function (e) {
+    var t = e.target.closest ? e.target.closest('[data-dbg]') : null;
+    if (!t) return;
+    var A = SneakDebugApi;
+    switch (t.dataset.dbg) {
+      case 'close': dbgToggle(false); return;
+      case 'solve': A.solve(); break;
+      case 'celebrate': A.celebrate(); break;
+      case 'row': case 'col': case 'box': A.fillUnit(t.dataset.dbg); break;
+      case 'fake': A.fakeStats(3.4); break;
+      case 'fake12': A.fakeStats(12); break;
+      case 'add': A.addTime(10, true); break;
+      case 'edge': A.edge(); break;
+      case 'reset': A.reset(); break;
+    }
+    t.blur();                      // 交还焦点，数字键继续给棋盘
+    dbgInfo();
+  });
+  document.body.appendChild(dbgEl);
+  window.SneakDebug = SneakDebugApi;
+  dbgInfo();
+}
+
+function dbgBoot() {
+  if (/[?&]debug=1(&|$)/.test(location.search)) dbgToggle(true);
+  document.addEventListener('keydown', function (e) {
+    if (e.ctrlKey && e.altKey && e.shiftKey && e.code === 'KeyD') { e.preventDefault(); dbgToggle(); }
+  });
+  setInterval(dbgInfo, 1000);      // 面板关着时 dbgInfo 直接返回
 }
 
 function showHelp() {
@@ -5625,7 +6122,7 @@ function boot() {
   ['app', 'bar', 'stage', 'tools', 'board', 'pad', 'counts', 'timer', 'status', 'diff',
    'pidInput', 'btnCopy', 'btnGo', 'btnHint', 'btnMin', 'btnMax', 'btnClose',
    'guideBtn', 'guidePop', 'menu', 'submenu', 'btnRandomTop', 'btnSettingsTop',
-   'brandCat', 'statusCat', 'frameCat',
+   'brandCat', 'statusCat', 'frameCat', 'winCatL', 'winCatR',
    // ⑤ 底部两行的容器（layout() 量高度用）与 ② 排行榜浮窗
    'foot', 'lbPop',
    'winOverlay', 'winTitle', 'winBody', 'btnNext',
@@ -5671,6 +6168,8 @@ function boot() {
      必须与 250ms 心跳分开起：表一停心跳就被 clearInterval，
      挂在一起就恰好在"该复查"的时刻消失。 */
   hideWatchStart();
+  statStart();                // 摸鱼统计采样（15s 一次，计时停着时什么都不做）
+  dbgBoot();                  // 调试面板：?debug=1 或 Ctrl+Alt+Shift+D
 
   /* Tauri 侧：把初始设置回灌 Rust，并订阅贴边/老板键事件 */
   if (Bridge.isDesktop) {
