@@ -1,0 +1,109 @@
+/* ---------- 主题 5/7：办公1·表格（模拟 Excel，策划配色） ----------
+   策划指定的四个色：
+     #217346 Excel 品牌绿（标题栏那抹绿）
+     #F3F3F3 单元格浅灰底
+     #E6E6E6 网格线灰
+     #FFFFFF 白色前景格
+   意图是"看上去就是一个 Excel 表格"，混在办公场景里最不引人注意。
+   所以除了配色，还把圆角压到3px、格线改成 Excel 那种均匀细线。 */
+body[data-theme="sheet"]{
+  --shell:#dadada;
+  --panel:#ffffff; --bg:#f3f3f3;
+  --ink:#1a1a1a; --dim:#5a5a5a; --faint:#8c8c8c;
+  --line:#e6e6e6; --block:#a0a0a0; --accent:#217346;
+  --given:#217346; --hint:#217346;
+  --hl:#e2f0e9; --hl2:#d0e6da;
+  --err-bg:#ffe0e0; --err-ink:#c0392b;
+  --sel:#217346;
+  --lamp-on:#f0c000; --lamp-base:#a08000;
+  --shadow:0 8px 24px rgba(26,26,26,.16);
+  --radius:3px;                /* Excel 的直角观感 */
+  /* 表格皮肤：顶栏整条是 Excel 绿条（见下面 .bar 规则），
+     所以两行的行底色必须让位 —— 否则会在绿条上盖出两条灰带。 */
+  --barbg:transparent;              /* 顶栏让位给彩色 .bar */
+  --footbg:var(--bg);               /* 底栏保留 Excel 灰底（与棋盘白底区分） */
+}
+body[data-theme="sheet"] .app{ border-radius:3px; }
+/* 顶栏做成 Excel 的绿条 */
+body[data-theme="sheet"] .bar{
+  background:var(--accent); color:#fff;
+  border-bottom:1px solid #1a5c38;
+  /* BUG③ 修复：绿条左右+上贴边出血，更像 Excel 标题栏 */
+  margin:calc(-1 * var(--pad)) calc(-1 * var(--pad)) 9px;
+  padding:9px var(--pad);
+  border-radius:0;
+}
+body[data-theme="sheet"] .bar .dim,
+body[data-theme="sheet"] .bar .faint{ color:#cfe3d8; }
+/* 顶栏里的控件默认是白底（--panel/#fff），压在 Excel 绿条上极其扎眼。
+   Excel 自己的标题栏控件也是深底浅字，这里跟着改成半透明深绿，
+   保持"一整条绿"的观感。 */
+body[data-theme="sheet"] .bar select,
+body[data-theme="sheet"] .bar input,
+body[data-theme="sheet"] .bar button,
+body[data-theme="sheet"] .bar select,
+body[data-theme="sheet"] .bar input,
+body[data-theme="sheet"] .bar button,
+body[data-theme="sheet"] .bar .idbox{
+  background:rgba(255,255,255,.16);
+  border-color:rgba(255,255,255,.34);
+  color:#fff;
+}
+body[data-theme="sheet"] .bar .idbox{ border-radius:3px; }
+body[data-theme="sheet"] .bar .pidinput{ color:#fff; }
+body[data-theme="sheet"] .bar .pidinput::placeholder{ color:#bcd8c9; }
+/* 去掉 .bar 限定：设置页（.sctl）里的下拉同样需要这条，原来只有顶栏生效。 */
+body[data-theme="sheet"] select option{ background:#fff; color:#1a1a1a; }
+body[data-theme="sheet"] .bar .dot{ background:#fff; }
+body[data-theme="sheet"] .timer,
+body[data-theme="sheet"] .guide{
+  background:transparent; border:1px dashed rgba(255,255,255,.34);
+  color:#fff; border-radius:3px; padding:1px 7px;
+}
+body[data-theme="sheet"] .guide:hover{color:#fff;border-color:#fff}
+/* 指南按钮本轮从顶1 移到了**底1**（.foot 内）。上面那条白字白虚线是给
+   彩色标题栏（.bar，Excel 绿条上）准备的；.foot 在这套皮肤里是 #E6E6E6 浅灰，
+   白字白虚线会直接看不见。所以在 .foot 里把它改回与其它底栏按钮同一套
+   深字 + 品牌色虚线（虚线仍保留 = "这是悬浮窗触发器"的提示）。 */
+body[data-theme="sheet"] .foot .guide{
+  background:transparent; border:1px dashed #BFBFBF; color:#1a1a1a; border-radius:3px;
+  padding:0;   /* 方形按钮：横向 padding 会把 22px 挤成瘦条，必须清掉 */
+}
+body[data-theme="sheet"] .foot .guide:hover{ color:#217346; border-color:#217346; }
+body[data-theme="sheet"] .board{
+  border-radius:0;
+  box-shadow:inset 0 0 0 1px #d0d0d0;
+}
+/* Excel 的宫线比默认细一档：默认 2px 粗线太"游戏"，改成 1px 深灰 */
+body[data-theme="sheet"] .cell.r3{ border-right:1px solid #b8b8b8; }
+body[data-theme="sheet"] .cell.b3{ border-bottom:1px solid #b8b8b8; }
+/* 策划：办公1 棋盘上下的多余背景织成"表格纸"（类似图二）——
+   一个背景格 = 棋盘**横着相连的 3 小格合并成的长方形**（宽 3×--cell、高 1×--cell），
+   线用棋盘同款细线（--line，即棋盘内 1px 格线色 #E6E6E6）。
+   只铺 background-image，底色仍透明（.app 的白底透出）。
+   相位对齐：background-position 由 JS（layout() 末尾的 alignSheetWeave()）
+   按棋盘实际位置回填，让背景线与棋盘的边框/格线连成一气，
+   棋盘像"画在这张表格纸的正中"，而不是浮在一张错位的网格上。 */
+body[data-theme="sheet"] .stage{
+  background-image:
+    linear-gradient(to right, var(--line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+  background-size: calc(var(--cell) * 3) var(--cell);
+  background-repeat: repeat;
+  /* 策划本轮：游戏界面左右两边各一条 10px 的 #E6E6E6 边界，
+     竖向上从 顶2 一直打到底1（所以上下各吃掉 .bar/.foot 的 9px 间距、
+     左右吃掉 .app 的 --pad，四边出血到窗口边缘）。
+     用 **inset box-shadow** 而不是 padding / 伪元素：
+       · padding 会把棋盘挤窄、牵动 layout() 的格子尺寸；
+       · 伪元素 absolute 会盖在棋盘上面（z-index 要额外处理）；
+       · inset 阴影画在**背景之上、内容之下**，既不占位也不会盖住棋盘，
+         还能顺势盖掉这 10px 里的表格纸网格线（边界内不该有织纹）。 */
+  margin:-9px calc(-1 * var(--pad));
+  /* 策划本轮：边界加宽到 15px，并新增 顶2 正下方一条 15px 高的横向边界 ——
+     左、右、上三边围成 "冂" 形框，下边由 底1 的 #E6E6E6 收口。 */
+  box-shadow:
+    inset  15px 0 0 #E6E6E6,
+    inset -15px 0 0 #E6E6E6,
+    inset  0 15px 0 #E6E6E6;
+}
+

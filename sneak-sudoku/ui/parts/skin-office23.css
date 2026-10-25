@@ -1,0 +1,280 @@
+/* ===== 办公2 / 办公3：由皮肤「表格」(sheet) 派生，仅把品牌绿 #217346 替换为各自强调色 =====
+   办公2 = #2B579A（Office 蓝）  办公3 = #B7472A（砖橙）。其余配色/圆角/网格线完全沿用表格皮肤。 */
+body[data-theme="office2"]{
+  --shell:#dadada;
+  --panel:#ffffff; --bg:#f3f3f3;
+  --ink:#1a1a1a; --dim:#5a5a5a; --faint:#8c8c8c;
+  --line:#e6e6e6; --block:#a0a0a0; --accent:#2B579A;
+  --given:#2B579A; --hint:#2B579A;
+  --hl:#E3E9F2; --hl2:#D2DBEA;
+  --err-bg:#ffe0e0; --err-ink:#c0392b;
+  --sel:#2B579A;
+  --lamp-on:#f0c000; --lamp-base:#a08000;
+  --shadow:0 8px 24px rgba(26,26,26,.16);
+  --radius:3px;                /* Excel 的直角观感 */
+  --barbg:transparent;         /* 顶栏让位给彩色 .bar（Office 蓝标题栏）*/
+  --footbg:var(--bg);          /* 底栏保留 Excel 灰底 */
+}
+body[data-theme="office2"] .app{ border-radius:3px; background:#FFFFFF; }
+body[data-theme="office2"] .bar{
+  background:var(--accent); color:#fff;
+  border-bottom:1px solid #22467B;
+  /* BUG③ 修复：绿条左右+上贴边出血，更像 Excel 标题栏 */
+  margin:calc(-1 * var(--pad)) calc(-1 * var(--pad)) 9px;
+  padding:9px var(--pad);
+  border-radius:0;
+}
+body[data-theme="office2"] .bar .dim,
+body[data-theme="office2"] .bar .faint{ color:#D1DBE9; }
+body[data-theme="office2"] .bar select,
+body[data-theme="office2"] .bar input,
+body[data-theme="office2"] .bar button,
+body[data-theme="office2"] .bar .idbox{
+  background:rgba(255,255,255,.16);
+  border-color:rgba(255,255,255,.34);
+  color:#fff;
+}
+body[data-theme="office2"] .bar .idbox{ border-radius:3px; }
+body[data-theme="office2"] .bar .pidinput{ color:#fff; }
+body[data-theme="office2"] .bar .pidinput::placeholder{ color:#BFCDE1; }
+body[data-theme="office2"] select option{ background:#fff; color:#1a1a1a; }
+body[data-theme="office2"] .bar .dot{ background:#fff; }
+body[data-theme="office2"] .timer,
+body[data-theme="office2"] .guide{
+  background:transparent; border:1px dashed rgba(255,255,255,.34);
+  color:#fff; border-radius:3px; padding:1px 7px;
+}
+body[data-theme="office2"] .guide:hover{color:#fff;border-color:#fff}
+/* 指南按钮已移到底1；.foot 在办公2 里是 #E6E6E6 浅灰，白字看不见 → 改深字。 */
+body[data-theme="office2"] .foot .guide{
+  background:transparent; border:1px dashed #BFBFBF; color:#1a1a1a; border-radius:3px;
+  padding:0;   /* 方形按钮：清掉横向 padding */
+}
+body[data-theme="office2"] .foot .guide:hover{ color:#2B579A; border-color:#2B579A; }
+/* 办公2：以棋盘左右各 +10px 为两条竖线，从 顶2 连到 底1；
+   竖线到窗口左右边框之间（左右两条满高侧带）整片 #E6E6E6。
+   实现：.stage 整片灰底、出血到窗口边缘；.boardmat 接管为白色中列
+   （宽=棋盘+20px、满高）把棋盘兜住；棋盘上/下在中列内仍是白。
+   .boardmat 默认 display:contents（见基础样式），仅 office2 下接管中列。 */
+body[data-theme="office2"] .stage{
+  /* 上下各吃掉 顶2 的 margin-bottom / 底1 的 margin-top（各 9px，见 .bar/.foot 基础样式），
+     否则四角会露出 9px 白缝，灰侧带无法真正"上至顶2、下至底1"。 */
+  margin:-9px calc(-1 * var(--pad));
+  background:#E6E6E6;
+}
+body[data-theme="office2"] .boardmat{
+  display:flex; align-items:center;
+  align-self:stretch;          /* 满高：竖线从 顶2 一直到底1 */
+  flex:0 0 auto;
+  background:#FFFFFF;          /* 白色中列，兜住棋盘 */
+  /* 左：白中列左边线 = 棋盘左缘 −30px（固定）。
+     右：白中列右边线 = 数字牌右缘 +30px（**以数字牌为基准**，非棋盘右缘）。
+     数字牌宽度随格子尺寸变化（实测 49~80px），padding-right 无法写死，
+     这里的 120px 只是"数字牌 80px 时"的典型值，由 syncOffice2Mat() 按实测宽度校正。 */
+  padding:0 120px 0 30px;
+  /* 负 margin 抵消背景 padding，使 .stage 居中组尺寸不受背景影响
+     → 数字牌与棋盘位置不变（数字牌左缘恒在棋盘右缘 +10px）。
+     margin-right = 10 − padding-right；JS 会按实测宽度同步校正这对值。 */
+  margin-left:-20px; margin-right:-110px;
+  min-height:0;
+}
+body[data-theme="office2"] .board{
+  border-radius:0;
+  box-shadow:inset 0 0 0 1px #d0d0d0;
+}
+/* 数字牌在灰侧带里：按键改白底，保证与灰底对比（原先 var(--bg)=#f3f3f3 与灰几乎同色） */
+body[data-theme="office2"] .key{ background:#FFFFFF; border-color:#C8C8C8; }
+/* 数字牌再左移 10px（视觉偏移，不参与 flex 布局，因此不影响棋盘与居中组位置） */
+body[data-theme="office2"] .numpad{ position:relative; left:-10px; }
+body[data-theme="office2"] .cell.r3{ border-right:1px solid #b8b8b8; }
+body[data-theme="office2"] .cell.b3{ border-bottom:1px solid #b8b8b8; }
+html[data-shell="web"] body[data-theme="office2"]{
+  background:linear-gradient(160deg,#f0f0f0 0%,#dcdcdc 100%);
+}
+body[data-theme="office2"] .restarttop{ background:rgba(255,255,255,.16); color:#fff;
+  border-color:rgba(255,255,255,.34); border-radius:0 3px 3px 0; }
+body[data-theme="office2"] .restarttop:hover{ background:rgba(255,255,255,.28); color:#fff }
+body[data-theme="office2"] .setbtn{ background:#fff; color:#1a1a1a; border-color:#2B579A; }
+body[data-theme="office2"] .setbtn:hover{ background:#E3E9F2; color:#2B579A }
+body[data-theme="office2"] .segsw{ border-radius:3px; background:#F7F7F7; border-color:#BFBFBF }
+body[data-theme="office2"] .segsw button{ border-left-color:#D6D6D6; color:#1a1a1a }
+body[data-theme="office2"] .segsw button[aria-checked="true"]{ background:#2B579A; color:#fff }
+body[data-theme="office2"] .segsw button:not([aria-checked="true"]):hover{ background:#D6D6D6 }
+body[data-theme="office2"] .bar select,
+body[data-theme="office2"] .bar input,
+body[data-theme="office2"] .bar button,
+body[data-theme="office2"] .bar .idbox{ background:rgba(255,255,255,.16); border-color:rgba(255,255,255,.34); color:#fff }
+body[data-theme="office2"] .bar .restarttop{ background:rgba(255,255,255,.16); color:#fff; border-color:rgba(255,255,255,.34) }
+body[data-theme="office2"] .bar .segsw{ background:rgba(255,255,255,.16); border-color:rgba(255,255,255,.34) }
+body[data-theme="office2"] .bar .segsw button{ border-left-color:rgba(255,255,255,.34); color:#EBEFF5 }
+body[data-theme="office2"] .bar .segsw button[aria-checked="true"]{ background:#fff; color:#2B579A }
+body[data-theme="office2"] #menu,
+body[data-theme="office2"] #submenu,
+body[data-theme="office2"] #setOverlay .card{
+  background:#E6E6E6; color:#1a1a1a;
+  border:1px solid #BFBFBF;
+  border-radius:3px;
+  box-shadow:0 4px 14px rgba(26,26,26,.14);
+}
+body[data-theme="office2"] #menu .mi:hover,
+body[data-theme="office2"] #submenu .mi:hover{ background:#D6D6D6; }
+body[data-theme="office2"] #menu .mi .val,
+body[data-theme="office2"] #submenu .mi .val{ color:#4a4a4a; }
+body[data-theme="office2"] #menu .mi .arrow,
+body[data-theme="office2"] #submenu .mi .arrow{ color:#4a4a4a; }
+body[data-theme="office2"] #menu .sep,
+body[data-theme="office2"] #submenu .sep{ background:#C8C8C8; }
+body[data-theme="office2"] .tools{
+  background:#F3F3F3;
+  /* 策划：去掉办公皮肤底端分隔线（原来是 border-top:1px solid #C8C8C8）。
+     **不动任何 margin/padding**，因此底1 按钮位置与前四套皮肤完全一致。 */
+  margin-left:calc(-1 * var(--pad));
+  margin-right:calc(-1 * var(--pad));
+  padding-left:var(--pad); padding-right:var(--pad);
+  border-radius:0;
+}
+body[data-theme="office2"] .tools button{
+  background:#F7F7F7; border-color:#BFBFBF; border-radius:3px; color:#1a1a1a;
+}
+body[data-theme="office2"] .tools button:hover{ border-color:#2B579A; color:#2B579A }
+body[data-theme="office2"] .foot{
+  background:#F3F3F3;
+  margin-left:calc(-1 * var(--pad));
+  margin-right:calc(-1 * var(--pad));
+  margin-bottom:calc(-1 * var(--pad));
+  padding-left:var(--pad);
+  padding-right:var(--pad);
+  padding-bottom:calc(var(--pad) + 6px);   /* 恢复原状：按钮位置与前四套一致，不调整 */
+  border-bottom-left-radius:3px;
+  border-bottom-right-radius:3px;
+}
+body[data-theme="office2"] .footrow{ background:#F3F3F3 }
+body[data-theme="office2"] #setOverlay .sethead{ background:#E6E6E6; }
+body[data-theme="office2"] #setOverlay .card *{ border-color:#C8C8C8; }
+body[data-theme="office2"] #boot{ background:#F3F3F3; }
+body[data-theme="office2"] #boot .btrack{ background:#D6D6D6; border-radius:0 }
+body[data-theme="office2"] #boot .bfill{ background:#2B579A; border-radius:0 }
+
+body[data-theme="office3"]{
+  --shell:#dadada;
+  --panel:#ffffff; --bg:#f3f3f3;
+  --ink:#1a1a1a; --dim:#5a5a5a; --faint:#8c8c8c;
+  --line:#e6e6e6; --block:#a0a0a0; --accent:#B7472A;
+  --given:#B7472A; --hint:#B7472A;
+  --hl:#F6E7E3; --hl2:#F0D8D2;
+  --err-bg:#ffe0e0; --err-ink:#c0392b;
+  --sel:#B7472A;
+  --lamp-on:#f0c000; --lamp-base:#a08000;
+  --shadow:0 8px 24px rgba(26,26,26,.16);
+  --radius:3px;                /* Excel 的直角观感 */
+  --barbg:transparent;         /* 顶栏让位给彩色 .bar（砖橙标题栏）*/
+  --footbg:var(--bg);          /* 底栏保留 Excel 灰底 */
+}
+body[data-theme="office3"] .app{ border-radius:3px; }
+body[data-theme="office3"] .bar{
+  background:var(--accent); color:#fff;
+  border-bottom:1px solid #923922;
+  /* BUG③ 修复：绿条左右+上贴边出血，更像 Excel 标题栏 */
+  margin:calc(-1 * var(--pad)) calc(-1 * var(--pad)) 9px;
+  padding:9px var(--pad);
+  border-radius:0;
+}
+body[data-theme="office3"] .bar .dim,
+body[data-theme="office3"] .bar .faint{ color:#EFD7D1; }
+body[data-theme="office3"] .bar select,
+body[data-theme="office3"] .bar input,
+body[data-theme="office3"] .bar button,
+body[data-theme="office3"] .bar .idbox{
+  background:rgba(255,255,255,.16);
+  border-color:rgba(255,255,255,.34);
+  color:#fff;
+}
+body[data-theme="office3"] .bar .idbox{ border-radius:3px; }
+body[data-theme="office3"] .bar .pidinput{ color:#fff; }
+body[data-theme="office3"] .bar .pidinput::placeholder{ color:#E9C7BF; }
+body[data-theme="office3"] select option{ background:#fff; color:#1a1a1a; }
+body[data-theme="office3"] .bar .dot{ background:#fff; }
+body[data-theme="office3"] .timer,
+body[data-theme="office3"] .guide{
+  background:transparent; border:1px dashed rgba(255,255,255,.34);
+  color:#fff; border-radius:3px; padding:1px 7px;
+}
+body[data-theme="office3"] .guide:hover{color:#fff;border-color:#fff}
+/* 指南按钮已移到底1；.foot 在办公3 里是 #E6E6E6 浅灰，白字看不见 → 改深字。 */
+body[data-theme="office3"] .foot .guide{
+  background:transparent; border:1px dashed #BFBFBF; color:#1a1a1a; border-radius:3px;
+  padding:0;   /* 方形按钮：清掉横向 padding */
+}
+body[data-theme="office3"] .foot .guide:hover{ color:#B7472A; border-color:#B7472A; }
+body[data-theme="office3"] .board{
+  border-radius:0;
+  box-shadow:inset 0 0 0 1px #d0d0d0;
+}
+body[data-theme="office3"] .cell.r3{ border-right:1px solid #b8b8b8; }
+body[data-theme="office3"] .cell.b3{ border-bottom:1px solid #b8b8b8; }
+html[data-shell="web"] body[data-theme="office3"]{
+  background:linear-gradient(160deg,#f0f0f0 0%,#dcdcdc 100%);
+}
+body[data-theme="office3"] .restarttop{ background:rgba(255,255,255,.16); color:#fff;
+  border-color:rgba(255,255,255,.34); border-radius:0 3px 3px 0; }
+body[data-theme="office3"] .restarttop:hover{ background:rgba(255,255,255,.28); color:#fff }
+body[data-theme="office3"] .setbtn{ background:#fff; color:#1a1a1a; border-color:#B7472A; }
+body[data-theme="office3"] .setbtn:hover{ background:#F6E7E3; color:#B7472A }
+body[data-theme="office3"] .segsw{ border-radius:3px; background:#F7F7F7; border-color:#BFBFBF }
+body[data-theme="office3"] .segsw button{ border-left-color:#D6D6D6; color:#1a1a1a }
+body[data-theme="office3"] .segsw button[aria-checked="true"]{ background:#B7472A; color:#fff }
+body[data-theme="office3"] .segsw button:not([aria-checked="true"]):hover{ background:#D6D6D6 }
+body[data-theme="office3"] .bar select,
+body[data-theme="office3"] .bar input,
+body[data-theme="office3"] .bar button,
+body[data-theme="office3"] .bar .idbox{ background:rgba(255,255,255,.16); border-color:rgba(255,255,255,.34); color:#fff }
+body[data-theme="office3"] .bar .restarttop{ background:rgba(255,255,255,.16); color:#fff; border-color:rgba(255,255,255,.34) }
+body[data-theme="office3"] .bar .segsw{ background:rgba(255,255,255,.16); border-color:rgba(255,255,255,.34) }
+body[data-theme="office3"] .bar .segsw button{ border-left-color:rgba(255,255,255,.34); color:#F8EEEB }
+body[data-theme="office3"] .bar .segsw button[aria-checked="true"]{ background:#fff; color:#B7472A }
+body[data-theme="office3"] #menu,
+body[data-theme="office3"] #submenu,
+body[data-theme="office3"] #setOverlay .card{
+  background:#E6E6E6; color:#1a1a1a;
+  border:1px solid #BFBFBF;
+  border-radius:3px;
+  box-shadow:0 4px 14px rgba(26,26,26,.14);
+}
+body[data-theme="office3"] #menu .mi:hover,
+body[data-theme="office3"] #submenu .mi:hover{ background:#D6D6D6; }
+body[data-theme="office3"] #menu .mi .val,
+body[data-theme="office3"] #submenu .mi .val{ color:#4a4a4a; }
+body[data-theme="office3"] #menu .mi .arrow,
+body[data-theme="office3"] #submenu .mi .arrow{ color:#4a4a4a; }
+body[data-theme="office3"] #menu .sep,
+body[data-theme="office3"] #submenu .sep{ background:#C8C8C8; }
+body[data-theme="office3"] .tools{
+  background:#E6E6E6;
+  /* 策划：去掉办公皮肤底端分隔线（原来是 border-top:1px solid #C8C8C8）。
+     **不动任何 margin/padding**，因此底1 按钮位置与前四套皮肤完全一致。 */
+  margin-left:calc(-1 * var(--pad));
+  margin-right:calc(-1 * var(--pad));
+  padding-left:var(--pad); padding-right:var(--pad);
+  border-radius:0;
+}
+body[data-theme="office3"] .tools button{
+  background:#F7F7F7; border-color:#BFBFBF; border-radius:3px; color:#1a1a1a;
+}
+body[data-theme="office3"] .tools button:hover{ border-color:#B7472A; color:#B7472A }
+body[data-theme="office3"] .foot{
+  background:#E6E6E6;
+  margin-left:calc(-1 * var(--pad));
+  margin-right:calc(-1 * var(--pad));
+  margin-bottom:calc(-1 * var(--pad));
+  padding-left:var(--pad);
+  padding-right:var(--pad);
+  padding-bottom:calc(var(--pad) + 6px);   /* 恢复原状：按钮位置与前四套一致，不调整 */
+  border-bottom-left-radius:3px;
+  border-bottom-right-radius:3px;
+}
+body[data-theme="office3"] .footrow{ background:#E6E6E6 }
+body[data-theme="office3"] #setOverlay .sethead{ background:#E6E6E6; }
+body[data-theme="office3"] #setOverlay .card *{ border-color:#C8C8C8; }
+body[data-theme="office3"] #boot{ background:#F3F3F3; }
+body[data-theme="office3"] #boot .btrack{ background:#D6D6D6; border-radius:0 }
+body[data-theme="office3"] #boot .bfill{ background:#B7472A; border-radius:0 }
