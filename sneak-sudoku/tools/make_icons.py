@@ -12,7 +12,6 @@
 import os
 import re
 import struct
-import sys
 import zlib
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -25,11 +24,8 @@ def load_cat():
     :root 块在文件最前面, 所以对每个变量取**第一次**出现即是默认主题值
     (后面的深色主题覆盖不用管 —— 图标永远用经典配色)。
     """
-    # 猫的代码已拆到 ui/parts/cat.js，先把 include 展开再解析
-    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-    from build_index import resolve_includes
     with open(TPL, encoding="utf-8") as f:
-        html = resolve_includes(f.read(), os.path.dirname(TPL))
+        html = f.read()
     rows = re.findall(r"'([^']*)'",
                       re.search(r"var CAT_BASE = \[(.*?)\];", html, re.S).group(1))
     pal_vars = re.findall(r"(\w): '(--cat-\w+)'",
