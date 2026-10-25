@@ -150,115 +150,7 @@ body[data-theme="glass"]    ::-webkit-scrollbar-thumb:hover{
 }
 
 
-/* ---------- 主题 5/7：办公1·表格（模拟 Excel，策划配色） ----------
-   策划指定的四个色：
-     #217346 Excel 品牌绿（标题栏那抹绿）
-     #F3F3F3 单元格浅灰底
-     #E6E6E6 网格线灰
-     #FFFFFF 白色前景格
-   意图是"看上去就是一个 Excel 表格"，混在办公场景里最不引人注意。
-   所以除了配色，还把圆角压到3px、格线改成 Excel 那种均匀细线。 */
-body[data-theme="sheet"]{
-  --shell:#dadada;
-  --panel:#ffffff; --bg:#f3f3f3;
-  --ink:#1a1a1a; --dim:#5a5a5a; --faint:#8c8c8c;
-  --line:#e6e6e6; --block:#a0a0a0; --accent:#217346;
-  --given:#217346; --hint:#217346;
-  --hl:#e2f0e9; --hl2:#d0e6da;
-  --err-bg:#ffe0e0; --err-ink:#c0392b;
-  --sel:#217346;
-  --lamp-on:#f0c000; --lamp-base:#a08000;
-  --shadow:0 8px 24px rgba(26,26,26,.16);
-  --radius:3px;                /* Excel 的直角观感 */
-  /* 表格皮肤：顶栏整条是 Excel 绿条（见下面 .bar 规则），
-     所以两行的行底色必须让位 —— 否则会在绿条上盖出两条灰带。 */
-  --barbg:transparent;              /* 顶栏让位给彩色 .bar */
-  --footbg:var(--bg);               /* 底栏保留 Excel 灰底（与棋盘白底区分） */
-}
-body[data-theme="sheet"] .app{ border-radius:3px; }
-/* 顶栏做成 Excel 的绿条 */
-body[data-theme="sheet"] .bar{
-  background:var(--accent); color:#fff;
-  border-bottom:1px solid #1a5c38;
-  /* BUG③ 修复：绿条左右+上贴边出血，更像 Excel 标题栏 */
-  margin:calc(-1 * var(--pad)) calc(-1 * var(--pad)) 9px;
-  padding:9px var(--pad);
-  border-radius:0;
-}
-body[data-theme="sheet"] .bar .dim,
-body[data-theme="sheet"] .bar .faint{ color:#cfe3d8; }
-/* 顶栏里的控件默认是白底（--panel/#fff），压在 Excel 绿条上极其扎眼。
-   Excel 自己的标题栏控件也是深底浅字，这里跟着改成半透明深绿，
-   保持"一整条绿"的观感。 */
-body[data-theme="sheet"] .bar select,
-body[data-theme="sheet"] .bar input,
-body[data-theme="sheet"] .bar button,
-body[data-theme="sheet"] .bar select,
-body[data-theme="sheet"] .bar input,
-body[data-theme="sheet"] .bar button,
-body[data-theme="sheet"] .bar .idbox{
-  background:rgba(255,255,255,.16);
-  border-color:rgba(255,255,255,.34);
-  color:#fff;
-}
-body[data-theme="sheet"] .bar .idbox{ border-radius:3px; }
-body[data-theme="sheet"] .bar .pidinput{ color:#fff; }
-body[data-theme="sheet"] .bar .pidinput::placeholder{ color:#bcd8c9; }
-/* 去掉 .bar 限定：设置页（.sctl）里的下拉同样需要这条，原来只有顶栏生效。 */
-body[data-theme="sheet"] select option{ background:#fff; color:#1a1a1a; }
-body[data-theme="sheet"] .bar .dot{ background:#fff; }
-body[data-theme="sheet"] .timer,
-body[data-theme="sheet"] .guide{
-  background:transparent; border:1px dashed rgba(255,255,255,.34);
-  color:#fff; border-radius:3px; padding:1px 7px;
-}
-body[data-theme="sheet"] .guide:hover{color:#fff;border-color:#fff}
-/* 指南按钮本轮从顶1 移到了**底1**（.foot 内）。上面那条白字白虚线是给
-   彩色标题栏（.bar，Excel 绿条上）准备的；.foot 在这套皮肤里是 #E6E6E6 浅灰，
-   白字白虚线会直接看不见。所以在 .foot 里把它改回与其它底栏按钮同一套
-   深字 + 品牌色虚线（虚线仍保留 = "这是悬浮窗触发器"的提示）。 */
-body[data-theme="sheet"] .foot .guide{
-  background:transparent; border:1px dashed #BFBFBF; color:#1a1a1a; border-radius:3px;
-  padding:0;   /* 方形按钮：横向 padding 会把 22px 挤成瘦条，必须清掉 */
-}
-body[data-theme="sheet"] .foot .guide:hover{ color:#217346; border-color:#217346; }
-body[data-theme="sheet"] .board{
-  border-radius:0;
-  box-shadow:inset 0 0 0 1px #d0d0d0;
-}
-/* Excel 的宫线比默认细一档：默认 2px 粗线太"游戏"，改成 1px 深灰 */
-body[data-theme="sheet"] .cell.r3{ border-right:1px solid #b8b8b8; }
-body[data-theme="sheet"] .cell.b3{ border-bottom:1px solid #b8b8b8; }
-/* 策划：办公1 棋盘上下的多余背景织成"表格纸"（类似图二）——
-   一个背景格 = 棋盘**横着相连的 3 小格合并成的长方形**（宽 3×--cell、高 1×--cell），
-   线用棋盘同款细线（--line，即棋盘内 1px 格线色 #E6E6E6）。
-   只铺 background-image，底色仍透明（.app 的白底透出）。
-   相位对齐：background-position 由 JS（layout() 末尾的 alignSheetWeave()）
-   按棋盘实际位置回填，让背景线与棋盘的边框/格线连成一气，
-   棋盘像"画在这张表格纸的正中"，而不是浮在一张错位的网格上。 */
-body[data-theme="sheet"] .stage{
-  background-image:
-    linear-gradient(to right, var(--line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
-  background-size: calc(var(--cell) * 3) var(--cell);
-  background-repeat: repeat;
-  /* 策划本轮：游戏界面左右两边各一条 10px 的 #E6E6E6 边界，
-     竖向上从 顶2 一直打到底1（所以上下各吃掉 .bar/.foot 的 9px 间距、
-     左右吃掉 .app 的 --pad，四边出血到窗口边缘）。
-     用 **inset box-shadow** 而不是 padding / 伪元素：
-       · padding 会把棋盘挤窄、牵动 layout() 的格子尺寸；
-       · 伪元素 absolute 会盖在棋盘上面（z-index 要额外处理）；
-       · inset 阴影画在**背景之上、内容之下**，既不占位也不会盖住棋盘，
-         还能顺势盖掉这 10px 里的表格纸网格线（边界内不该有织纹）。 */
-  margin:-9px calc(-1 * var(--pad));
-  /* 策划本轮：边界加宽到 15px，并新增 顶2 正下方一条 15px 高的横向边界 ——
-     左、右、上三边围成 "冂" 形框，下边由 底1 的 #E6E6E6 收口。 */
-  box-shadow:
-    inset  15px 0 0 #E6E6E6,
-    inset -15px 0 0 #E6E6E6,
-    inset  0 15px 0 #E6E6E6;
-}
-
+/*__INCLUDE:parts/skin-sheet.css__*/
 /* ---------- 基础重置 ---------- */
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
@@ -386,28 +278,7 @@ body[data-edge="left"]  .edgetag .etx,
 body[data-edge="right"] .edgetag .etx{
   writing-mode:vertical-rl; text-orientation:mixed;
 }
-/* ---------- 边框猫（32×32，鼠标悬停主窗口时出现在窗口边框上）----------
-   显隐规则（用户定）：鼠标悬停在**游戏主窗口**上才出现，躲边时不出现。
-   位置规则（用户定）：窗口靠屏幕右 → 猫在窗口**左**边框；靠左 → 右边框。
-   网格以「边框在左侧」为基准（两只爪子贴网格左缘 = 窗口边框线），
-   放右边框时整体 scaleX(-1) 镜像 —— 爪子永远扒在窗口边框线上。
-   镜像用独立的 scale 属性（不用 transform），探头动画走独立的 translate
-   属性，两者互不覆盖；镜像坐标下 translate 负值 = 从边框外侧滑入，
-   所以两个方向共用同一条 keyframes。 */
-.framecat{
-  display:none; position:absolute; top:calc(50% - 16px); z-index:45;
-  width:32px; height:32px; pointer-events:none;
-}
-body:not([data-hidden="1"]):hover .framecat{ display:block; }
-body[data-side="right"] .framecat{ left:0; }
-body[data-side="left"]  .framecat{ right:0; scale:-1 1; }
-@media (prefers-reduced-motion: no-preference){
-  body:not([data-hidden="1"]):hover .framecat{ animation:framecat-in .25s ease-out; }
-  @keyframes framecat-in{
-    from{ translate:-8px 0; opacity:0; }
-    to{ translate:0 0; opacity:1; }
-  }
-}
+/*__INCLUDE:parts/cat-edge-frame.css__*/
 
 /* 潜行模式下把整块内容调暗一点，透明之外再加一层"存在感降低" */
 body[data-mode="stealth"] .app{ filter:saturate(.92); }
@@ -466,19 +337,7 @@ html[data-shell="tauri"] .app{border-radius:12px}
   display:flex; align-items:center; gap:7px;
 }
 .brand .dot{width:9px;height:9px;border-radius:50%;background:var(--accent);flex:0 0 auto}
-/* ---------- 像素猫（起司猫吉祥物）----------
-   16x16 字符网格由 JS 运行时生成 SVG（见 CAT_BASE / setCatMood()）。
-   两个落点：顶栏品牌位（原 .dot 圆点换成猫头）+ 状态栏左端的状态猫。
-   颜色全走 --cat-* 变量，换主题零重绘。
-   伪装原则：猫的显眼程度与伪装等级反相关 —— 三套办公伪装皮肤下
-   猫自动灰化 + 降不透明度（白猫灰斑本来就低饱和，灰度化后近乎隐形）。 */
-.catface{ flex:0 0 auto; line-height:0; align-self:center; }
-.catface svg{ display:block; width:100%; height:100%; shape-rendering:crispEdges; }
-.brand .dot.catface{ width:16px; height:16px; border-radius:0; background:none; }
-.statuscat{ width:16px; height:16px; margin-right:5px; }
-body[data-theme="sheet"]   .catface,
-body[data-theme="office2"] .catface,
-body[data-theme="office3"] .catface{ filter:grayscale(1); opacity:.55; }
+/*__INCLUDE:parts/cat-mascot.css__*/
 .meta{display:flex;align-items:center;gap:6px;flex:0 0 auto;min-width:0}
 .grow{flex:1 1 auto;min-width:4px}
 .grow[data-dragbar]{cursor:grab}
@@ -710,8 +569,7 @@ body[data-note-compact="1"] .notes{font-size:calc((var(--cell) - 6px) / 3 * .78)
 .kn,.kc{pointer-events:none}
 .key:hover{border-color:var(--accent);color:var(--accent)}
 .key.done{color:var(--faint);background:transparent}
-.key.done .kn{text-decoration:line-through}
-/* R-1 选中格后，"候选数字牌"开启时，行列宫已占用的数字淡显（仍可点击，允许试错）；
+.key.done .kn{text-decoration:line-through}/* R-1 选中格后，"候选数字牌"开启时，行列宫已占用的数字淡显（仍可点击，允许试错）；
    关闭则该开关不生效，所有数字牌都正常显示。 */
 .key.dim{opacity:.26}
 /* R-3 剩余计数：画在数字牌【外侧】独立一列，形如 ×3，笔记不计入 */
@@ -1345,294 +1203,12 @@ body[data-theme="sheet"] #boot .bfill{ background:#217346; border-radius:0 }
 body[data-theme="glass"] #boot{ backdrop-filter:blur(18px); background:rgba(16,22,34,.72) }
 
 
-/* ===== 办公2 / 办公3：由皮肤「表格」(sheet) 派生，仅把品牌绿 #217346 替换为各自强调色 =====
-   办公2 = #2B579A（Office 蓝）  办公3 = #B7472A（砖橙）。其余配色/圆角/网格线完全沿用表格皮肤。 */
-body[data-theme="office2"]{
-  --shell:#dadada;
-  --panel:#ffffff; --bg:#f3f3f3;
-  --ink:#1a1a1a; --dim:#5a5a5a; --faint:#8c8c8c;
-  --line:#e6e6e6; --block:#a0a0a0; --accent:#2B579A;
-  --given:#2B579A; --hint:#2B579A;
-  --hl:#E3E9F2; --hl2:#D2DBEA;
-  --err-bg:#ffe0e0; --err-ink:#c0392b;
-  --sel:#2B579A;
-  --lamp-on:#f0c000; --lamp-base:#a08000;
-  --shadow:0 8px 24px rgba(26,26,26,.16);
-  --radius:3px;                /* Excel 的直角观感 */
-  --barbg:transparent;         /* 顶栏让位给彩色 .bar（Office 蓝标题栏）*/
-  --footbg:var(--bg);          /* 底栏保留 Excel 灰底 */
-}
-body[data-theme="office2"] .app{ border-radius:3px; background:#FFFFFF; }
-body[data-theme="office2"] .bar{
-  background:var(--accent); color:#fff;
-  border-bottom:1px solid #22467B;
-  /* BUG③ 修复：绿条左右+上贴边出血，更像 Excel 标题栏 */
-  margin:calc(-1 * var(--pad)) calc(-1 * var(--pad)) 9px;
-  padding:9px var(--pad);
-  border-radius:0;
-}
-body[data-theme="office2"] .bar .dim,
-body[data-theme="office2"] .bar .faint{ color:#D1DBE9; }
-body[data-theme="office2"] .bar select,
-body[data-theme="office2"] .bar input,
-body[data-theme="office2"] .bar button,
-body[data-theme="office2"] .bar .idbox{
-  background:rgba(255,255,255,.16);
-  border-color:rgba(255,255,255,.34);
-  color:#fff;
-}
-body[data-theme="office2"] .bar .idbox{ border-radius:3px; }
-body[data-theme="office2"] .bar .pidinput{ color:#fff; }
-body[data-theme="office2"] .bar .pidinput::placeholder{ color:#BFCDE1; }
-body[data-theme="office2"] select option{ background:#fff; color:#1a1a1a; }
-body[data-theme="office2"] .bar .dot{ background:#fff; }
-body[data-theme="office2"] .timer,
-body[data-theme="office2"] .guide{
-  background:transparent; border:1px dashed rgba(255,255,255,.34);
-  color:#fff; border-radius:3px; padding:1px 7px;
-}
-body[data-theme="office2"] .guide:hover{color:#fff;border-color:#fff}
-/* 指南按钮已移到底1；.foot 在办公2 里是 #E6E6E6 浅灰，白字看不见 → 改深字。 */
-body[data-theme="office2"] .foot .guide{
-  background:transparent; border:1px dashed #BFBFBF; color:#1a1a1a; border-radius:3px;
-  padding:0;   /* 方形按钮：清掉横向 padding */
-}
-body[data-theme="office2"] .foot .guide:hover{ color:#2B579A; border-color:#2B579A; }
-/* 办公2：以棋盘左右各 +10px 为两条竖线，从 顶2 连到 底1；
-   竖线到窗口左右边框之间（左右两条满高侧带）整片 #E6E6E6。
-   实现：.stage 整片灰底、出血到窗口边缘；.boardmat 接管为白色中列
-   （宽=棋盘+20px、满高）把棋盘兜住；棋盘上/下在中列内仍是白。
-   .boardmat 默认 display:contents（见基础样式），仅 office2 下接管中列。 */
-body[data-theme="office2"] .stage{
-  /* 上下各吃掉 顶2 的 margin-bottom / 底1 的 margin-top（各 9px，见 .bar/.foot 基础样式），
-     否则四角会露出 9px 白缝，灰侧带无法真正"上至顶2、下至底1"。 */
-  margin:-9px calc(-1 * var(--pad));
-  background:#E6E6E6;
-}
-body[data-theme="office2"] .boardmat{
-  display:flex; align-items:center;
-  align-self:stretch;          /* 满高：竖线从 顶2 一直到底1 */
-  flex:0 0 auto;
-  background:#FFFFFF;          /* 白色中列，兜住棋盘 */
-  /* 左：白中列左边线 = 棋盘左缘 −30px（固定）。
-     右：白中列右边线 = 数字牌右缘 +30px（**以数字牌为基准**，非棋盘右缘）。
-     数字牌宽度随格子尺寸变化（实测 49~80px），padding-right 无法写死，
-     这里的 120px 只是"数字牌 80px 时"的典型值，由 syncOffice2Mat() 按实测宽度校正。 */
-  padding:0 120px 0 30px;
-  /* 负 margin 抵消背景 padding，使 .stage 居中组尺寸不受背景影响
-     → 数字牌与棋盘位置不变（数字牌左缘恒在棋盘右缘 +10px）。
-     margin-right = 10 − padding-right；JS 会按实测宽度同步校正这对值。 */
-  margin-left:-20px; margin-right:-110px;
-  min-height:0;
-}
-body[data-theme="office2"] .board{
-  border-radius:0;
-  box-shadow:inset 0 0 0 1px #d0d0d0;
-}
-/* 数字牌在灰侧带里：按键改白底，保证与灰底对比（原先 var(--bg)=#f3f3f3 与灰几乎同色） */
-body[data-theme="office2"] .key{ background:#FFFFFF; border-color:#C8C8C8; }
-/* 数字牌再左移 10px（视觉偏移，不参与 flex 布局，因此不影响棋盘与居中组位置） */
-body[data-theme="office2"] .numpad{ position:relative; left:-10px; }
-body[data-theme="office2"] .cell.r3{ border-right:1px solid #b8b8b8; }
-body[data-theme="office2"] .cell.b3{ border-bottom:1px solid #b8b8b8; }
-html[data-shell="web"] body[data-theme="office2"]{
-  background:linear-gradient(160deg,#f0f0f0 0%,#dcdcdc 100%);
-}
-body[data-theme="office2"] .restarttop{ background:rgba(255,255,255,.16); color:#fff;
-  border-color:rgba(255,255,255,.34); border-radius:0 3px 3px 0; }
-body[data-theme="office2"] .restarttop:hover{ background:rgba(255,255,255,.28); color:#fff }
-body[data-theme="office2"] .setbtn{ background:#fff; color:#1a1a1a; border-color:#2B579A; }
-body[data-theme="office2"] .setbtn:hover{ background:#E3E9F2; color:#2B579A }
-body[data-theme="office2"] .segsw{ border-radius:3px; background:#F7F7F7; border-color:#BFBFBF }
-body[data-theme="office2"] .segsw button{ border-left-color:#D6D6D6; color:#1a1a1a }
-body[data-theme="office2"] .segsw button[aria-checked="true"]{ background:#2B579A; color:#fff }
-body[data-theme="office2"] .segsw button:not([aria-checked="true"]):hover{ background:#D6D6D6 }
-body[data-theme="office2"] .bar select,
-body[data-theme="office2"] .bar input,
-body[data-theme="office2"] .bar button,
-body[data-theme="office2"] .bar .idbox{ background:rgba(255,255,255,.16); border-color:rgba(255,255,255,.34); color:#fff }
-body[data-theme="office2"] .bar .restarttop{ background:rgba(255,255,255,.16); color:#fff; border-color:rgba(255,255,255,.34) }
-body[data-theme="office2"] .bar .segsw{ background:rgba(255,255,255,.16); border-color:rgba(255,255,255,.34) }
-body[data-theme="office2"] .bar .segsw button{ border-left-color:rgba(255,255,255,.34); color:#EBEFF5 }
-body[data-theme="office2"] .bar .segsw button[aria-checked="true"]{ background:#fff; color:#2B579A }
-body[data-theme="office2"] #menu,
-body[data-theme="office2"] #submenu,
-body[data-theme="office2"] #setOverlay .card{
-  background:#E6E6E6; color:#1a1a1a;
-  border:1px solid #BFBFBF;
-  border-radius:3px;
-  box-shadow:0 4px 14px rgba(26,26,26,.14);
-}
-body[data-theme="office2"] #menu .mi:hover,
-body[data-theme="office2"] #submenu .mi:hover{ background:#D6D6D6; }
-body[data-theme="office2"] #menu .mi .val,
-body[data-theme="office2"] #submenu .mi .val{ color:#4a4a4a; }
-body[data-theme="office2"] #menu .mi .arrow,
-body[data-theme="office2"] #submenu .mi .arrow{ color:#4a4a4a; }
-body[data-theme="office2"] #menu .sep,
-body[data-theme="office2"] #submenu .sep{ background:#C8C8C8; }
-body[data-theme="office2"] .tools{
-  background:#F3F3F3;
-  /* 策划：去掉办公皮肤底端分隔线（原来是 border-top:1px solid #C8C8C8）。
-     **不动任何 margin/padding**，因此底1 按钮位置与前四套皮肤完全一致。 */
-  margin-left:calc(-1 * var(--pad));
-  margin-right:calc(-1 * var(--pad));
-  padding-left:var(--pad); padding-right:var(--pad);
-  border-radius:0;
-}
-body[data-theme="office2"] .tools button{
-  background:#F7F7F7; border-color:#BFBFBF; border-radius:3px; color:#1a1a1a;
-}
-body[data-theme="office2"] .tools button:hover{ border-color:#2B579A; color:#2B579A }
-body[data-theme="office2"] .foot{
-  background:#F3F3F3;
-  margin-left:calc(-1 * var(--pad));
-  margin-right:calc(-1 * var(--pad));
-  margin-bottom:calc(-1 * var(--pad));
-  padding-left:var(--pad);
-  padding-right:var(--pad);
-  padding-bottom:calc(var(--pad) + 6px);   /* 恢复原状：按钮位置与前四套一致，不调整 */
-  border-bottom-left-radius:3px;
-  border-bottom-right-radius:3px;
-}
-body[data-theme="office2"] .footrow{ background:#F3F3F3 }
-body[data-theme="office2"] #setOverlay .sethead{ background:#E6E6E6; }
-body[data-theme="office2"] #setOverlay .card *{ border-color:#C8C8C8; }
-body[data-theme="office2"] #boot{ background:#F3F3F3; }
-body[data-theme="office2"] #boot .btrack{ background:#D6D6D6; border-radius:0 }
-body[data-theme="office2"] #boot .bfill{ background:#2B579A; border-radius:0 }
-
-body[data-theme="office3"]{
-  --shell:#dadada;
-  --panel:#ffffff; --bg:#f3f3f3;
-  --ink:#1a1a1a; --dim:#5a5a5a; --faint:#8c8c8c;
-  --line:#e6e6e6; --block:#a0a0a0; --accent:#B7472A;
-  --given:#B7472A; --hint:#B7472A;
-  --hl:#F6E7E3; --hl2:#F0D8D2;
-  --err-bg:#ffe0e0; --err-ink:#c0392b;
-  --sel:#B7472A;
-  --lamp-on:#f0c000; --lamp-base:#a08000;
-  --shadow:0 8px 24px rgba(26,26,26,.16);
-  --radius:3px;                /* Excel 的直角观感 */
-  --barbg:transparent;         /* 顶栏让位给彩色 .bar（砖橙标题栏）*/
-  --footbg:var(--bg);          /* 底栏保留 Excel 灰底 */
-}
-body[data-theme="office3"] .app{ border-radius:3px; }
-body[data-theme="office3"] .bar{
-  background:var(--accent); color:#fff;
-  border-bottom:1px solid #923922;
-  /* BUG③ 修复：绿条左右+上贴边出血，更像 Excel 标题栏 */
-  margin:calc(-1 * var(--pad)) calc(-1 * var(--pad)) 9px;
-  padding:9px var(--pad);
-  border-radius:0;
-}
-body[data-theme="office3"] .bar .dim,
-body[data-theme="office3"] .bar .faint{ color:#EFD7D1; }
-body[data-theme="office3"] .bar select,
-body[data-theme="office3"] .bar input,
-body[data-theme="office3"] .bar button,
-body[data-theme="office3"] .bar .idbox{
-  background:rgba(255,255,255,.16);
-  border-color:rgba(255,255,255,.34);
-  color:#fff;
-}
-body[data-theme="office3"] .bar .idbox{ border-radius:3px; }
-body[data-theme="office3"] .bar .pidinput{ color:#fff; }
-body[data-theme="office3"] .bar .pidinput::placeholder{ color:#E9C7BF; }
-body[data-theme="office3"] select option{ background:#fff; color:#1a1a1a; }
-body[data-theme="office3"] .bar .dot{ background:#fff; }
-body[data-theme="office3"] .timer,
-body[data-theme="office3"] .guide{
-  background:transparent; border:1px dashed rgba(255,255,255,.34);
-  color:#fff; border-radius:3px; padding:1px 7px;
-}
-body[data-theme="office3"] .guide:hover{color:#fff;border-color:#fff}
-/* 指南按钮已移到底1；.foot 在办公3 里是 #E6E6E6 浅灰，白字看不见 → 改深字。 */
-body[data-theme="office3"] .foot .guide{
-  background:transparent; border:1px dashed #BFBFBF; color:#1a1a1a; border-radius:3px;
-  padding:0;   /* 方形按钮：清掉横向 padding */
-}
-body[data-theme="office3"] .foot .guide:hover{ color:#B7472A; border-color:#B7472A; }
-body[data-theme="office3"] .board{
-  border-radius:0;
-  box-shadow:inset 0 0 0 1px #d0d0d0;
-}
-body[data-theme="office3"] .cell.r3{ border-right:1px solid #b8b8b8; }
-body[data-theme="office3"] .cell.b3{ border-bottom:1px solid #b8b8b8; }
-html[data-shell="web"] body[data-theme="office3"]{
-  background:linear-gradient(160deg,#f0f0f0 0%,#dcdcdc 100%);
-}
-body[data-theme="office3"] .restarttop{ background:rgba(255,255,255,.16); color:#fff;
-  border-color:rgba(255,255,255,.34); border-radius:0 3px 3px 0; }
-body[data-theme="office3"] .restarttop:hover{ background:rgba(255,255,255,.28); color:#fff }
-body[data-theme="office3"] .setbtn{ background:#fff; color:#1a1a1a; border-color:#B7472A; }
-body[data-theme="office3"] .setbtn:hover{ background:#F6E7E3; color:#B7472A }
-body[data-theme="office3"] .segsw{ border-radius:3px; background:#F7F7F7; border-color:#BFBFBF }
-body[data-theme="office3"] .segsw button{ border-left-color:#D6D6D6; color:#1a1a1a }
-body[data-theme="office3"] .segsw button[aria-checked="true"]{ background:#B7472A; color:#fff }
-body[data-theme="office3"] .segsw button:not([aria-checked="true"]):hover{ background:#D6D6D6 }
-body[data-theme="office3"] .bar select,
-body[data-theme="office3"] .bar input,
-body[data-theme="office3"] .bar button,
-body[data-theme="office3"] .bar .idbox{ background:rgba(255,255,255,.16); border-color:rgba(255,255,255,.34); color:#fff }
-body[data-theme="office3"] .bar .restarttop{ background:rgba(255,255,255,.16); color:#fff; border-color:rgba(255,255,255,.34) }
-body[data-theme="office3"] .bar .segsw{ background:rgba(255,255,255,.16); border-color:rgba(255,255,255,.34) }
-body[data-theme="office3"] .bar .segsw button{ border-left-color:rgba(255,255,255,.34); color:#F8EEEB }
-body[data-theme="office3"] .bar .segsw button[aria-checked="true"]{ background:#fff; color:#B7472A }
-body[data-theme="office3"] #menu,
-body[data-theme="office3"] #submenu,
-body[data-theme="office3"] #setOverlay .card{
-  background:#E6E6E6; color:#1a1a1a;
-  border:1px solid #BFBFBF;
-  border-radius:3px;
-  box-shadow:0 4px 14px rgba(26,26,26,.14);
-}
-body[data-theme="office3"] #menu .mi:hover,
-body[data-theme="office3"] #submenu .mi:hover{ background:#D6D6D6; }
-body[data-theme="office3"] #menu .mi .val,
-body[data-theme="office3"] #submenu .mi .val{ color:#4a4a4a; }
-body[data-theme="office3"] #menu .mi .arrow,
-body[data-theme="office3"] #submenu .mi .arrow{ color:#4a4a4a; }
-body[data-theme="office3"] #menu .sep,
-body[data-theme="office3"] #submenu .sep{ background:#C8C8C8; }
-body[data-theme="office3"] .tools{
-  background:#E6E6E6;
-  /* 策划：去掉办公皮肤底端分隔线（原来是 border-top:1px solid #C8C8C8）。
-     **不动任何 margin/padding**，因此底1 按钮位置与前四套皮肤完全一致。 */
-  margin-left:calc(-1 * var(--pad));
-  margin-right:calc(-1 * var(--pad));
-  padding-left:var(--pad); padding-right:var(--pad);
-  border-radius:0;
-}
-body[data-theme="office3"] .tools button{
-  background:#F7F7F7; border-color:#BFBFBF; border-radius:3px; color:#1a1a1a;
-}
-body[data-theme="office3"] .tools button:hover{ border-color:#B7472A; color:#B7472A }
-body[data-theme="office3"] .foot{
-  background:#E6E6E6;
-  margin-left:calc(-1 * var(--pad));
-  margin-right:calc(-1 * var(--pad));
-  margin-bottom:calc(-1 * var(--pad));
-  padding-left:var(--pad);
-  padding-right:var(--pad);
-  padding-bottom:calc(var(--pad) + 6px);   /* 恢复原状：按钮位置与前四套一致，不调整 */
-  border-bottom-left-radius:3px;
-  border-bottom-right-radius:3px;
-}
-body[data-theme="office3"] .footrow{ background:#E6E6E6 }
-body[data-theme="office3"] #setOverlay .sethead{ background:#E6E6E6; }
-body[data-theme="office3"] #setOverlay .card *{ border-color:#C8C8C8; }
-body[data-theme="office3"] #boot{ background:#F3F3F3; }
-body[data-theme="office3"] #boot .btrack{ background:#D6D6D6; border-radius:0 }
-body[data-theme="office3"] #boot .bfill{ background:#B7472A; border-radius:0 }
+/*__INCLUDE:parts/skin-office23.css__*/
 </style>
 </head>
 
 <body data-theme="classic" data-note-compact="0">
 <div class="app" id="app">
-  <!-- 边框猫：鼠标悬停主窗口时从窗口边框探出来（位置/镜像见 .framecat CSS）。
-       挂在 .app 下（position:relative 锚点），躲边时随 data-hidden 隐藏。 -->
-  <span class="catface framecat" id="frameCat" aria-hidden="true"></span>
   <!-- ===================== 顶栏 ===================== -->
   <!--① 双击最大化修复：**不再用 `data-tauri-drag-region`**。
        Tauri 2.12 的拖拽脚本（tauri-2.12.1/src/window/scripts/drag.js）在
@@ -1769,7 +1345,14 @@ body[data-theme="office3"] #boot .bfill{ background:#B7472A; border-radius:0 }
   <!-- 躲边标签：策划最终定为「Sneak Sudoku」，不带中文。
        理由：这是躲边时唯一露在屏幕上的元素，带「摸鱼数独」等于自曝身份。
        （i18n 约定：`Sneak Sudoku` 是锁定项，任何语言都原样保留。） -->
-  <div class="edgetag" id="edgetag" aria-hidden="true"><span class="etx">Sneak Sudoku</span></div>
+  <!-- 趴边小猫：躲边时趴在露出的那条边栏上睡觉（A/B 两帧交替摆尾，z 字飘起）。
+       造型/配色见 EDGE_CAT 与 .edgecat CSS；伪装皮肤下由 .catface 统一灰化。 -->
+  <div class="edgetag" id="edgetag" aria-hidden="true"><span class="etx">Sneak Sudoku</span>
+    <div class="edgecat catface" aria-hidden="true"><div class="ec">
+      <span class="ec-a" id="edgeCatA"></span><span class="ec-b" id="edgeCatB"></span>
+      <i class="ec-z">z</i><i class="ec-z">z</i><i class="ec-z">z</i>
+    </div></div>
+  </div>
 </div>
 
 <div class="menu" id="menu" hidden></div>
@@ -2147,7 +1730,9 @@ var S = {
      凭空计时。凡是"新开一局"的调用点传 resume=false 置位，
      syncHidePause 恢复时传 resume=true 只恢复不置位。 */
   begun: false,
-  hints: 0, hintsLeft: 3, finished: false
+  hints: 0, hintsLeft: 3, finished: false,
+  digitDone: 0,                  // 已「9 个全部填对」的数字位掩码（bit0..8 → 1..9），用来只在刚达成时庆祝一次
+  combo: 0, catT: 0              // 连续填对数；catT = 连击时猫"偷笑"后复位的定时器
 };
 
 var STORE_SAVE = 'sneak.save.v1';       // 当前局面
@@ -2354,7 +1939,81 @@ function afterChange() {
   S.conflicts = conflictsOf(S.val);
   paint();
   saveGame();
-  if (!S.finished && isSolved(S.val)) finish();
+  var solved = !S.finished && isSolved(S.val);
+  scanDigits(solved);              // 整盘做完时不再单独庆祝，结算面板接管
+  if (solved) finish();
+}
+
+/* ---- 数字填满庆祝（P1-8）与连击（P1-9）---- */
+
+/* 「9 个全部填对」的数字位掩码：以标准答案为准，冲突/填错的格不算 */
+function digitMask() {
+  var cnt = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], m = 0, i, n;
+  for (i = 0; i < N; i++) if (S.val[i] && S.val[i] === S.sol[i]) cnt[S.val[i]]++;
+  for (n = 1; n <= 9; n++) if (cnt[n] === 9) m |= 1 << (n - 1);
+  return m;
+}
+
+/* 每次变更后对一遍：新出现的位 → 庆祝；消失的位（撤销/擦除）静默收回，
+   这样撤销后再填满还能再庆祝一次。 */
+function scanDigits(quiet) {
+  var m = digitMask(), fresh = m & ~S.digitDone, n;
+  S.digitDone = m;
+  if (quiet) return;
+  for (n = 1; n <= 9; n++) if (fresh & (1 << (n - 1))) celebrateDigit(n);
+}
+
+function officeSkin() {
+  return CFG.theme === 'sheet' || CFG.theme === 'office2' || CFG.theme === 'office3';
+}
+function motionOK() {
+  return !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+}
+
+/* 数字牌弹一下 + 棋盘上这 9 格由近及远闪一道淡色波。
+   用 WAAPI 而不是 CSS 类：paint() 会整串重写 className，挂的类会被冲掉。
+   文案按皮肤分：办公皮肤下说"校验"，不露游戏口吻。 */
+function celebrateDigit(n) {
+  setStatus(officeSkin() ? tr('已校验：') + n : tr('✨ 数字 ') + n + tr(' 已填满'));
+  if (!motionOK()) return;
+  var accent = (getComputedStyle(document.body).getPropertyValue('--accent') || '#2f6fed').trim();
+  var k = el.pad && el.pad.children[n - 1];
+  if (k && k.animate) {
+    k.animate([
+      { transform: 'scale(1)', boxShadow: '0 0 0 0 color-mix(in srgb,' + accent + ' 55%,transparent)' },
+      { transform: 'scale(1.14)', boxShadow: '0 0 0 4px color-mix(in srgb,' + accent + ' 22%,transparent)', offset: .35 },
+      { transform: 'scale(1)', boxShadow: '0 0 0 8px transparent' }
+    ], { duration: 550, easing: 'ease-out' });
+  }
+  var hit = [], i;
+  for (i = 0; i < N; i++) if (S.val[i] === n) hit.push(i);
+  var from = S.sel >= 0 ? S.sel : hit[0];                  // 波从选中格往外扩
+  var fr = (from / 9) | 0, fc = from % 9;
+  hit.sort(function (a, b) {
+    return (Math.abs(((a / 9) | 0) - fr) + Math.abs(a % 9 - fc)) -
+           (Math.abs(((b / 9) | 0) - fr) + Math.abs(b % 9 - fc));
+  });
+  hit.forEach(function (ci, j) {
+    var box = cells[ci] && cells[ci].box;
+    if (box && box.animate) box.animate([
+      { backgroundColor: 'color-mix(in srgb,' + accent + ' 34%,transparent)' },
+      { backgroundColor: 'transparent' }
+    ], { duration: 650, delay: j * 55, easing: 'ease-out', fill: 'backwards' });
+  });
+}
+
+/* 连击：连续填对 ≥3 个起在状态栏计数，填错清零；每 5 连击猫偷笑一下。
+   只数"写答案"，笔记/擦除/撤销不影响。 */
+function bumpCombo(ok) {
+  if (!ok) { S.combo = 0; return; }
+  S.combo++;
+  if (S.combo < 3) return;
+  setStatus(officeSkin() ? tr('已计算 ') + S.combo + tr(' 项') : tr('🔥 连击 ×') + S.combo);
+  if (S.combo % 5 === 0 && !officeSkin()) {
+    setCatMood('happy');
+    clearTimeout(S.catT);
+    S.catT = setTimeout(function () { setCatMood('idle'); }, 1400);
+  }
 }
 
 /* 提示填入的格子 = 锁定：三条输入通道与橡皮全部失效 */
@@ -2375,6 +2034,7 @@ function setAnswer(i, n) {
   S.notes[i] = 0;
   pushHistory(i, before);
   clearPeersNote(i, n);          // 落答案后同行列宫剔除该数
+  bumpCombo(S.sol[i] === n);
   afterChange();
 }
 
@@ -2612,6 +2272,7 @@ function tryRestore() {
   S.hintsLeft = (typeof s.hintsLeft === 'number') ? s.hintsLeft : Math.max(0, HINT_MAX - S.hints);
   S.finished = !!s.finished;
   S.conflicts = conflictsOf(S.val);
+  S.digitDone = digitMask();     // 恢复存档：已填满的数字不再重放庆祝
   paint(); tick();
   setStatus(S.finished ? tr('已恢复上次的局面（此局已完成）') : tr('已恢复上次的局面，计时继续'));
   return true;
@@ -2931,154 +2592,7 @@ function setStatus(t) {
   scheduleIdleQuip();   // 任何真实状态变化都重置 30s 计时
 }
 
-/* ===== 像素猫（起司猫吉祥物）=====
-   16x16 字符网格 → 运行时生成内联 SVG，一个 rect 一个像素。
-   颜色全走 --cat-* CSS 变量（fill 引用变量），换主题零重绘；
-   办公伪装皮肤（sheet/office2/office3）的灰化由 CSS filter 负责。
-   网格字符：.=透明  O=轮廓  W=白毛  C=起司黄褐斑  E=黑瞳  I=黄虹膜
-             H=眼高光  P=粉鼻  L=腮红  B=汗滴
-   形象：标准起司猫（チー）—— 大头 + 小圆耳 + 头顶那块起司黄褐斑（名字由来）
-   + 大而圆的眼睛（上缘黄虹膜带高光、下缘黑瞳）。左右不对称：左耳/左颊黄褐，
-   右耳右脸近全白（用户参考照的招牌特征）。
-   心情：idle 待机 / drowsy 眯眼摸鱼 / alarm 警觉(老板来了) / happy 通关偷笑。
-   （伪装态不占心情：伪装皮肤一律灰化，猫不存在"表情"，只存在"低调"。） */
-var CAT_BASE = [
-  '................',
-  '..O..........O..',
-  '..OCO......OWO..',
-  '..OCCO....OWWO..',
-  '.OCCCCWWWWWWWWO.',
-  '.OWCCCCWWWWWWWO.',
-  '.OWWCCWWWWWWWWO.',
-  '.OCCHIWWWWHIWWO.',
-  '.OCCEEWWWWEEWWO.',
-  '.OCCEEWWWWEEWWO.',
-  '.OCCWWWPPWWWWWO.',
-  '.OWWWWWOOWWWWWO.',
-  '.OWWWWWWWWWWWWO.',
-  '..OWWWWWWWWWWO..',
-  '...OOOOOOOOOO...',
-  '................'
-];
-/* 心情 = 行覆盖表（[行号, 整行]），只动眼睛/嘴/腮红/汗滴，其余继承 BASE。
-   drowsy：眼睛收成两条横线（-- --），上缘虹膜消失；
-   alarm：  左额角挂一滴汗（眼睛保持睁大，瞪视就够了，不必再放大）；
-   happy：  眯眼笑 + 腮红 + 嘴张开露粉。 */
-var CAT_MOODS = {
-  idle:   [],
-  drowsy: [[7, '.OCCWWWWWWWWWWO.'], [8, '.OCCOOWWWWOOWWO.'], [9, '.OCCWWWWWWWWWWO.']],
-  alarm:  [[6, 'BOWWCCWWWWWWWWO.']],
-  happy:  [[7, '.OCCWWWWWWWWWWO.'], [8, '.OCCOOWWWWOOWWO.'], [9, '.OCCWWWWWWWWWWO.'],
-           [10, '.OCLWWWPPWWWLWO.'], [11, '.OWWWWWPPWWWWWO.']]
-};
-var CAT_PAL = { O: '--cat-o', W: '--cat-w', C: '--cat-c', E: '--cat-e',
-                I: '--cat-i', H: '--cat-h', P: '--cat-p', L: '--cat-l', B: '--cat-b',
-                Q: '--cat-p' };
-var catMood = 'idle';
-
-/* ---- 边框猫（CAT_FRAME）：32×32 专用网格 ----
-   场景（用户定）：鼠标悬停在**正常主窗口**上时，猫出现在窗口边框上。
-   网格以「边框在网格左侧」为基准：两只爪子贴网格左缘（= 窗口边框线），
-   趾尖扒边、掌心粉垫；猫头正脸、两只耳朵完整（白耳 + 粉内耳）。
-   由 tools/gen_frame_cat.py 程序化生成（椭圆头 + 三角耳 + 圆眼 + 爪），
-   改形状改那个脚本重生成即可，别手改字符。
-   Q 没有专属 CSS 变量，借用鼻粉 --cat-p（同族粉色）。 */
-var CAT_FRAME = [
-  '................................',
-  '................................',
-  '................................',
-  '......O.....OOOOOOOO.....O......',
-  '......OO..OOCCCCCCWWOO..OO......',
-  '.....OWWOOCCCCCCCCCCWWOOWWO.....',
-  '.....OWWQQCCCCCCCCCCWWQQWWO.....',
-  '.....OWQQQQCCCCCCCCCWQQQQWO.....',
-  '.....OWQQQQWCCCCCCCCWQQQQWO.....',
-  '.....OWWWWWWWCCCCCWWWWWWWWO.....',
-  '....OWWWWIIIWWWWWWWWIIIWWWWO....',
-  '.....OWWIHIIIWWWWWWHHIIIWWO.....',
-  '....OWWIHHEEIIWWWWIHHEEIIWWO....',
-  '....OWWIIEEEEIWWWWIEEEEIIWWO....',
-  '.....OWIIEEEEIWWWWIEEEEIIWO.....',
-  '.....OCCIIEEIIWWWWIIEEIIWWO.....',
-  '.....OCCCIIIIWWWWWWIIIIWWWO.....',
-  '......OCCCCWWWWWWWWWWWWWWO......',
-  '.......OCCCWWWWPPWWWWWWLO.......',
-  '........OCWWWWWOOWWWWWLO........',
-  '.........OOWWWWWWWWWWOO.........',
-  '...........OOOWWWWOOO...........',
-  '..............OOOO..............',
-  '.OOOOOO.........................',
-  '.OWWWWO.........................',
-  '.OWWPWWO........................',
-  '.OOOOOO.........................',
-  '................................',
-  '.OOOOOO.........................',
-  '.OWWWWO.........................',
-  '.OWWPWWO........................',
-  '.OOOOOO.........................'
-];
-function frameCatSvg() {
-  var o = '';
-  for (var y = 0; y < 32; y++) for (var x = 0; x < 32; x++) {
-    var v = CAT_PAL[CAT_FRAME[y].charAt(x)];
-    if (v) o += '<rect x="' + x + '" y="' + y + '" width="1" height="1" fill="var(' + v + ')"/>';
-  }
-  return '<svg viewBox="0 0 32 32" aria-hidden="true">' + o + '</svg>';
-}
-
-/* ---- 猫爪拍灯（.hintbtn .lamp）：8×8 猫爪印，三枚 = 每局三次提示 ----
-   用掉一枚 → paintHint() 摘掉 .on → CSS 灰化降透明。
-   网格：C=起司爪毛（三趾）  P=粉肉垫（大掌垫）  .=透明 */
-var PAW_BASE = [
-  'CC.CC.CC',
-  'CC.CC.CC',
-  'CC.CC.CC',
-  '........',
-  '..PPPP..',
-  '.PPPPPP.',
-  '.PPPPPP.',
-  '..PPPP..'
-];
-var PAW_PAL = { C: '--cat-c', P: '--cat-p' };
-function pawSvg() {
-  var o = '';
-  for (var y = 0; y < 8; y++) for (var x = 0; x < 8; x++) {
-    var v = PAW_PAL[PAW_BASE[y].charAt(x)];
-    if (v) o += '<rect x="' + x + '" y="' + y + '" width="1" height="1" fill="var(' + v + ')"/>';
-  }
-  return '<svg viewBox="0 0 8 8" aria-hidden="true">' + o + '</svg>';
-}
-function paintPaws() {
-  if (!el.btnHint) return;
-  var lamps = el.btnHint.querySelectorAll('.lamp'), s = pawSvg();
-  for (var i = 0; i < lamps.length; i++) {
-    if (!lamps[i].firstChild) lamps[i].innerHTML = s;   // 只画一次；paintHint 只动 className
-  }
-}
-
-function catSvg(mood) {
-  var rows = CAT_BASE.slice();
-  (CAT_MOODS[mood] || []).forEach(function (r) { rows[r[0]] = r[1]; });
-  var o = '';
-  for (var y = 0; y < 16; y++) for (var x = 0; x < 16; x++) {
-    var v = CAT_PAL[rows[y].charAt(x)];
-    if (v) o += '<rect x="' + x + '" y="' + y + '" width="1" height="1" fill="var(' + v + ')"/>';
-  }
-  return '<svg viewBox="0 0 16 16" aria-hidden="true">' + o + '</svg>';
-}
-function setCatMood(m) {
-  if (!CAT_MOODS[m]) m = 'idle';
-  if (m === catMood) return;
-  catMood = m;
-  paintCats();
-}
-function paintCats() {
-  var s = catSvg(catMood);
-  if (el.brandCat)  el.brandCat.innerHTML  = s;
-  if (el.statusCat) el.statusCat.innerHTML = s;
-  if (el.frameCat)  el.frameCat.innerHTML  = frameCatSvg();   // 边框猫：32×32
-}
-function initCats() { paintCats(); paintPaws(); }   // bootInner() 里 el 注册完调用一次
+/*__INCLUDE:parts/cat.js__*/
 
 /* ---- 自适应布局：单格边长由可用宽高共同决定，窗口怎么缩放都填满 ---- */
 var LAYOUT = { pad: 14, gap1: 10, gap2: 5, cntw: 20, bb: 4, ratio: 9.92 };
@@ -3560,7 +3074,6 @@ function syncEdgeTag(peekFromState) {
   } else {
     delete b.dataset.hidden;
     delete b.dataset.tag;
-    updateFrameSide();   // 弹出/恢复：顺手重算一次窗口在屏幕的左右侧
   }
   /* Rust 上报的 peek 是**物理像素**（edge.rs 的 set_peek_logical 里做过
      to_physical），而 --tagt 作用于 CSS，单位是**逻辑像素**。
@@ -3586,24 +3099,6 @@ function setLastEdge(e) {
   if (e) document.body.dataset.edge = e;
   else delete document.body.dataset.edge;
 }
-
-/* 边框猫的左右侧判定（用户定）：窗口靠屏幕右 → 猫在窗口左边框；
-   靠左 → 右边框。用 window.screenX（Chromium 里 = 窗口相对屏幕原点的
-   逻辑坐标）算窗口中心落在屏幕中线的哪一侧，写进 body[data-side]。
-   多显示器时 screenX 以主屏为原点：副屏在右侧 → screenX 大 → 判 right，
-   副屏在左侧 → screenX 为负 → 判 left，方向语义仍然成立。
-   mousemove 里节流 400ms 重算一次（窗口被拖动时跟着更新）。 */
-var frameSideAt = 0;
-function updateFrameSide() {
-  var now = Date.now();
-  if (now - frameSideAt < 400) return;
-  frameSideAt = now;
-  var cx = (window.screenX || 0) + (window.outerWidth || 384) / 2;
-  var sw = (screen.availWidth || screen.width || 1920);
-  var side = cx > sw / 2 ? 'right' : 'left';
-  if (document.body.dataset.side !== side) document.body.dataset.side = side;
-}
-document.addEventListener('mousemove', updateFrameSide);
 
 function fieldOf(key) {
   for (var i = 0; i < SET_FIELDS.length; i++) if (SET_FIELDS[i].key === key) return SET_FIELDS[i];
@@ -4137,6 +3632,8 @@ function loadPuzzle(p, keepTimer) {
   }
   S.sel = -1; S.undo = []; S.redo = [];
   S.conflicts = conflictsOf(S.val);
+  S.digitDone = digitMask();     // 预设里恰好 9 个的数字不算"刚填满"
+  S.combo = 0;
   if (!keepTimer) {
     S.hints = 0; S.hintsLeft = HINT_MAX;      // 每局重置 3 盏灯
     S.acc = 0; S.finished = false;
@@ -5625,7 +5122,7 @@ function boot() {
   ['app', 'bar', 'stage', 'tools', 'board', 'pad', 'counts', 'timer', 'status', 'diff',
    'pidInput', 'btnCopy', 'btnGo', 'btnHint', 'btnMin', 'btnMax', 'btnClose',
    'guideBtn', 'guidePop', 'menu', 'submenu', 'btnRandomTop', 'btnSettingsTop',
-   'brandCat', 'statusCat', 'frameCat',
+   'brandCat', 'statusCat', 'edgeCatA', 'edgeCatB',
    // ⑤ 底部两行的容器（layout() 量高度用）与 ② 排行榜浮窗
    'foot', 'lbPop',
    'winOverlay', 'winTitle', 'winBody', 'btnNext',
@@ -5680,7 +5177,6 @@ function boot() {
     Bridge.registerBossKey(CFG.bossKey);
     Bridge.snap(CFG.anchor);
     applyHideMode();                     // peek / anim / autoHide / 标签 / 透明度
-    updateFrameSide();                   // 边框猫：先判一次窗口在屏幕左/右侧
     /* 启动状态对齐：Rust 只在状态**变化**时发 edge-changed。若程序启动时
        窗口已经处于贴边态（上次退出贴着边、或 Rust 侧启动即自动躲边），
        前端一条事件都收不到 —— Bridge.hidden 恒 false、data-edge 恒空，

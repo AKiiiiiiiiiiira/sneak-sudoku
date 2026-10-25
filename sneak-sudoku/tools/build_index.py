@@ -23,6 +23,7 @@ build_index.py —— 把 puzzles/ 里的全部题库注入单文件 index.html
 import argparse
 import json
 import os
+import re
 import sys
 import time
 
@@ -163,9 +164,34 @@ def load_i18n(locale_dir):
     return packs
 
 
+# 模板拆分：独占一行的 /*__INCLUDE:parts/xxx.css__*/ 会被替换成该文件的全文
+# （路径相对 ui/，可嵌套）。拆出去的是皮肤 CSS 与猫的代码，见 ui/parts/README.md。
+# ⚠ 语法必须与 tools/rebuild_index.ps1 的 Resolve-Includes 保持一致。
+INCLUDE_RE = re.compile(r'^[ \t]*/\*__INCLUDE:([A-Za-z0-9_./-]+)__\*/[ \t]*\n', re.M)
+
+
+def resolve_includes(text, base_dir, depth=0):
+    """把模板里的 include 标记展开成 parts 文件内容；文件缺失直接报错，不静默跳过。"""
+    if depth > 8:
+        sys.exit('include 嵌套过深（循环引用？）')
+
+    def sub(m):
+        path = os.path.join(base_dir, m.group(1))
+        if not os.path.isfile(path):
+            sys.exit('找不到 include 文件：%s' % m.group(1))
+        with open(path, encoding='utf-8') as fh:     # 文本模式读：CRLF 自动归一成 LF
+            body = fh.read()
+        if not body.endswith('\n'):
+            body += '\n'
+        return resolve_includes(body, base_dir, depth + 1)
+
+    return INCLUDE_RE.sub(sub, text)
+
+
 def build(template_path, out_path, records, check_only=False, locale_dir=DEFAULT_LOCALE_DIR):
     with open(template_path, encoding='utf-8') as fh:
         html = fh.read()
+    html = resolve_includes(html, os.path.dirname(template_path))
 
     if PLACEHOLDER not in html:
         sys.exit('模板里找不到占位符 %s' % PLACEHOLDER)

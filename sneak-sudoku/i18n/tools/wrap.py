@@ -31,6 +31,7 @@ wrap 负责「把它们接到运行时翻译函数上」。两者合起来，
 """
 
 import argparse
+import glob
 import json
 import os
 import sys
@@ -39,6 +40,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))          # sneak-sudoku/
 DEFAULT_SOURCE = os.path.join(ROOT, 'i18n', 'source', 'zh-CN.json')
 DEFAULT_TARGET = os.path.join(ROOT, 'ui', 'index.template.html')
+# 模板里的猫代码已拆到 ui/parts/cat.js（见 ui/parts/README.md）；CSS 部件没有文案，不用管。
+DEFAULT_TARGETS = [DEFAULT_TARGET] + sorted(glob.glob(os.path.join(ROOT, 'ui', 'parts', '*.js')))
 
 # 语言名等「不需要翻译」的白名单：包上 tr() 会让语言选择器跟着界面语言变，
 # 而语言选择器按惯例应始终显示该语言的**本名**。
@@ -229,7 +232,8 @@ def wrap_region(code, keys, skip):
 def main():
     ap = argparse.ArgumentParser(description='给源码里的中文字符串包上 tr()')
     ap.add_argument('--source', default=DEFAULT_SOURCE, help='中文真源 zh-CN.json')
-    ap.add_argument('--target', default=DEFAULT_TARGET, help='要改写的源文件')
+    ap.add_argument('--target', dest='targets', nargs='+', default=DEFAULT_TARGETS,
+                    help='要改写的源文件，可多个（默认：模板 + ui/parts/*.js）')
     ap.add_argument('--dry-run', action='store_true', help='只报告不写文件')
     ap.add_argument('--skip', default=None,
                     help='额外跳过的关键字，逗号分隔（语言本名等）')
@@ -240,18 +244,26 @@ def main():
     if args.skip:
         skip |= {s for s in args.skip.split(',') if s}
 
-    with open(args.target, encoding='utf-8') as fh:
+    rc = 0
+    for t in args.targets:
+        rc |= wrap_target(t, keys, skip, args)
+    return rc
+
+
+def wrap_target(target, keys, skip, args):
+    """处理一个文件。.html 只动 <script> 区；ui/parts/*.js 整个文件都是 JS 区。"""
+    with open(target, encoding='utf-8') as fh:
         src = fh.read()
 
-    region = find_script_region(src)
+    region = (0, len(src)) if target.endswith('.js') else find_script_region(src)
     if not region:
-        sys.exit('在 %s 里找不到 <script> 区块' % args.target)
+        sys.exit('在 %s 里找不到 <script> 区块' % target)
     a, b = region
 
     new_code, stats, tmpl_hits = wrap_region(src[a:b], keys, skip)
     new_src = src[:a] + new_code + src[b:]
 
-    print('源文件：%s' % args.target)
+    print('源文件：%s' % target)
     print('词条数：%d（来自 %s）' % (len(keys), os.path.basename(args.source)))
     print('  包裹 %s()     ：%d 处' % (FN, stats['wrapped']))
     print('  跳过（对象键）：%d 处' % stats['skipped_key'])
@@ -269,9 +281,9 @@ def main():
         print('\n无变化。')
         return 0
 
-    with open(args.target, 'w', encoding='utf-8', newline='\n') as fh:
+    with open(target, 'w', encoding='utf-8', newline='\n') as fh:
         fh.write(new_src)
-    print('\n已写入 %s' % args.target)
+    print('\n已写入 %s' % target)
     return 0
 
 

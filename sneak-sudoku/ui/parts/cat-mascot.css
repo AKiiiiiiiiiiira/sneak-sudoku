@@ -1,0 +1,13 @@
+/* ---------- 像素猫（起司猫吉祥物）----------
+   16x16 字符网格由 JS 运行时生成 SVG（见 CAT_BASE / setCatMood()）。
+   两个落点：顶栏品牌位（原 .dot 圆点换成猫头）+ 状态栏左端的状态猫。
+   颜色全走 --cat-* 变量，换主题零重绘。
+   伪装原则：猫的显眼程度与伪装等级反相关 —— 三套办公伪装皮肤下
+   猫自动灰化 + 降不透明度（白猫灰斑本来就低饱和，灰度化后近乎隐形）。 */
+.catface{ flex:0 0 auto; line-height:0; align-self:center; }
+.catface svg{ display:block; width:100%; height:100%; shape-rendering:crispEdges; }
+.brand .dot.catface{ width:16px; height:16px; border-radius:0; background:none; }
+.statuscat{ width:16px; height:16px; margin-right:5px; }
+body[data-theme="sheet"]   .catface,
+body[data-theme="office2"] .catface,
+body[data-theme="office3"] .catface{ filter:grayscale(1); opacity:.55; }

@@ -36,6 +36,11 @@
       "kind": "html"
     },
     {
+      "path": "../ui/parts/cat.js",
+      "ns": "ui",
+      "kind": "js"
+    },
+    {
       "path": "../src-tauri/src/menu.rs",
       "ns": "menu",
       "kind": "rust"

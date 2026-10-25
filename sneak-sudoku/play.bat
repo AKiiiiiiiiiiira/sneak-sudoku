@@ -20,8 +20,11 @@ set "BUILD=%ROOT%build.bat"
 REM ---- 0. rebuild ui/index.html only when the template changed --------
 REM The visible UI (skins / layout) lives in ui/index.template.html; this
 REM re-inlines the puzzle set so a stale index.html can never ship.
-for %%t in ("%ROOT%ui\index.template.html") do set "TT=%%~tF"
-for %%i in ("%ROOT%ui\index.html") do set "TI=%%~tF"
+REM The template is split: ui\parts\* are inlined into it at build time, so the
+REM newest timestamp among the template AND its parts decides whether to rebuild.
+set "TT=0"
+for %%a in ("%ROOT%ui\index.template.html" "%ROOT%ui\parts\*") do if "%%~ta" GTR "!TT!" set "TT=%%~ta"
+for %%i in ("%ROOT%ui\index.html") do set "TI=%%~ti"
 if not defined TI set "TI=0"
 if "%TT%" GTR "%TI%" call :regen_index
 goto :after_regen
@@ -30,8 +33,15 @@ goto :after_regen
 set "PY=%USERPROFILE%\.workbuddy\binaries\python\versions\3.13.12\python.exe"
 if not exist "%PY%" set "PY=python"
 "%PY%" "%ROOT%tools\build_index.py" >nul 2>&1
-if errorlevel 1 echo [WARN] build_index.py failed - using existing index.html
-if not errorlevel 1 echo [GEN] ui/index.html regenerated from template
+if not errorlevel 1 goto :regen_ok
+REM No Python? Fall back to the PowerShell stand-in (re-uses the inlined puzzles).
+powershell -NoProfile -ExecutionPolicy Bypass -File "%ROOT%tools\rebuild_index.ps1" >nul 2>&1
+if not errorlevel 1 goto :regen_ok
+echo [WARN] build_index.py failed - using existing index.html
+goto :after_regen
+
+:regen_ok
+echo [GEN] ui/index.html regenerated from template
 goto :after_regen
 
 :after_regen
