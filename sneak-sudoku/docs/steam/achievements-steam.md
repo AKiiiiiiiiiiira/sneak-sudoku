@@ -63,7 +63,7 @@ Ach.event(type, e)      type: finish / unlock / combo / bossKey / edgeHide / pai
 2. **成就**（统计与成就 → 成就 → 新建），共 32 个，逐个填：
    - API 名：与 `ACH_DEFS` 的 `id` 完全一致（大小写敏感）
    - 显示名称、描述：简中 + 英文起步（各语言翻译直接取 `i18n/locale/<语言>.json` 里同名词条）
-   - 图标：64×64 JPG，已解锁 / 未解锁各一张
+   - 图标：64×64 JPG，已解锁 / 未解锁各一张，用 `assets/steam/achievements/<API名>.jpg` 与 `<API名>_locked.jpg`
    - 隐藏：`ACH_BOSS_100`、`ACH_PAID_10H`、`ACH_OVERTIME`、`ACH_PET_CAT`、`ACH_STREAK_7`、`ACH_TROPHY_CAT`
    - 进度统计（让 Steam 显示进度条）：
 

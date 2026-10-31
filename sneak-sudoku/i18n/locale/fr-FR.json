@@ -2,8 +2,8 @@
   "_meta": {
     "lang": "fr-FR",
     "sourceLang": "zh-CN",
-    "updated": "2026-10-30 18:34:27",
-    "count": 410,
+    "updated": "2026-10-31 01:42:57",
+    "count": 411,
     "coverage": "100.0%"
   },
   "strings": {
@@ -416,6 +416,7 @@
     "全勤奖": "Assiduité parfaite",
     "连续 7 天每天至少通关一局": "Terminer au moins une grille par jour 7 jours d'affilée",
     "奖杯在手": "Trophée en patte",
-    "通关后把庆祝画面完整看满 5 秒": "Regarder la célébration de victoire pendant 5 secondes entières"
+    "通关后把庆祝画面完整看满 5 秒": "Regarder la célébration de victoire pendant 5 secondes entières",
+    "（「{d}」已解锁）": " (« {d} » débloqué)"
   }
 }

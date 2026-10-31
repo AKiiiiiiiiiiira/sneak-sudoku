@@ -2,7 +2,7 @@
   "_meta": {
     "sourceLang": "zh-CN",
     "generated": "2026-10-05 17:23:07",
-    "count": 423,
+    "count": 424,
     "note": "key = 中文原文；ns = 出现模块；src = 代码位置。由 tools/extract.py 生成，勿手改。"
   },
   "strings": {
@@ -3588,6 +3588,14 @@
       ]
     },
     "通关后把庆祝画面完整看满 5 秒": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "（「{d}」已解锁）": {
       "ns": [
         "ui"
       ],

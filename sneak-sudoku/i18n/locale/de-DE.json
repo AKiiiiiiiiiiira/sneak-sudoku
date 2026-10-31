@@ -2,8 +2,8 @@
   "_meta": {
     "lang": "de-DE",
     "sourceLang": "zh-CN",
-    "updated": "2026-10-30 18:34:27",
-    "count": 410,
+    "updated": "2026-10-31 01:42:57",
+    "count": 411,
     "coverage": "100.0%"
   },
   "strings": {
@@ -416,6 +416,7 @@
     "全勤奖": "Perfekte Anwesenheit",
     "连续 7 天每天至少通关一局": "Löse 7 Tage hintereinander jeden Tag mindestens ein Rätsel",
     "奖杯在手": "Pokal in der Pfote",
-    "通关后把庆祝画面完整看满 5 秒": "Sieh dir die Siegesfeier volle 5 Sekunden lang an"
+    "通关后把庆祝画面完整看满 5 秒": "Sieh dir die Siegesfeier volle 5 Sekunden lang an",
+    "（「{d}」已解锁）": " („{d}“ freigeschaltet)"
   }
 }

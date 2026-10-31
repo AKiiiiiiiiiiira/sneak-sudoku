@@ -2,8 +2,8 @@
   "_meta": {
     "lang": "es-ES",
     "sourceLang": "zh-CN",
-    "updated": "2026-10-30 18:34:27",
-    "count": 410,
+    "updated": "2026-10-31 01:42:57",
+    "count": 411,
     "coverage": "100.0%"
   },
   "strings": {
@@ -416,6 +416,7 @@
     "全勤奖": "Asistencia perfecta",
     "连续 7 天每天至少通关一局": "Completa al menos un sudoku al día durante 7 días seguidos",
     "奖杯在手": "Trofeo en la pata",
-    "通关后把庆祝画面完整看满 5 秒": "Mira la celebración de victoria durante 5 segundos completos"
+    "通关后把庆祝画面完整看满 5 秒": "Mira la celebración de victoria durante 5 segundos completos",
+    "（「{d}」已解锁）": " («{d}» desbloqueado)"
   }
 }

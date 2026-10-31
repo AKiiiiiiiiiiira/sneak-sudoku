@@ -81,5 +81,5 @@
 - [x] 存档文件化：`save\` 下生成 progress / settings / save 三个 json；正式版启动读到开发版写下的存档。
 - [x] 修复 `build.bat` 原有 bug：带参数（release / clean / steam）时 `SHIFT` 连 `%0` 一起移走，`%~dp0` 失效、找不到 `src-tauri`。现在开头先存 `ROOT`。
 - [ ] 开着 Steam 启动：调试面板状态行显示 `steam on(schinese)` 之类（本机没装 Steam，未测）。
-- [ ] 正式版里 `Ctrl+Alt+Shift+D` 没反应、种子号输入 `20201228` 提示"题库里没有"（需要人工在窗口里试一下）。
+- [x] 正式版里 `Ctrl+Alt+Shift+D` 没反应（`SneakDebug` 未注册）、种子号输入 `20201228` 提示"题库里没有种子号"、解锁状态不变（2026-10-31，WebView2 远程调试脚本实测，测前备份存档、测后原样还原）。
 - [ ] `build.bat steam` 组装 depot（需要先放好 WebView2 安装器，未测）。

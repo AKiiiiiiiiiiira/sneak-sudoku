@@ -2594,6 +2594,8 @@ function finish() {
       (d >= 5 ? tr('（已是最高档）')
         : justUnlocked ? tr('　🎉 已解锁「') + DNAME[d + 1] + tr('」')
           : PROG.all ? tr('　（全难度已解锁）')
+            /* 下一档早就解锁了（不是这一局刚解的）：别再显示"再 0 局解锁" */
+            : !needMore(d + 1) ? trf('（「{d}」已解锁）', { d: DNAME[d + 1] })
             : tr('（再 ') + needMore(d + 1) + tr(' 局解锁「') + DNAME[d + 1] + tr('」）')));
   el.winOverlay.classList.add('celebrate');   // 两只庆祝猫登场
   el.winOverlay.hidden = false;

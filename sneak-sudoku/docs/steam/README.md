@@ -4,8 +4,9 @@
 |---|---|---|
 | [release-checklist.md](release-checklist.md) | 一、发布前的程序调整（P0 / P1）与上架流程（P2） | 程序部分**已完成**，后台与上架步骤待人工操作 |
 | [leaderboard.md](leaderboard.md) | 二、排行榜与 Steam 联动（规则 / 接口 / 后台配置 / 测试清单） | **已实现**，待在装了 Steam 的机器上实测 |
-| [achievements-design.md](achievements-design.md) | 三、成就系统策划（32 个成就 / 13 个统计字段 / 美术要求） | **已实现**（成就图标美术待做） |
+| [achievements-design.md](achievements-design.md) | 三、成就系统策划（32 个成就 / 13 个统计字段 / 美术要求） | **已实现**（成就图标第一版已生成，见第 5 节） |
 | [achievements-steam.md](achievements-steam.md) | 四、成就与 Steam 联动（前端模块 / 启动对账 / 后台配置步骤 / 测试清单） | **已实现**，待在装了 Steam 的机器上实测 |
+| [store-page.md](store-page.md) | 五、商店页素材（简介 / 标签 / 内容问卷 / 系统要求 / 截图 / 封面与预告片需求） | 文案与截图**已出初稿**，封面与预告片待做 |
 
 ## 已经做好的部分
 
