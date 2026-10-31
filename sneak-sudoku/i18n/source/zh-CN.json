@@ -2,7 +2,7 @@
   "_meta": {
     "sourceLang": "zh-CN",
     "generated": "2026-10-05 17:23:07",
-    "count": 308,
+    "count": 341,
     "note": "key = 中文原文；ns = 出现模块；src = 代码位置。由 tools/extract.py 生成，勿手改。"
   },
   "strings": {
@@ -370,15 +370,6 @@
         "ui\\index.template.html:2472",
         "ui\\index.template.html:2485"
       ]
-    },
-    "」！难度已自动切到这一档，下一局就是它。": {
-      "ns": [
-        "ui"
-      ],
-      "src": [
-        "ui\\index.template.html:2473"
-      ],
-      "frag": true
     },
     "下一局 ·": {
       "ns": [
@@ -1149,14 +1140,6 @@
         "ui\\index.template.html:3669"
       ]
     },
-    "题库里没有种子号 #": {
-      "ns": [
-        "ui"
-      ],
-      "src": [
-        "ui\\index.template.html:3676"
-      ]
-    },
     "「": {
       "ns": [
         "ui"
@@ -1185,14 +1168,6 @@
       "src": [
         "ui\\index.template.html:3679",
         "ui\\index.template.html:3701"
-      ]
-    },
-    "已进入种子号 #": {
-      "ns": [
-        "ui"
-      ],
-      "src": [
-        "ui\\index.template.html:3687"
       ]
     },
     "（": {
@@ -1230,23 +1205,6 @@
       ],
       "src": [
         "ui\\index.template.html:3722"
-      ],
-      "frag": true
-    },
-    "已重开本局 #": {
-      "ns": [
-        "ui"
-      ],
-      "src": [
-        "ui\\index.template.html:3732"
-      ]
-    },
-    "，计时归零）": {
-      "ns": [
-        "ui"
-      ],
-      "src": [
-        "ui\\index.template.html:3732"
       ],
       "frag": true
     },
@@ -2435,22 +2393,6 @@
       ],
       "frag": true
     },
-    "默认 Ctrl+Alt+F9": {
-      "ns": [
-        "menu"
-      ],
-      "src": [
-        "src-tauri\\src\\menu.rs:283"
-      ]
-    },
-    "重置为 Ctrl+Alt+F9": {
-      "ns": [
-        "menu"
-      ],
-      "src": [
-        "src-tauri\\src\\menu.rs:287"
-      ]
-    },
     "潜行透明度": {
       "ns": [
         "menu"
@@ -2679,6 +2621,326 @@
         "src-tauri\\src\\win.rs:307"
       ],
       "internal": true
+    },
+    "{h} 小时 {m} 分": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "{m} 分钟": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "不到 1 分钟": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "≈ 开了 {n} 场「本可以发邮件解决」的会": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "≈ 带薪如厕 {n} 次": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "≈ 假装在看报表 {n} 张": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "{n} 局": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "{n} 局 · 平均 {t}": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "已计算 {n} 项": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "🔥 连击 ×{n}": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "已校验：{n}": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "✨ 数字 {n} 已填满": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "题库里没有种子号 #{id}": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "已进入种子号 #{id}（{d}）": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "已重开本局 #{id}（{d}，计时归零）": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "🎉 已解锁「{d}」！难度已自动切到这一档，下一局就是它。": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "摸鱼见习生": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "带薪练习生": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "摸鱼主管": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "摸鱼总监": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "首席摸鱼官": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "本周有效工时": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "本周带薪数独时长": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "本周游戏时长": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "累计摸鱼": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "总通关局数": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "纯净局（零提示）": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "各难度": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "「带薪」= 工作日 9:00–18:00 内计时在走的时间，按本机时钟统计；每周一清零。": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "工时统计": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "摸鱼统计": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "📊 摸鱼统计": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "初始化失败，请重启应用": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "启动失败，请重启应用": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "屏幕分享隐身": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "开：投屏与截屏里看不到本窗口（你自己的屏幕上照常显示）": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "标签厚度；下限 32 = 给 28px 探头猫留位": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "新开一局（当前难度）": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "默认 Ctrl+Alt+S": {
+      "ns": [
+        "menu"
+      ],
+      "src": [
+        "src-tauri\\src\\menu.rs"
+      ]
+    },
+    "重置为 Ctrl+Alt+S": {
+      "ns": [
+        "menu"
+      ],
+      "src": [
+        "src-tauri\\src\\menu.rs"
+      ]
     }
   }
 }

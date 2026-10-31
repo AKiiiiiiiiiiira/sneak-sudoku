@@ -1608,6 +1608,16 @@ function tr(s) {
   return v;
 }
 
+/** 整句模板翻译：整句查表，再把 {名字} 换成值。
+    新文案一律用它，不要再"翻译前半句 + 值 + 翻译后半句"地拼碎片 ——
+    各语言语序不同（数字可能在句首、句中），碎片还会被别处同形的短碎片"串词"
+    （例如「 次」在提示里译成 "left"，拿到别处就错了）。 */
+function trf(s, vals) {
+  return String(tr(s)).replace(/\{(\w+)\}/g, function (m, k) {
+    return (vals && vals[k] !== undefined && vals[k] !== null) ? String(vals[k]) : m;
+  });
+}
+
 /** 静态 HTML 里写死的中文：走一遍 DOM 替换（文本节点 + 常用属性）。
     模板里保留中文更好读，所以不在 HTML 上套 tr()，改为运行时统一处理。 */
 var I18N_ATTRS = ['title', 'placeholder', 'aria-label', 'alt'];
@@ -2135,7 +2145,7 @@ function accentRGBA(a) {
    用 WAAPI 而不是 CSS 类：paint() 会整串重写 className，挂的类会被冲掉。
    文案按皮肤分：办公皮肤下说"校验"，不露游戏口吻。 */
 function celebrateDigit(n) {
-  setStatus(officeSkin() ? tr('已校验：') + n : tr('✨ 数字 ') + n + tr(' 已填满'));
+  setStatus(officeSkin() ? trf('已校验：{n}', { n: n }) : trf('✨ 数字 {n} 已填满', { n: n }));
   if (!motionOK()) return;
   var k = el.pad && el.pad.children[n - 1];
   if (k && k.animate) {
@@ -2168,7 +2178,7 @@ function bumpCombo(ok) {
   if (!ok) { S.combo = 0; return; }
   S.combo++;
   if (S.combo < 3) return;
-  setStatus(officeSkin() ? tr('已计算 ') + S.combo + tr(' 项') : tr('🔥 连击 ×') + S.combo);
+  setStatus(officeSkin() ? trf('已计算 {n} 项', { n: S.combo }) : trf('🔥 连击 ×{n}', { n: S.combo }));
   if (S.combo % 5 === 0 && !officeSkin()) {
     setCatMood('happy');
     clearTimeout(S.catT);
@@ -2513,8 +2523,8 @@ function finish() {
   el.winTitle.textContent = tr('完成！');
   setCatMood('happy');   // 通关 → 眯眼偷笑
   var unlockMsg = justUnlocked
-    ? '<div class="unlock-banner">' + tr('🎉 已解锁「') + DNAME[d + 1] +
-      tr('」！难度已自动切到这一档，下一局就是它。') + '</div>'
+    ? '<div class="unlock-banner">' +
+      trf('🎉 已解锁「{d}」！难度已自动切到这一档，下一局就是它。', { d: DNAME[d + 1] }) + '</div>'
     : '';
   /* 按钮直接标出「下一局」会去哪一档，按下去之前就知道 */
   el.btnNext.textContent = tr('下一局 · ') + DNAME[S.nextDiff];
@@ -3879,7 +3889,7 @@ function gotoPid() {
   if (BUILD.dev && raw === INIT_CODE) { doInit(); return; }
 
   var id = +raw, p = findPuzzle(id);
-  if (!p) { setStatus(tr('题库里没有种子号 #') + id); setPid(S.puz ? S.puz.id : id); return; }
+  if (!p) { setStatus(trf('题库里没有种子号 #{id}', { id: id })); setPid(S.puz ? S.puz.id : id); return; }
   if (!unlocked(p.d)) {
     setStatus(tr('「') + DNAME[p.d] + tr('」尚未解锁 —— 还需通关「') + DNAME[p.d - 1] +
       tr('」') + needMore(p.d) + tr(' 局'));
@@ -3890,7 +3900,7 @@ function gotoPid() {
   loadPuzzle(p, false);
   el.diff.value = String(p.d);
   paintDiff(); paint(); tick(); startTimer();
-  setStatus(tr('已进入种子号 #') + p.id + tr('（') + DNAME[p.d] + tr('）'));
+  setStatus(trf('已进入种子号 #{id}（{d}）', { id: p.id, d: DNAME[p.d] }));
 }
 
 /* 随机池 = 本档未通关的题 */
@@ -3938,7 +3948,7 @@ function restart() {
   loadPuzzle(S.puz, false);
   paint(); tick(); startTimer();
   setCatMood('idle');
-  setStatus(tr('已重开本局 #') + id + tr('（') + DNAME[d] + tr('，计时归零）'));
+  setStatus(trf('已重开本局 #{id}（{d}，计时归零）', { id: id, d: DNAME[d] }));
 }
 
 /* ------------------------------------------------------------------ *
@@ -4607,7 +4617,7 @@ function statStart() { setInterval(statTick, STAT_TICK_MS); }
 function fmtDur(ms) {
   var min = Math.floor((ms || 0) / 60000), h = Math.floor(min / 60);
   if (min < 1) return tr('不到 1 分钟');
-  return h ? h + tr(' 小时 ') + (min % 60) + tr(' 分') : min + tr(' 分钟');
+  return h ? trf('{h} 小时 {m} 分', { h: h, m: min % 60 }) : trf('{m} 分钟', { m: min });
 }
 /* 称号按本周带薪分钟数分档 */
 function slackRank(paidMin) {
@@ -4633,19 +4643,19 @@ function showStats() {
     '</div>';
   if (!office && paidMin >= 6) {
     html += '<div class="stat-joke">' +
-      tr('≈ 开了 ') + Math.floor(paidMin / 30) + tr(' 场「本可以发邮件解决」的会') + '<br>' +
-      tr('≈ 带薪如厕 ') + Math.floor(paidMin / 6) + tr(' 次') + '<br>' +
-      tr('≈ 假装在看报表 ') + Math.floor(paidMin / 3) + tr(' 张') +
+      trf('≈ 开了 {n} 场「本可以发邮件解决」的会', { n: Math.floor(paidMin / 30) }) + '<br>' +
+      trf('≈ 带薪如厕 {n} 次', { n: Math.floor(paidMin / 6) }) + '<br>' +
+      trf('≈ 假装在看报表 {n} 张', { n: Math.floor(paidMin / 3) }) +
       '</div>';
   }
   html += row(tr('本周游戏时长'), fmtDur(wk.ms)) +
           row(tr('累计摸鱼'), fmtDur(st.playMs)) +
-          row(tr('总通关局数'), total + tr(' 局')) +
-          row(tr('纯净局（零提示）'), (st.clean | 0) + tr(' 局'));
+          row(tr('总通关局数'), trf('{n} 局', { n: total })) +
+          row(tr('纯净局（零提示）'), trf('{n} 局', { n: st.clean | 0 }));
   html += '<div class="stat-sec">' + tr('各难度') + '</div>';
   for (d = 1; d <= 5; d++) {
     var g = st.games[d] | 0;
-    html += row(DNAME[d], g ? g + tr(' 局 · 平均 ') + fmt(st.ms[d] / g) : '—');
+    html += row(DNAME[d], g ? trf('{n} 局 · 平均 {t}', { n: g, t: fmt(st.ms[d] / g) }) : '—');
   }
   html += '<div class="note" style="margin-top:8px">' +
     tr('「带薪」= 工作日 9:00–18:00 内计时在走的时间，按本机时钟统计；每周一清零。') + '</div>';
