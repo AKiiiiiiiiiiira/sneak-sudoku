@@ -1,0 +1,8 @@
+{
+  "name": "sneak-sudoku-tools",
+  "private": true,
+  "description": "tools/ 下浏览器回归脚本的依赖。首次在本目录 npm install。",
+  "devDependencies": {
+    "playwright-core": "1.56.1"
+  }
+}

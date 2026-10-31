@@ -5,8 +5,7 @@
  * （真机窗口只有 384 宽，截不到菜单溢出到窗口外的部分）。
  *
  * 跑法：
- *   cd "C:/Users/AKira/WorkBuddy/Sneak Sudoku/sneak-sudoku"
- *   export NODE_PATH="C:/Users/AKira/.workbuddy/binaries/node/workspace/node_modules"
+ *   cd sneak-sudoku/tools && npm install   （首次：装 playwright-core）
  *   node tools/shot_submenu.js
  */
 const path = require('path');
@@ -16,7 +15,7 @@ const { chromium } = require('playwright-core');
 const ROOT = path.resolve(__dirname, '..');
 const PAGE = 'file:///' + path.join(ROOT, 'ui', 'index.html').replace(/\\/g, '/');
 const OUT = path.join(ROOT, 'shots');
-const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe';
+const CHROME = require('./browser_path');
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 

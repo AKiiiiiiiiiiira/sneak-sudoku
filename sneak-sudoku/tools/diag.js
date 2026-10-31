@@ -5,7 +5,7 @@ const fileUrl = 'file://' + path.resolve(__dirname, '../ui/index.html');
 
 (async () => {
   const browser = await chromium.launch({
-    executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe',
+    executablePath: require('./browser_path'),
     headless: true,
   });
   const page = await browser.newPage({ viewport: { width: 384, height: 556 } });

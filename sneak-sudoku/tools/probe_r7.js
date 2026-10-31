@@ -2,7 +2,7 @@
 const { chromium } = require('playwright-core');
 const path = require('path');
 const FILE = 'file:///' + path.resolve(__dirname, '..', 'ui', 'index.html').replace(/\\/g, '/');
-const EXE = 'C:/Program Files/Google/Chrome/Application/chrome.exe';
+const EXE = require('./browser_path');
 
 (async () => {
   const b = await chromium.launch({ executablePath: EXE, headless: true });

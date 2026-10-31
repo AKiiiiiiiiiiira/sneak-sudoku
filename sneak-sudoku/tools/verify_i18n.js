@@ -2,8 +2,7 @@
  * verify_i18n.js —— 多语言接线后的浏览器回归
  *
  * 跑法（Windows Git Bash）：
- *   cd "C:/Users/AKira/WorkBuddy/Sneak Sudoku/sneak-sudoku"
- *   export NODE_PATH="C:/Users/AKira/.workbuddy/binaries/node/workspace/node_modules"
+ *   cd sneak-sudoku/tools && npm install   （首次：装 playwright-core）
  *   node tools/verify_i18n.js
  *
  * 验的是「接线」而不是「翻译质量」：
@@ -19,7 +18,7 @@ const { chromium } = require('playwright-core');
 
 const ROOT = path.resolve(__dirname, '..');
 const HTML = path.join(ROOT, 'ui', 'index.html');
-const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe';
+const CHROME = require('./browser_path');
 
 let pass = 0, fail = 0;
 const failures = [];

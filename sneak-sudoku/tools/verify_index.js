@@ -3,8 +3,7 @@
  *                  （Playwright + 本机 Chrome，headless）
  *
  * 跑法（Windows Git Bash）：
- *   cd "C:/Users/AKira/WorkBuddy/Sneak Sudoku/sneak-sudoku"
- *   export NODE_PATH="C:/Users/AKira/.workbuddy/binaries/node/workspace/node_modules"
+ *   cd sneak-sudoku/tools && npm install   （首次：装 playwright-core）
  *   node tools/verify_index.js
  *
  * 覆盖：
@@ -29,7 +28,7 @@ const fs = require('fs');
 const { chromium } = require('playwright-core');
 
 const HTML = path.resolve(__dirname, '..', 'ui', 'index.html');
-const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe';
+const CHROME = require('./browser_path');
 
 // 方案 §7.5 的 S/M/L/XL 四档（宽 × 高 = 宽 × 1.45）
 const PRESETS = [
@@ -528,11 +527,13 @@ function group(t) { console.log('\n=== ' + t + ' ==='); }
     const bar = document.querySelector('.bar');
     const tools = document.querySelector('.tools');
     const bb = parseFloat(getComputedStyle(bar).borderBottomWidth);
-    const bt = parseFloat(getComputedStyle(tools).borderTopWidth);
+    /* 底部分成底1/底2 两行后，分隔线画在两行共同的外壳 .foot 上（不在 .tools） */
+    const bt = parseFloat(getComputedStyle(document.getElementById('foot')).borderTopWidth);
     const r = id => document.getElementById(id).getBoundingClientRect();
     /* 策划本轮：「当前难度随机一局」从种子号行删除、挪到顶栏第二行，
        所以这一行只剩 ⧉ ✓ 两个键。原来是三个（btnCopy/btnGo/btnNew）。 */
     const steps = ['btnCopy', 'btnGo'].map(r).map(x => ({ w: +x.width.toFixed(2), h: +x.height.toFixed(2) }));
+    const idboxH = document.querySelector('.idbox').getBoundingClientRect().height;
     const hint = document.getElementById('btnHint');
     const hintIdx = Array.from(tools.querySelectorAll('button')).indexOf(hint);
     const restartEl = tools.querySelector('[data-act="restart"]');
@@ -540,7 +541,7 @@ function group(t) { console.log('\n=== ' + t + ' ==='); }
     const box = document.querySelector('.idbox');
     const cs = getComputedStyle(box);
     return {
-      bb, bt, steps, hintIdx, restartIdx,
+      bb, bt, steps, idboxH, hintIdx, restartIdx,
       sameBaseline: Math.abs(restartEl.getBoundingClientRect().top - hint.getBoundingClientRect().top) < 0.6,
       idboxRadius: parseFloat(cs.borderTopLeftRadius),
       idboxBorder: parseFloat(cs.borderTopWidth),
@@ -554,10 +555,15 @@ function group(t) { console.log('\n=== ' + t + ' ==='); }
     };
   });
   ok(typo.bb === 1 && typo.bt === 1, 'G1 ⑬ 顶栏/底栏各一条 1px 分隔线（三段式）',
-    `bar.borderBottom=${typo.bb} tools.borderTop=${typo.bt}`);
-  ok(typo.steps.every(s => Math.abs(s.w - 30) < 0.6 && Math.abs(s.h - 24) < 0.6),
-    'G2 ③ ⧉/✓/⟳ 三键严格 30×24 等宽等高', JSON.stringify(typo.steps));
-  ok(typo.hintIdx === 3 && typo.restartIdx === 2, 'G3 ② 灯泡键在底栏第 4 位、紧贴"重开本局"右侧',
+    `bar.borderBottom=${typo.bb} foot.borderTop=${typo.bt}`);
+  /* ⧉ / ✓ 集成在种子号框里：高度 = --menuh - 6px（跟「菜单大小」走），不再是固定 24px */
+  ok(typo.steps.every(s => Math.abs(s.w - 30) < 0.6
+       && Math.abs(s.h - typo.steps[0].h) < 0.6
+       && Math.abs((typo.idboxH - s.h) - 6) < 1.1),
+    'G2 ③ ⧉/✓ 两键 30px 宽、等高，且恰好比种子号框矮 6px（随菜单大小缩放）',
+    JSON.stringify({ steps: typo.steps, idbox: typo.idboxH }));
+  /* 底1 顺序按策划给定：重开 → 提示 → 橡皮 → 撤销 → 📖 */
+  ok(typo.restartIdx === 0 && typo.hintIdx === 1, 'G3 ② 底1 第 1 位「重开」、灯泡键紧跟其后',
     `restart=${typo.restartIdx} hint=${typo.hintIdx}`);
   ok(typo.sameBaseline, 'G4 ② 灯泡键与"重开本局"同一基线');
   ok(typo.idboxRadius >= 8 && typo.idboxBorder > 0, 'G5 ⑬ 种子号四件套合成一个圆角容器',
@@ -809,6 +815,8 @@ function group(t) { console.log('\n=== ' + t + ' ==='); }
 
   const r1 = await page.evaluate(() => {
     const T = window.SudokuCore._t, S = T.S;
+    /* 淡显现在挂在「候选数字牌」开关上（策划改为默认关），先打开再验 */
+    T.setSet('showCandidates', 1);
     let empty = -1;
     for (let i = 0; i < 81; i++) if (!S.given[i] && !S.hinted[i] && !S.val[i]) { empty = i; break; }
     if (empty < 0) return { skipped: true };
@@ -855,6 +863,8 @@ function group(t) { console.log('\n=== ' + t + ' ==='); }
       'J2 R-1 淡显键的不透明度约 .26，正常键为 1',
       `dim=${op.dim} normal=${op.normal}`);
   }
+  // 还原出厂值，免得影响后面的默认值用例
+  await page.evaluate(() => window.SudokuCore._t.setSet('showCandidates', 0));
 
   const r2 = await page.evaluate(() => {
     const T = window.SudokuCore._t, S = T.S;
@@ -996,11 +1006,14 @@ function group(t) { console.log('\n=== ' + t + ' ==='); }
     return {
       isDesktop: B.isDesktop,
       shell: document.documentElement.dataset.shell,
+      /* 0 处调用的接口已从桥接层删掉（toggleTopmost / setAutoHide / unregisterBossKey /
+         bossStatus，见 Bridge 里的注释），这里只核对仍在用的。 */
       methods: ['call', 'show', 'hide', 'quit', 'setOpacity', 'setAlwaysOnTop',
-                'toggleTopmost', 'toggleHide', 'setSize', 'snap', 'on',
-                // ④⑤⑥ 新增：躲边（露边宽度 / 动画时长 / 自动滑入）与老板键
-                'setEdgePeek', 'setHideAnim', 'setAutoHide', 'edgeState',
-                'registerBossKey', 'unregisterBossKey', 'bossStatus']
+                'setCaptureHide', 'toggleHide', 'setSize', 'snap', 'on',
+                'toggleMaximize', 'startDragging', 'minimize', 'maximize',
+                // 躲边（露边宽度 / 动画时长 / 隐藏方式）与老板键
+                'setEdgePeek', 'setHideAnim', 'setHideMode', 'edgeState',
+                'registerBossKey']
         .map(k => typeof B[k]),
       winctlVisible: getComputedStyle(document.querySelector('.winctl')).display !== 'none',
     };
@@ -1019,7 +1032,7 @@ function group(t) { console.log('\n=== ' + t + ' ==='); }
       const r2 = await B.hide();
       const r3 = await B.setOpacity(0.9);
       const r4 = await B.toggleHide();
-      const r5 = await B.setAutoHide(true);
+      const r5 = await B.setHideMode('stealth');
       const r6 = await B.setEdgePeek(22);
       const r7 = await B.setHideAnim(160);
       const r8 = await B.registerBossKey('Ctrl+Alt+S');
@@ -1221,9 +1234,10 @@ function group(t) { console.log('\n=== ' + t + ' ==='); }
   });
   ok(stealthAlive.fieldAlive, 'M17 stealthPct 仍在 SET_FIELDS（存档可自愈）',
      stealthAlive.fieldAlive);
-  // stealthPct 是 enum 类型（四档下拉），范围由 opts 决定而不是 min/max
-  ok(stealthAlive.opts === 4,
-     'M17b stealthPct 四档选项未丢（80/60/40/20）', stealthAlive.opts);
+  // stealthPct 是 enum 类型（五档下拉），范围由 opts 决定而不是 min/max。
+  // 100% 档是后加的：潜行模式但不变透明（见 STEALTH_OPTS 注释）
+  ok(stealthAlive.opts === 5,
+     'M17b stealthPct 五档选项未丢（100/80/60/40/20）', stealthAlive.opts);
   ok(stealthAlive.changed,
      'M18 托盘发来的 stealth.40 仍能改 CFG.stealthPct = 40', stealthAlive);
   ok(stealthAlive.idle,
@@ -1359,12 +1373,13 @@ function group(t) { console.log('\n=== ' + t + ' ==='); }
       readable: T.SET_FIELDS.filter(f => T.getSet(f.key) === undefined).map(f => f.key),
     };
   });
-  /* N1 策划更新：SET_FIELDS 仍是 22 条 —— 「从设置栏隐藏」不等于「删字段」。
+  /* N1 SET_FIELDS 现为 25 条（方案 §5.3 的 22 条 + 后加的 menuSize / showCandidates /
+     captureHide）——「从设置栏隐藏」不等于「删字段」。
      那张表还驱动 loadSettings() 的归一循环（逐字段补缺、夹范围），
      删掉条目等于让旧存档里的对应字段失去自愈能力。
-     显示为 18 行是渲染层 visibleFields() 的决定，N11 会单独验。 */
-  ok(nFields.count === 22,
-     'N1 SET_FIELDS 保持 22 条（隐藏 ≠ 删字段，存档仍需归一化）', nFields.count);  ok(nFields.unique, 'N2 字段 key 无重复');
+     显示多少行是渲染层 visibleFields() 的决定，N11 会单独验。 */
+  ok(nFields.count === 25,
+     'N1 SET_FIELDS 保持 25 条（隐藏 ≠ 删字段，存档仍需归一化）', nFields.count);  ok(nFields.unique, 'N2 字段 key 无重复');
   ok(nFields.missing.length === 0,
      'N3 方案 §5.3 的 22 个字段全部在字段表里有对应', JSON.stringify(nFields.missing));
   ok(nFields.dead.length === 0,
@@ -1395,8 +1410,9 @@ function group(t) { console.log('\n=== ' + t + ' ==='); }
     && nDefaults.size === 'm' && nDefaults.opacityBase === 1
     && nDefaults.fadeMs === 160
     && nDefaults.alwaysOnTop === 1 && nDefaults.anchor === 'top-right'
-    // peekPx 默认 20：策划把标签定成 100×20，露边宽度必须等于标签厚度
-    && nDefaults.bossKey === 'Ctrl+Alt+F9' && nDefaults.peekPx === 20
+    // peekPx 默认 32：躲边条上趴着 52×24 的像素猫，露边宽度 = 边条厚度 32
+    // 老板键默认已从 Ctrl+Alt+F9 改回 Ctrl+Alt+S（lib.rs BOSS_KEY_DEFAULT）
+    && nDefaults.bossKey === 'Ctrl+Alt+S' && nDefaults.peekPx === 32
     && nDefaults.hideAnimMs === 160
     // 策划第 8 轮：默认打开即潜行模式（hideMode 默认值 edge → stealth）
     && nDefaults.hideMode === 'stealth' && nDefaults.stealthPct === 60
@@ -1428,8 +1444,8 @@ function group(t) { console.log('\n=== ' + t + ' ==='); }
   });
   ok(JSON.stringify(nMode.modes) === JSON.stringify(['edge', 'stealth']),
      'N7b 隐藏方式是「躲边 / 隐身」二选一', JSON.stringify(nMode.modeLabels));
-  ok(JSON.stringify(nMode.pcts) === JSON.stringify([80, 60, 40, 20]),
-     'N7c 隐身透明度只有 80/60/40/20 四档', JSON.stringify(nMode.pcts));
+  ok(JSON.stringify(nMode.pcts) === JSON.stringify([100, 80, 60, 40, 20]),
+     'N7c 隐身透明度只有 100/80/60/40/20 五档', JSON.stringify(nMode.pcts));
   ok(nMode.T_settable.every(t => t === 'enum'),
      'N7d hideMode / stealthPct 都是 enum 类型（渲染成下拉，不会出现非法值）',
      JSON.stringify(nMode.T_settable));
@@ -1446,9 +1462,11 @@ function group(t) { console.log('\n=== ' + t + ' ==='); }
     topBtnLabel: (document.getElementById('btnSettingsTop') || {}).textContent || '',
   }));
   ok(nEntry.hidden === true, 'N8 设置页默认隐藏');
-  ok(nEntry.hasItem === false && nEntry.hasTopBtn === true
+  /* 右击菜单改成固定四段后，第 4 段「信息出口」里又放回了「设置」，
+     与顶栏独立按钮是同一个入口（openSettings），两处都要有。 */
+  ok(nEntry.hasItem === true && nEntry.hasTopBtn === true
      && nEntry.topBtnLabel.indexOf('设置') >= 0,
-     'N9 第 8 轮：「设置」已从右击菜单移到顶栏独立按钮「logo设置」',
+     'N9 「设置」在顶栏独立按钮与右击菜单第 4 段都能打开',
      JSON.stringify([nEntry.hasItem, nEntry.hasTopBtn, nEntry.topBtnLabel]));
 
   /* N10 打开面板：渲染的是**可见**字段。
@@ -1466,14 +1484,14 @@ function group(t) { console.log('\n=== ' + t + ' ==='); }
     hidden: window.SudokuCore._t.SET_FIELDS.filter(f => f.hidden).map(f => f.key),
   }));
   ok(nOpen.open, 'N10 打开设置页');
-  ok(nOpen.rows === 17,
-     'N11 面板渲染 17 行（5 项已隐藏：noteCompact / edgeLabel / peekPx / pauseOnBlur / crossBoundary）',
+  ok(nOpen.rows === 20,
+     'N11 面板渲染 20 行（25 个字段，5 项已隐藏：noteCompact / edgeLabel / peekPx / pauseOnBlur / crossBoundary）',
      nOpen.rows);
   ok(nOpen.groups === 4,
      'N12 面板有 4 个分组标题（「计时与操作」组已无可见项，自动消失）',
      nOpen.groups);
-  ok(nOpen.visible === 17 && nOpen.rows === nOpen.visible,
-     'N12b visibleFields() 与实际渲染行数一致（17 = 17）',
+  ok(nOpen.visible === 20 && nOpen.rows === nOpen.visible,
+     'N12b visibleFields() 与实际渲染行数一致（20 = 20）',
      [nOpen.visible, nOpen.rows]);
   ok(JSON.stringify(nOpen.hidden.sort()) ===
      JSON.stringify(['crossBoundary', 'edgeLabel', 'noteCompact', 'pauseOnBlur', 'peekPx'].sort()),
@@ -1527,7 +1545,7 @@ function group(t) { console.log('\n=== ' + t + ' ==='); }
   });
   ok(nOut.pct === '100%', 'N15 透明度滑块读数是百分比', nOut.pct);
   ok(nOut.ms === '160ms', 'N15b 数值滑块读数带单位（ms）', nOut.ms);
-  ok(nOut.peekPx === 20, 'N16 标签露出宽度默认 20px（peekPx 已隐藏，读真值）', nOut.peekPx);
+  ok(nOut.peekPx === 32, 'N16 标签露出宽度默认 32px（peekPx 已隐藏，读真值）', nOut.peekPx);
 
   // N17 点 checkbox 立即改真值 + 落盘 + 映射到 data-* 属性
   await page.evaluate(() => {
@@ -1618,9 +1636,8 @@ function group(t) { console.log('\n=== ' + t + ' ==='); }
              animLo: T.getSet('hideAnimMs') };
   });
   ok(nClamp.hi === 48, 'N28a 超出范围的数值被钳到上界（peekPx → 48）', nClamp.hi);
-  // 下界是 20 而不是旧版的 14：策划把标签定成 100×20，
-  // 露边宽度必须 ≥ 标签厚度，否则标签会被压到看不见。
-  ok(nClamp.lo === 20, 'N28b 低于范围的数值被钳到下界（peekPx → 20）', nClamp.lo);
+  // 下界是 32：露边宽度必须 ≥ 边条厚度，否则趴在边条上的小猫会被压到看不见。
+  ok(nClamp.lo === 32, 'N28b 低于范围的数值被钳到下界（peekPx → 32）', nClamp.lo);
   ok(Math.abs(nClamp.op - 0.30) < 1e-9, 'N29 透明度下限 0.30 生效', nClamp.op);
   ok(nClamp.fade === 160, 'N30 非法输入被丢弃（fadeMs 保持原值）', nClamp.fade);
   ok(nClamp.animHi === 1000 && nClamp.animLo === 0,
@@ -1798,10 +1815,10 @@ function group(t) { console.log('\n=== ' + t + ' ==='); }
   });
   ok(nHeal.theme === 'classic' && nHeal.size === 'm' && nHeal.anchor === 'top-right',
      'N48 非法枚举值被丢弃并回落默认值', JSON.stringify(nHeal));
-  // 默认老板键已从 Ctrl+Alt+S 改为 Ctrl+Alt+F9（国内重灾区，见 hotkey.rs CANDIDATES 注释）
-  ok(nHeal.boss === 'Ctrl+Alt+F9', 'N49 非法老板键（数字 12345）被丢弃并回落默认值', nHeal.boss);
+  // 默认老板键：Ctrl+Alt+S（lib.rs BOSS_KEY_DEFAULT；被占用时 hotkey.rs 按候选表降级）
+  ok(nHeal.boss === 'Ctrl+Alt+S', 'N49 非法老板键（数字 12345）被丢弃并回落默认值', nHeal.boss);
   ok(nHeal.op === 1, 'N50 非法透明度回落默认值', nHeal.op);
-  ok(nHeal.thick === 1 && nHeal.peek === 20 && nHeal.hide === 1,
+  ok(nHeal.thick === 1 && nHeal.peek === 32 && nHeal.hide === 1,
      'N51 存档缺失的字段被默认值补齐', JSON.stringify(nHeal));
 
   // N52 值没变时不重写 localStorage（方案 §13：只在 JSON 变化时序列化）
@@ -1974,12 +1991,12 @@ function group(t) { console.log('\n=== ' + t + ' ==='); }
      JSON.stringify(p2.map(x => x.idle)));
   ok(p2[3].idle === 0.2, 'P4 20% 档 = 0.2（策划原文的最低档）', p2[3].idle);
 
-  // P5 非法档位被 normVal 拒绝（enum 只认 4 个规定值）
+  // P5 非法档位被 normVal 拒绝（enum 只认 5 个规定值：100/80/60/40/20）
   const p5 = await page.evaluate(() => {
     const T = window.SudokuCore._t;
     T.setSet('stealthPct', 60);
     const bad = T.setSet('stealthPct', 55);       // 55 不在档位里
-    const bad2 = T.setSet('stealthPct', 100);
+    const bad2 = T.setSet('stealthPct', 90);      // 90 也不在（100 是合法档）
     const bad3 = T.setSet('hideMode', 'invisible');
     return { bad, bad2, bad3, now: T.getSet('stealthPct'), mode: T.getSet('hideMode') };
   });
@@ -2064,19 +2081,20 @@ function group(t) { console.log('\n=== ' + t + ' ==='); }
   });
   ok(p9 === '1', 'P9 右击菜单开着时同样强制实色', p9);
 
-  // ---- 躲边标签（策划原文：「边框会有个小标签写着游戏名称」） ----
-  // P10 标签元素存在、文案是游戏名
+  // ---- 躲边标签：露出的那条边上只趴一只小猫（不再写游戏名），猫居中 ----
+  // P10 标签元素存在、只有小猫没有文字
   const p10 = await page.evaluate(() => {
     const tag = document.getElementById('edgetag');
     return {
       exists: !!tag,
-      text: tag ? tag.querySelector('.etx').textContent.trim() : '',
+      cat: !!(tag && tag.querySelector('.edgecat')),
+      etx: !!(tag && tag.querySelector('.etx')),
       // 默认不显示：只有 hidden=1 时才 flex
       display: tag ? getComputedStyle(tag).display : '',
     };
   });
   ok(p10.exists, 'P10 躲边标签 #edgetag 存在于 DOM');
-  ok(p10.text.indexOf('Sneak Sudoku') >= 0, 'P11 标签含游戏名「Sneak Sudoku」（品牌锁，不被翻译）', p10.text);
+  ok(p10.cat && !p10.etx, 'P11 标签里只有小猫，没有游戏名文字', JSON.stringify(p10));
   ok(p10.display === 'none', 'P12 未贴边时标签不显示', p10.display);
 
   // P13 贴边（左）→ 标签显示；data-edge 决定竖排方向
@@ -2087,12 +2105,15 @@ function group(t) { console.log('\n=== ' + t + ' ==='); }
     T.setLastEdge('left');
     T.syncEdgeTag(20);
     const tag = document.getElementById('edgetag');
-    const etx = tag.querySelector('.etx');
+    const t = tag.getBoundingClientRect();
+    const c = tag.querySelector('.edgecat .ec').getBoundingClientRect();
     return {
       hiddenAttr: document.body.dataset.hidden,
       edge: document.body.dataset.edge,
       display: getComputedStyle(tag).display,
-      writing: getComputedStyle(etx).writingMode,
+      // 左右边：猫转 90° 竖着趴，看竖直方向是否居中
+      off: Math.abs((c.top + c.height / 2) - (t.top + t.height / 2)),
+      tall: c.height > c.width,
       lastEdge: T.lastEdge(),
     };
   });
@@ -2101,24 +2122,29 @@ function group(t) { console.log('\n=== ' + t + ' ==='); }
      跟踪尺寸钳成一个小常数，且会吃掉露出区的鼠标事件。 */
   ok(p13.display === 'block' && p13.hiddenAttr === '1',
      'P13 贴边后窗口内标签显示（data-hidden=1）', JSON.stringify(p13));
-  ok(p13.edge === 'left' && p13.writing === 'vertical-rl',
-     'P14 左右边时标签文字竖排（拖到哪边就贴哪边 → 方向跟着变）',
-     JSON.stringify([p13.edge, p13.writing]));
+  ok(p13.edge === 'left' && p13.tall && p13.off <= 1.5,
+     'P14 左边时小猫竖着趴、在边条上竖直居中',
+     JSON.stringify(p13));
 
-  // P15 换到右边 → 仍然竖排（左右边同款）；换到上边 → 横排
+  // P15 四条边都试：左右边竖直居中、上下边水平居中
   const p15 = await page.evaluate(() => {
     const T = window.SudokuCore._t;
-    const etx = document.querySelector('#edgetag .etx');
+    const tag = document.getElementById('edgetag');
     const r = {};
-    T.setLastEdge('right'); r.right = getComputedStyle(etx).writingMode;
-    T.setLastEdge('top');   r.top   = getComputedStyle(etx).writingMode;
-    T.setLastEdge('bottom');r.bottom= getComputedStyle(etx).writingMode;
-    T.setLastEdge('left');
+    ['right', 'top', 'bottom', 'left'].forEach(function (e) {
+      T.setLastEdge(e);
+      T.syncEdgeTag(20);
+      const t = tag.getBoundingClientRect();
+      const c = tag.querySelector('.edgecat .ec').getBoundingClientRect();
+      const side = e === 'left' || e === 'right';
+      r[e] = Math.round((side
+        ? Math.abs((c.top + c.height / 2) - (t.top + t.height / 2))
+        : Math.abs((c.left + c.width / 2) - (t.left + t.width / 2))) * 10) / 10;
+    });
     return r;
   });
-  ok(p15.right === 'vertical-rl' && p15.top === 'horizontal-tb'
-     && p15.bottom === 'horizontal-tb',
-     'P15 上下边横排、左右边竖排（四条边都试过）', JSON.stringify(p15));
+  ok(Object.keys(p15).every(function (k) { return p15[k] <= 1.5; }),
+     'P15 四条边上小猫都居中（偏差 ≤1.5px）', JSON.stringify(p15));
 
   /* 标签回到窗口内 .edgetag 后，显隐由 data-hidden 决定，
      不再看 edgeLabel（那一项已从设置面板隐藏）。 */
@@ -2253,32 +2279,27 @@ function group(t) { console.log('\n=== ' + t + ' ==='); }
      'P21 「隐藏方式」二级菜单是躲边 / 隐身两项',
      JSON.stringify(p20.subs && p20.subs.map(s => s.id)));
 
-  /* P22 第 8 轮反转：策划要求「潜行模式透明度」「窗口底色不透明度」
-     直接收进**游戏界面右击菜单**（此前是隐藏的）。断言两项都在，
-     且展开后有百分比行；顺带守住「菜单里没有 settings 入口」
-     （第 8 轮已抽成顶栏 logo设置 按钮）。 */
+  /* P22 右击菜单是固定四段（见 MENU_ITEMS 上方注释）：
+       局内工具 / 辅助显示 / 窗口外观 / 信息出口，段间一条分隔线。
+     两个透明度档位（潜行透明度、窗口底色）不在游戏内菜单里：
+     设置页可调，托盘菜单也有（menu.rs 的 stealth.* / opacity.*）。 */
   const p22 = await page.evaluate(() => {
     const T = window.SudokuCore._t;
-    T.setSet('hideMode', 'stealth');
-    T.setSet('stealthPct', 40);
     const ids = T.MENU_ITEMS.map(m => m.id);
-    T.openMenu(5, 5);
-    const rows = Array.from(document.querySelectorAll('#menu .mi'))
-      .filter(x => /%/.test(x.textContent)).length;
-    return { hasStealth: ids.indexOf('stealth') >= 0,
-             hasOpacity: ids.indexOf('opacity') >= 0,
-             hasSettings: ids.indexOf('settings') >= 0,
-             pctRows: rows, ids: ids };
+    return { ids: ids };
   });
-  ok(p22.hasStealth === true && p22.hasOpacity === true && p22.pctRows > 0,
-     'P22 第 8 轮：「潜行模式透明度」「窗口底色不透明度」都在右击菜单里（可展开百分比档）',
-     JSON.stringify({ hasStealth: p22.hasStealth, hasOpacity: p22.hasOpacity,
-                      pctRows: p22.pctRows }));
-  ok(p22.hasSettings === false,
-     'P22b 右击菜单里不再有「设置」项（已抽成顶栏 logo设置 按钮）',
+  const P22_WANT = ['undo', 'eraser', 'hint', 'restart', 'sep',
+                    'showError', 'showCandidates', 'showHL', 'sep',
+                    'size', 'theme', 'hidemode', 'topmost', 'sep',
+                    'records', 'stats', 'guide', 'settings', 'quit'];
+  ok(JSON.stringify(p22.ids) === JSON.stringify(P22_WANT),
+     'P22 右击菜单固定四段：局内工具 / 辅助显示 / 窗口外观 / 信息出口',
      JSON.stringify(p22.ids));
-  ok(p22.ids.indexOf('theme') === -1 && p22.ids.indexOf('noteCompact') === -1,
-     'P23 「主题」「笔记紧凑模式」也不在右击菜单里', JSON.stringify(p22.ids));
+  ok(p22.ids.indexOf('stealth') === -1 && p22.ids.indexOf('opacity') === -1,
+     'P22b 透明度档位不进游戏内菜单（设置页与托盘菜单里调）',
+     JSON.stringify(p22.ids));
+  ok(p22.ids.indexOf('noteCompact') === -1,
+     'P23 已隐藏的「笔记紧凑模式」不在右击菜单里', JSON.stringify(p22.ids));
 
   // P25 隐身模式下点「躲边隐藏」给出提示而不是静默失败
   const p25 = await page.evaluate(() => {
@@ -2391,15 +2412,15 @@ function group(t) { console.log('\n=== ' + t + ' ==='); }
     const origHide = T.Bridge.setHideMode;
     T.Bridge.setEdgePeek = v => calls.push(['peek', v]);
     T.Bridge.setHideMode = v => calls.push(['mode', v]);
-    T.setSet('hideMode', 'edge');   T.setSet('peekPx', 30);
+    T.setSet('hideMode', 'edge');   T.setSet('peekPx', 40);   // 合法区间 32~48
     const edgeCalls = calls.slice(); calls.length = 0;
     T.setSet('hideMode', 'stealth');
     const stealCalls = calls.slice();
     T.Bridge.setEdgePeek = origPeek; T.Bridge.setHideMode = origHide;
-    T.setSet('hideMode', 'edge'); T.setSet('peekPx', 22);
+    T.setSet('hideMode', 'edge'); T.setSet('peekPx', 32);
     return { edgeCalls, stealCalls };
   });
-  ok(JSON.stringify(p31.edgeCalls).includes('["peek",30]')
+  ok(JSON.stringify(p31.edgeCalls).includes('["peek",40]')
      && JSON.stringify(p31.edgeCalls).includes('["mode","edge"]'),
      'P31 躲边模式把露边宽度与隐藏方式都交给 Rust',
      JSON.stringify(p31.edgeCalls));
@@ -2420,50 +2441,43 @@ function group(t) { console.log('\n=== ' + t + ' ==='); }
              label: document.body.dataset.edgeLabel,
              idle: T.idleOpacity() };
   });
-  // peekPx 默认 20（= 100×20 标签的厚度，策划定的）
+  // peekPx 默认 32（= 趴猫边条的厚度）
   // 第 8 轮：hideMode 出厂默认是潜行，故恢复默认后 attr=stealth、idle=stealthPct/100=0.6
-  ok(p32.m === 'stealth' && p32.p === 60 && p32.peek === 20,
+  ok(p32.m === 'stealth' && p32.p === 60 && p32.peek === 32,
      'P32 恢复默认把隐藏相关字段一并回默认', JSON.stringify(p32));
   ok(p32.attr === 'stealth' && p32.label === '1' && p32.idle === 0.6,
      'P32b 恢复默认后 DOM 属性与 idleOpacity 一起回位', JSON.stringify(p32));
 
   /* ================= 第 4 轮：① 计时器/帮助下移 ② 窗口控件 ③ loading ④ 表格配色 ================= */
 
-  // P33 ① 计时器 + 帮助位于底栏(.tools) 下方一行、且右对齐
+  // P33 ① 计时器与指南已拆开：计时器 → 顶2（难度 / ⟳ 右边），指南 → 底1（撤销之后）
   const p33 = await page.evaluate(() => {
     const tools = document.getElementById('tools');
     const foot  = document.getElementById('footrow');
     const timer = document.getElementById('timer');
     const guide = document.getElementById('guideBtn');
-    const bar   = document.getElementById('bar');
-    if (!tools || !foot || !timer || !guide) return { missing: true };
+    const row2  = document.querySelector('.barrow2');
+    const rnd   = document.getElementById('btnRandomTop');
+    if (!tools || !foot || !timer || !guide || !row2 || !rnd) return { missing: true };
+    const kids = Array.from(tools.children);
+    const undo = tools.querySelector('[data-act="undo"]');
     const cs = getComputedStyle(foot);
-    const rt = timer.getBoundingClientRect();
-    const rg = guide.getBoundingClientRect();
     return {
-      // 结构上必须排在 .tools **之后**（在它"下方"）。
-      // 注意：不能断言 `tools.nextElementSibling === foot` —— 第 2 轮
-      // 「种子编号框」已经在底栏下面又开了一行 .seedrow，
-      // .footrow 排在 .seedrow 之后，仍属于「底栏下方区域」。
-      // 这里用 DOM 序比较（compareDocumentPosition）而不是相邻关系。
-      after_tools: !!(tools.compareDocumentPosition(foot) & 4 /* DOCUMENT_POSITION_FOLLOWING */),
-      inside_bar: bar.contains(timer) || bar.contains(guide),
+      timer_in_row2: row2.contains(timer),
+      timer_right_of_random: timer.getBoundingClientRect().left >= rnd.getBoundingClientRect().right - 1,
+      guide_in_tools: tools.contains(guide),
+      guide_after_undo: kids.indexOf(guide) > kids.indexOf(undo),
       justify: cs.justifyContent,
-      // 右对齐：指南右沿应贴近容器右沿（允许 2px 内的取整误差）
-      pad_right: parseFloat(cs.paddingRight),
-      guide_right_gap: foot.getBoundingClientRect().right - rg.right,
-      timer_left_of_guide: rt.right <= rg.left + 1,
-      foot_below_tools: foot.getBoundingClientRect().top >= tools.getBoundingClientRect().bottom - 1,
+      left_gap: foot.firstElementChild.getBoundingClientRect().left - foot.getBoundingClientRect().left,
     };
   });
-  ok(!p33.missing && p33.after_tools && !p33.inside_bar,
-     'P33 计时器 + 指南已移出顶栏，改为底栏(.tools)下方独立一行',
-     JSON.stringify(p33));
-  /* 第 5 轮策划更新：底栏那一行改为「种子号+计时器+指南」合并一行、
-     **靠左**（原P33b 要求右对齐，已作废）。这里钉死新契约：
-     flex-start，且内容起点贴近容器左边。右对齐的判据见 P40。 */
-  ok(p33.justify === 'flex-start',
-     'P33b 该行改为靠左对齐（flex-start）', JSON.stringify(p33));
+  ok(!p33.missing && p33.timer_in_row2 && p33.timer_right_of_random
+     && p33.guide_in_tools && p33.guide_after_undo,
+     'P33 计时器在顶2（⟳ 右边），指南在底1（撤销之后）', JSON.stringify(p33));
+  /* 底2（种子号 + 状态栏）靠左：flex 容器的 justify-content 默认值
+     计算出来是 normal，在 flex 布局里等同 flex-start。 */
+  ok((p33.justify === 'flex-start' || p33.justify === 'normal') && Math.abs(p33.left_gap) <= 2,
+     'P33b 底2 靠左对齐（内容起点贴近左边）', JSON.stringify(p33));
 
   // P34 ② 窗口控件：data-shell 属性名正确 + 按钮在 web 壳下仍隐藏
   //根因回归防护：CSS 曾写成 [data-tauri]，而 JS 设的是 dataset.shell → data-shell，
@@ -2702,36 +2716,38 @@ function group(t) { console.log('\n=== ' + t + ' ==='); }
   ok(p39.dy <= 2, 'P39b 该按钮与难度下拉垂直居中（差 ≤2px）', 'dy=' + p39.dy);
   ok(p39.bottom_also, 'P39c 底栏「重开」按钮保留（与顶栏随机一局是两种动作）', 'bottom=' + p39.bottom_also);
 
-  // P40 ③ 底栏一行：种子号 + 计时器 + 指南，全部靠左
+  // P40 ③ 底2 一行：种子号框 → 状态猫 → 状态栏，全部靠左（计时器 / 指南已移走，见 P33）
   const p40 = await page.evaluate(() => {
     const foot = document.getElementById('footrow');
     if (!foot) return { missing: true };
     const cs = getComputedStyle(foot);
     const kids = Array.from(foot.children).map(c => c.id || c.className);
     const idbox = foot.querySelector('.idbox');
-    const timer = document.getElementById('timer');
-    const guide = document.getElementById('guideBtn');
-    const rb = idbox.getBoundingClientRect(), tb = timer.getBoundingClientRect(),
-          gb = guide.getBoundingClientRect();
+    const cat = document.getElementById('statusCat');
+    const st = document.getElementById('status');
+    const rb = idbox.getBoundingClientRect(), cb = cat.getBoundingClientRect(),
+          sb = st.getBoundingClientRect();
+    const mid = b => b.top + b.height / 2;
     return {
       justify: cs.justifyContent,
       // 三者同一行：y 中心差要小
-      same_row: Math.abs((rb.top + rb.height/2) - (tb.top + tb.height/2)) <= 2
-             && Math.abs((tb.top + tb.height/2) - (gb.top + gb.height/2)) <= 2,
-      // 顺序：种子号 → 计时 → 指南，且计时在种子号右边
+      same_row: Math.abs(mid(rb) - mid(cb)) <= 2 && Math.abs(mid(cb) - mid(sb)) <= 2,
       order: kids,
-      timer_right_of_idbox: tb.left >= rb.right - 1,
-      guide_right_of_timer: gb.left >= tb.right - 1,
-      // 靠左：整行内容起点贴近容器左边，且右侧留空（不是右对齐）
+      cat_right_of_idbox: cb.left >= rb.right - 1,
+      status_right_of_cat: sb.left >= cb.right - 1,
+      // 靠左：整行内容起点贴近容器左边
       left_gap: rb.left - foot.getBoundingClientRect().left,
       // .seedrow 已合并掉，不能残留
       seedrow_gone: !document.getElementById('seedrow'),
     };
   });
-  ok(!p40.missing && p40.justify === 'flex-start',
-     'P40 底栏一行且靠左（flex-start，不是 flex-end）', JSON.stringify(p40));
-  ok(p40.same_row && p40.timer_right_of_idbox && p40.guide_right_of_timer,
-     'P40b 种子号 / 计时器 / 指南同一行、自左向右依次紧邻', JSON.stringify(p40));
+  /* justify-content 未显式设置时计算值是 normal，flex 布局里等同 flex-start */
+  ok(!p40.missing && (p40.justify === 'flex-start' || p40.justify === 'normal')
+     && Math.abs(p40.left_gap) <= 2,
+     'P40 底2 一行且靠左（不是右对齐）', JSON.stringify(p40));
+  ok(p40.same_row && p40.cat_right_of_idbox && p40.status_right_of_cat
+     && JSON.stringify(p40.order) === JSON.stringify(['idbox', 'statusCat', 'status']),
+     'P40b 种子号 / 状态猫 / 状态栏同一行、自左向右依次排列', JSON.stringify(p40));
   ok(p40.seedrow_gone, 'P40c 原 .seedrow 独立行已合并掉', 'seedrow_gone=' + p40.seedrow_gone);
 
   // P41 ③ 表格皮肤下 .tools 底色 = #E6E6E6（策划：下方菜单栏底色）
@@ -2940,7 +2956,7 @@ function group(t) { console.log('\n=== ' + t + ' ==='); }
   /* UI②：文案已从「⟳ 随机一局」改为**只留 ⟳ 图标**。
      不能再断言 textContent 含「随机一局」—— 完整说法搬到了 title。 */
   ok(p46.random_top && /^⟳$/.test((p46.random_top_text || '').trim())
-     && /随机一局/.test(p46.random_top_title || ''),
+     && /新开一局/.test(p46.random_top_title || ''),
      'P46d 顶栏「随机一局」只保留 ⟳ 图标，完整说法在 title',
      'text=' + JSON.stringify(p46.random_top_text) +
      ' title=' + JSON.stringify(p46.random_top_title));
@@ -2972,8 +2988,9 @@ function group(t) { console.log('\n=== ' + t + ' ==='); }
       radius_bl: cf.borderBottomLeftRadius,
     };
   });
-  ok(p47.bg === 'rgb(230, 230, 230)' || p47.bg === 'rgb(230,230,230)',
-     'P47 表格皮肤底栏底色 = #E6E6E6', p47.bg);
+  /* 底2（关卡 ID + 状态栏）策划改为 #F3F3F3，与底1（#E6E6E6）区分开 */
+  ok(p47.bg === 'rgb(243, 243, 243)' || p47.bg === 'rgb(243,243,243)',
+     'P47 表格皮肤底2 底色 = #F3F3F3（底1 仍是 #E6E6E6，见 P41 / P47b）', p47.bg);
   ok(p47.tools_bg === 'rgb(230, 230, 230)' || p47.tools_bg === 'rgb(230,230,230)',
      'P47b 工具栏同底色（两段灰连成一片）', p47.tools_bg);
   ok(Math.abs(p47.foot_left) <= 1.5 && Math.abs(p47.foot_right) <= 1.5,
@@ -3003,8 +3020,9 @@ function group(t) { console.log('\n=== ' + t + ' ==='); }
     B.startDragging = function () { started++; };
     B.toggleMaximize = function () { maxTgl++; };
     const opts = { bubbles: true, cancelable: true, clientX: cx, clientY: cy, button: 0 };
+    const GAP = 520;                  // > 前端 DOUBLETAP_MS（400ms，已从 220ms 放宽）
     brand.dispatchEvent(new MouseEvent('mousedown', opts));
-    // 只按住、不移动 → 松手。等 320ms（>旧实现的 220ms 定时器）
+    // 只按住、不移动 → 松手。两次按下之间都等 GAP（> DOUBLETAP_MS=400），免得被判成双击
     bar.dispatchEvent(new MouseEvent('mouseup', opts));
     return new Promise(res => setTimeout(() => {
       const after_click = started;
@@ -3014,7 +3032,7 @@ function group(t) { console.log('\n=== ' + t + ' ==='); }
         Object.assign({}, opts, { clientX: cx + 30, clientY: cy + 30 })));
       setTimeout(() => {
         const after_drag = started;
-        /* 两次单击（间隔 >DOUBLETAP_MS=220ms，不构成双击）不应触发最大化。
+        /* 两次单击（间隔 >DOUBLETAP_MS=400ms，不构成双击）不应触发最大化。
            必须等够久：上一次 mousedown 刚记过 lastTapAt，
            间隔太近会被判成双击，那是**正确**行为，测的就不是「独立单击」了。 */
         setTimeout(() => {
@@ -3027,11 +3045,11 @@ function group(t) { console.log('\n=== ' + t + ' ==='); }
               B.startDragging = real;
               B.toggleMaximize = realTgl;
               res({ after_click, after_drag, maxTgl });
-            }, 320);
-          }, 320);
-        }, 320);
+            }, GAP);
+          }, GAP);
+        }, GAP);
       }, 60);
-    }, 320));
+    }, GAP));
   });
   ok(p48.after_click === 0,
      'P48 单击顶栏（按住未移动）**不会**启动拖动 —— 「鼠标闪一下」的回归防护',
@@ -3161,7 +3179,7 @@ function group(t) { console.log('\n=== ' + t + ' ==='); }
   });
   ok(p50k.no_hidlabel && !/隐藏方式/.test(p50k.segsw_prev_text),
      'P50k UI① 顶栏「隐藏方式」灰字标签已删', p50k.segsw_prev_text || '(已删)');
-  ok(p50k.random_text === '⟳' && /随机一局/.test(p50k.random_title),
+  ok(p50k.random_text === '⟳' && /新开一局/.test(p50k.random_title),
      'P50l UI② 顶栏随机按钮只留 ⟳ 图标', p50k.random_text);
   ok(p50k.hint_label.indexOf('提示') === 0 && p50k.hint_label.length > 2 &&
      p50k.hint_label.charAt(2) === ' ',
@@ -3173,8 +3191,7 @@ function group(t) { console.log('\n=== ' + t + ' ==='); }
      托盘菜单浮窗已在第 8 轮取消（改回 Win32 原生菜单，见 menu.rs），
      所以原 P50o/P50p（浮窗角色分流）整段删除，换成本轮断言。 */
 
-  // 右击菜单：本轮把两个透明度项收进菜单（BUG② 的直接诉求），
-  // 确认改名仍在，且没有把托盘独有的「窗口定位」倒灌进来。
+  // 真实右击打开菜单：确认改名仍在，且没有把托盘独有的「窗口定位」倒灌进来。
   const p50qText = await page.evaluate(async () => {
     const cell = document.querySelector('.cell');
     const r = cell.getBoundingClientRect();
@@ -3185,8 +3202,9 @@ function group(t) { console.log('\n=== ' + t + ' ==='); }
     const m = document.getElementById('menu');
     return m && !m.hidden ? m.innerText.replace(/\s+/g, ' ') : '(not open)';
   });
-  ok(/潜行模式透明度/.test(p50qText) && /窗口底色不透明度/.test(p50qText),
-     'P50o BUG② 两个透明度项已收进右击菜单（可直接调）', p50qText);
+  // 透明度改在设置页 / 托盘菜单里调（见 P22）；真实右击打开的菜单要看得到「隐藏方式」入口
+  ok(/隐藏方式/.test(p50qText) && !/潜行模式透明度/.test(p50qText),
+     'P50o 真实右击菜单里有「隐藏方式」，透明度档位不在游戏内菜单', p50qText);
   ok(!/窗口定位/.test(p50qText),
      'P50p 托盘独有项「窗口定位」没有倒灌进游戏内菜单', p50qText);
   ok(/窗口大小/.test(p50qText) && /最佳成绩和成就/.test(p50qText),
@@ -3295,7 +3313,7 @@ function group(t) { console.log('\n=== ' + t + ' ==='); }
       has_bar_col: has('.bar', t => /flex-direction:\s*column/.test(t)),
       has_barrow: has('.barrow'),
       has_barrow1_meta: has('.barrow1 .meta'),
-      has_status_abs: has('.status', t => /position:\s*absolute/.test(t)),
+      has_status_ellipsis: has('.status', t => /text-overflow:\s*ellipsis/.test(t)),
       has_winctl: has('.winctl'),
       has_setbtn_gear: has('.setbtn .gear'),
     };
@@ -3303,36 +3321,37 @@ function group(t) { console.log('\n=== ' + t + ' ==='); }
   // 阈值给个宽松下限即可，关键是那 6 个 has_* 逐条点名，
   // 不要用 total 卡死 —— 正常加规则就会让 total 变大。
   ok(p51css.total > 150 && p51css.has_bar_col && p51css.has_barrow
-     && p51css.has_barrow1_meta && p51css.has_status_abs
+     && p51css.has_barrow1_meta && p51css.has_status_ellipsis
      && p51css.has_winctl && p51css.has_setbtn_gear,
      'P51d 样式表完整：关键规则都在（防"注释错位把 CSS 静默吞掉"）',
      JSON.stringify(p51css));
 
-  // 策划④ 第二行内部顺序：难度在左、logo设置在随机一局右边、潜行/躲边靠最右
+  /* 策划④ 第二行内部顺序：难度 → ⟳ 新开一局 → 计时器，潜行/躲边靠最右。
+     设置按钮已上移到第一行（与窗口按钮同行），不在第二行。 */
   const p51lay = await page.evaluate(() => {
     const node = id => document.getElementById(id);
     const g = id => { const e = node(id); return e ? e.getBoundingClientRect() : null; };
-    const diff = g('diff'), setb = g('btnSettingsTop'), sw = g('hideSw');
+    const diff = g('diff'), rnd = g('btnRandomTop'), timer = g('timer'), sw = g('hideSw');
     const swEl = node('hideSw');                 // contains() 要节点，不能拿 rect
     const row2 = document.querySelector('.barrow2');
+    const row1 = document.querySelector('.barrow1');
     const kids = row2 ? [...row2.children] : [];
     return {
-      order_ok: !!(diff && setb && sw) && diff.left < setb.left && setb.left < sw.left,
+      order_ok: !!(diff && rnd && timer && sw)
+        && diff.left < rnd.left && rnd.left < timer.left && timer.left < sw.left,
+      set_in_row1: !!row1 && row1.contains(node('btnSettingsTop')),
       sw_rightmost: !!swEl && kids.length > 0 && kids[kids.length - 1].contains(swEl),
     };
   });
-  ok(p51lay.order_ok,
-     'P50w 策划④ 第二行顺序：难度 → 随机一局 → logo设置 → 潜行/躲边',
+  ok(p51lay.order_ok && p51lay.set_in_row1,
+     'P50w 策划④ 第二行顺序：难度 → ⟳ → 计时器 → 潜行/躲边；设置按钮在第一行',
      JSON.stringify(p51lay));
   ok(p51lay.sw_rightmost, 'P50x 策划④ 潜行/躲边开关在第二行最右',
      JSON.stringify(p51lay));
 
-  /* 策划⑤ 底部操作记录：可换行、最多三行，超出用「…」代替。
-     实现从 CSS 的 -webkit-line-clamp 改成 **JS 自行测量裁字**
-     （layoutStatus() 二分找最长可容纳前缀 + 省略号）——
-     因为 line-clamp 在多行截断时各家实现不保证给出省略号。
-     所以这里验的是**行为**（真的裁了、真的带 …、左边界避开提示按钮），
-     而不再是 CSS 属性值。 */
+  /* 底部操作记录（状态栏）：**只有一行**，行高与种子号框一致，
+     放不下的部分由 CSS 省略号收尾（text-overflow:ellipsis），完整内容挂在 title 上。
+     早先的「可换行、最多三行、绝对定位、JS 二分裁字」方案已取消（见模板里 ③ 状态栏注释）。 */
   const p51st = await page.evaluate(() => {
     const T = window.SudokuCore._t;
     const st = document.getElementById('status');
@@ -3340,44 +3359,35 @@ function group(t) { console.log('\n=== ' + t + ' ==='); }
     // ① 左边界必须避开「提示」按钮右边缘（否则会压到三盏灯上）
     const hint = document.getElementById('btnHint').getBoundingClientRect();
     const sr = st.getBoundingClientRect();
-    const clear_of_hint = sr.left >= hint.right;      // 不重叠（留了 12px 间隙）
-    // ② 塞一句**足够长**的文本（浏览器视口下 .status 有 200+px 宽，
-    //    短句三行装得下就测不到裁字逻辑了），量出是否被裁到三行内且以 … 结尾
-    const long = '种子号输入框里输入 20201220 可以一次解锁全部难度，'
-               + '输入 20260520 则是游戏初始化、清空全部通关进度与最佳成绩，'
-               + '但主题、大小、语言、透明度等个人设置会完整保留；'
-               + '另外提示填入的格子会被锁定，橡皮删不掉、不能改成别的答案，'
+    const clear_of_hint = sr.left >= hint.right;
+    // ② 塞一句足够长的文本，把 .app 收窄模拟窄窗口，走产品自己的 layoutStatus()
+    const long = '种子号输入框里输入种子号可以直接进入那一关，'
+               + '提示填入的格子会被锁定，橡皮删不掉、不能改成别的答案，'
                + '也不能记笔记与撤销，锁定的格子需要重开本局才能重新填写。';
     st.dataset.full = long;
-    // 浏览器视口很宽（.status 实测近 950px），长句自然只占两行、测不到裁字。
-    // 把 .app 收窄到 260px 模拟窄窗口（M 档 384 真实宽度下 status 约 200px），
-    // 然后调**产品自己的** layoutStatus() 走一遍 —— 不在测试里重造裁字逻辑。
     const app = document.getElementById('app');
     const oldW = app.style.width;
     app.style.width = '260px';
     T.layoutStatus();
+    const overflow = st.scrollWidth > st.clientWidth;
+    const oneLine = st.getBoundingClientRect().height <= parseFloat(cs.lineHeight) + 1;
     app.style.width = oldW;
-    const clipped = st.textContent;
-    const lh = parseFloat(getComputedStyle(st).lineHeight) || 16.8;
-    const lines = Math.round(st.scrollHeight / lh);
     return {
-      ws: cs.whiteSpace, abs: cs.position, clamp: cs.webkitLineClamp,
+      ws: cs.whiteSpace, abs: cs.position, tov: cs.textOverflow, ovf: cs.overflowX,
       clear_of_hint: clear_of_hint, gap: Math.round(sr.left - hint.right),
-      // 裁后必须明显短于原文，且以省略号收尾
-      shorter: clipped.length < long.length,
-      ellipsis: /\u2026$/.test(clipped),
-      at_most_3: lines <= 3, lines: lines,
+      full_kept: st.textContent === long, title_full: st.title === long,
+      overflow: overflow, one_line: oneLine,
     };
   });
-  ok(p51st.ws === 'normal' && p51st.abs === 'absolute',
-     'P50y 策划⑤ 操作记录可换行、绝对定位挂在右下角', JSON.stringify(p51st));
+  ok(p51st.ws === 'nowrap' && p51st.abs !== 'absolute'
+     && p51st.tov === 'ellipsis' && p51st.ovf === 'hidden',
+     'P50y 操作记录单行、留在流式布局里，放不下用 CSS 省略号收尾', JSON.stringify(p51st));
   ok(p51st.clear_of_hint && p51st.gap >= 8,
      'P50y2 操作记录左边界避开「提示」按钮（不压三盏灯）',
      JSON.stringify({ gap: p51st.gap, clear: p51st.clear_of_hint }));
-  ok(p51st.shorter && p51st.ellipsis && p51st.at_most_3,
-     'P50y3 超长文本被裁到最多三行并以「…」收尾',
-     JSON.stringify({ lines: p51st.lines, ellipsis: p51st.ellipsis,
-                      shorter: p51st.shorter }));
+  ok(p51st.full_kept && p51st.title_full && p51st.overflow && p51st.one_line,
+     'P50y3 窄窗口下长句保持一行（溢出部分省略号），完整内容在 title 里可悬停查看',
+     JSON.stringify(p51st));
 
   // 策划② 关于面板：托盘「关于」→ menuAction('about') 能打开与关闭
   const p51ab = await page.evaluate(() => {
@@ -3536,6 +3546,32 @@ function group(t) { console.log('\n=== ' + t + ' ==='); }
   });
   ok(pE5.byStart && pE5.byResume,
      'E5 startTimer(resume) 语义正确：新局置 begun / 恢复不置位', JSON.stringify(pE5));
+
+  /* ---------------- Q：统计浮层不给「下一局」；默认尺寸右键菜单整张可见 ---------------- */
+  await page.setViewportSize({ width: 384, height: 556 });
+  await page.evaluate(() => { const m = document.getElementById('menu'); if (m) m.hidden = true; });
+  for (const [text, name] of [['最佳成绩', 'Q1 最佳成绩和成就'], ['摸鱼统计', 'Q2 摸鱼统计']]) {
+    await page.mouse.click(190, 300, { button: 'right' });
+    await page.waitForTimeout(120);
+    await page.locator('#menu .mi', { hasText: text }).first().click();
+    await page.waitForTimeout(120);
+    const q = await page.evaluate(() => ({
+      shown: !document.getElementById('winOverlay').hidden,
+      next: getComputedStyle(document.getElementById('btnNext')).display,
+    }));
+    ok(q.shown && q.next === 'none', name + ' 浮层里没有「下一局」按钮', JSON.stringify(q));
+    await page.click('#winOverlay [data-act="closeWin"]');
+    await page.waitForTimeout(80);
+  }
+  await page.mouse.click(190, 300, { button: 'right' });
+  await page.waitForTimeout(120);
+  const q3 = await page.evaluate(() => {
+    const items = document.querySelectorAll('#menu .mi');
+    const last = items[items.length - 1].getBoundingClientRect();
+    return { bottom: last.bottom, vh: innerHeight, label: items[items.length - 1].textContent };
+  });
+  ok(q3.bottom <= q3.vh - 4 && /退出/.test(q3.label), 'Q3 默认 384×556 右键菜单最下面的「退出」完整可见', JSON.stringify(q3));
+  await page.keyboard.press('Escape');
 
   /* ---------------- 汇总 ---------------- */
   console.log('\n' + '='.repeat(64));

@@ -2,9 +2,8 @@
  * verify_tauri.js —— 第 ② ③ 步真机验收
  *
  * 跑法（Windows Git Bash）：
- *   cd "C:/Users/AKira/WorkBuddy/Sneak Sudoku/sneak-sudoku"
+ *   cd sneak-sudoku/tools && npm install   （首次：装 playwright-core）
  *   cmd //c build.bat                 # 先构建
- *   export NODE_PATH="C:/Users/AKira/.workbuddy/binaries/node/workspace/node_modules"
  *   node tools/verify_tauri.js
  *
  * 验的是"真跑起来"这件事，浏览器回归（verify_index.js）覆盖不到：

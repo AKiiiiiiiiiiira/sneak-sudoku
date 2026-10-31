@@ -911,6 +911,15 @@ body[data-theme="glass"] .menu{backdrop-filter:blur(14px)}
 body[data-theme="glass"] .menu.sub{backdrop-filter:blur(14px)}
 /* 二级菜单里的选中项：整行淡底 + ✓，比只看右侧文字更醒目 */
 .menu .mi .lab.on{color:var(--accent); font-weight:640}
+/* 窗口太矮放不下整张菜单时（默认 M 尺寸 556 高就差一点，最下面的「退出」会被裁掉）：
+   先压行距；压完还不够就让菜单自身滚动。由 fitMenu() 按实测高度加类。 */
+.menu.compact{padding:4px}
+.menu.compact .mi{padding:3px 10px}
+.menu.compact .sep{margin:3px 4px}
+.menu.scroll{overflow-y:auto}
+/* 结算浮层被「最佳成绩和成就」「摸鱼统计」复用：只有真正通关（.celebrate）才给「下一局」，
+   否则在统计页误点一下就把正在下的这局扔了。 */
+#winOverlay:not(.celebrate) #btnNext{display:none}
 .overlay{
   position:absolute; inset:0; z-index:60;
   display:flex; align-items:center; justify-content:center;
@@ -5257,9 +5266,12 @@ function loadSettings() {
   }
   if (typeof oldCfg.stealthPct !== 'number' &&
       typeof oldWin.opacityIdle === 'number' && oldWin.opacityIdle < 1) {
-    // 旧透明度是连续值（0.30~0.99），落到 80/60/40/20 里最近的一档
+    // 旧透明度是连续值（0.30~0.99），落到 80/60/40/20 里最近的一档。
+    // 100% 档（潜行不变透明）不参与：老存档 < 1 说明用户当时就想要半透明，
+    // 0.90 与 100/80 等距时不能落到"完全不透明"。
     var want = Math.round(oldWin.opacityIdle * 100), best = 20, bd = 1e9;
     for (var si = 0; si < STEALTH_OPTS.length; si++) {
+      if (STEALTH_OPTS[si][0] >= 100) continue;
       var dd = Math.abs(STEALTH_OPTS[si][0] - want);
       if (dd < bd) { bd = dd; best = STEALTH_OPTS[si][0]; }
     }
@@ -6101,6 +6113,7 @@ function openSub(it, anchorRow) {
   renderMenu(el.submenu, subsOf(it) || [], function (sub) { menuAction(sub.id); });
   el.submenu.hidden = false;
 
+  fitMenu(el.submenu);
   var r = anchorRow.getBoundingClientRect();
   var w = el.submenu.offsetWidth, h = el.submenu.offsetHeight;
   var left = r.right - 3;
@@ -6111,6 +6124,18 @@ function openSub(it, anchorRow) {
   if (top + h > window.innerHeight - 6) top = Math.max(4, window.innerHeight - h - 6);
   el.submenu.style.left = left + 'px';
   el.submenu.style.top  = top  + 'px';
+}
+
+/* 菜单比窗口高时先换紧凑行距，还放不下就限高滚动 —— 保证最后一项（退出）总点得到。 */
+function fitMenu(m) {
+  var room = window.innerHeight - 10;
+  m.classList.remove('compact', 'scroll');
+  m.style.maxHeight = '';
+  if (m.offsetHeight <= room) return;
+  m.classList.add('compact');
+  if (m.offsetHeight <= room) return;
+  m.classList.add('scroll');
+  m.style.maxHeight = room + 'px';
 }
 
 function closeSub() {
@@ -6127,6 +6152,7 @@ function openMenu(x, y, items) {
   el.menu.hidden = false;
   menuOpen = true;
   syncModalLock();               // 菜单打开时锁定实色，避免半透着看菜单
+  fitMenu(el.menu);
   var w = el.menu.offsetWidth, h = el.menu.offsetHeight;
   el.menu.style.left = Math.max(4, Math.min(x, window.innerWidth  - w - 6)) + 'px';
   el.menu.style.top  = Math.max(4, Math.min(y, window.innerHeight - h - 6)) + 'px';

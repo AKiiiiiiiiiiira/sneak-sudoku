@@ -2,7 +2,7 @@
 const path = require('path');
 const { chromium } = require('playwright-core');
 const HTML = process.argv[2] || path.resolve(__dirname, '..', '..', 'SneakSudoku_原型.html');
-const EXE = 'C:/Program Files/Google/Chrome/Application/chrome.exe';
+const EXE = require('./browser_path');
 let bad = 0;
 const say = (ok, msg) => { console.log((ok ? '✓ ' : '✗ ') + msg); if (!ok) bad++; };
 

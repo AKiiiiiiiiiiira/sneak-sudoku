@@ -2,7 +2,7 @@
 const path = require('path');
 const { chromium } = require('playwright-core');
 const HTML = process.argv[2] || path.resolve(__dirname, '..', 'ui', 'index.html');
-const EXE = 'C:/Program Files/Google/Chrome/Application/chrome.exe';
+const EXE = require('./browser_path');
 const SHOT = (n) => path.resolve(__dirname, '.tmp_cat_' + n + '.png');
 let bad = 0;
 const say = (ok, msg) => { console.log((ok ? '[OK] ' : '[NG] ') + msg); if (!ok) bad++; };
