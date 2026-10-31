@@ -3,6 +3,7 @@
 //! 进度：P0 骨架 / P1 托盘+桌面层 / P2 贴边隐藏 / 老板键 / 设置页。
 //! 模块分工见各自文件头注释。
 
+mod applog;
 mod boss;
 mod commands;
 mod edge;
@@ -10,7 +11,10 @@ mod hotkey;
 mod i18n;
 mod menu;
 mod monitor;
+mod steam;
+mod store;
 mod tray;
+mod webview;
 mod win;
 
 use tauri::Manager;
@@ -22,6 +26,20 @@ pub const TRAY_ID: &str = "main";
 pub const BOSS_KEY_DEFAULT: &str = "Ctrl+Alt+S";
 
 pub fn run() {
+    // 崩溃也要留下记录：最先装（后面任何一步 panic 都能被记到 crash.log）
+    applog::install_panic_hook();
+
+    // 正式版不是从 Steam 启动的：交给 Steam 重新拉起，本进程立刻退出
+    if steam::restart_if_needed() {
+        return;
+    }
+    // 没有 WebView2 运行时界面出不来：弹原生提示框引导安装，然后退出
+    if !webview::ensure() {
+        return;
+    }
+    // Steam 初始化失败不影响游戏，只是离线运行（成就/排行不上报）
+    steam::init();
+
     tauri::Builder::default()
         .setup(|app| {
             tray::install(app.handle())?;
@@ -106,6 +124,20 @@ pub fn run() {
             commands::app_get_menu_spec,
             commands::app_quit,
             commands::app_version,
+            commands::app_build_info,
+            // 存档落盘 / 日志（上架 Steam：云存档、崩溃记录）
+            commands::store_load,
+            commands::store_save,
+            commands::store_remove,
+            commands::log_write,
+            // Steam
+            commands::steam_status,
+            commands::steam_unlock,
+            commands::steam_is_unlocked,
+            commands::steam_set_stat,
+            commands::steam_get_stat,
+            commands::steam_store,
+            commands::steam_reset_all,
             // 验收辅助
             commands::selftest_fill,
         ])

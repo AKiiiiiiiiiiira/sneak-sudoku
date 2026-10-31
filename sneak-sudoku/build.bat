@@ -25,8 +25,14 @@ REM  Usage:
 REM    build.bat            incremental debug build
 REM    build.bat release    release build
 REM    build.bat clean      clean first, then build
+REM    build.bat steam      regenerate ui\index.html, release build, then
+REM                         assemble the Steam depot folder dist\steam\content
+REM                         (upload it with steamcmd + tools\steam\app_build.vdf)
 REM ============================================================
 setlocal EnableDelayedExpansion
+REM The :parse loop below uses SHIFT, which also shifts %0 - after it %~dp0 no
+REM longer points at this folder. Capture the script folder once, up front.
+set "ROOT=%~dp0"
 
 REM ---- 1. MSVC toolchain -------------------------------------------------
 set "VCVARS=C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Auxiliary\Build\vcvars64.bat"
@@ -70,20 +76,33 @@ set "RUSTDOC=%TCBIN%\rustdoc.exe"
 set "PROFILE=debug"
 set "DO_CLEAN=0"
 set "DO_DIST=0"
+set "DO_STEAM=0"
 :parse
 if "%~1"=="" goto :parsed
 if /i "%~1"=="release" set "PROFILE=release"
 if /i "%~1"=="clean"   set "DO_CLEAN=1"
 if /i "%~1"=="dist"    set "DO_DIST=1"
+if /i "%~1"=="steam"   set "PROFILE=release"
+if /i "%~1"=="steam"   set "DO_STEAM=1"
 shift
 goto :parse
 :parsed
 
 if "%DO_DIST%"=="1" goto :dist
 
+REM ---- Steam build: make sure the shipped UI is current ------------------
+REM The exe embeds ui\index.html at compile time, so a stale index.html would
+REM ship stale UI. Python builder first; PowerShell stand-in as fallback.
+if not "%DO_STEAM%"=="1" goto :skip_regen
+echo [GEN] regenerating ui\index.html for the release build ...
+python "!ROOT!tools\build_index.py" >nul 2>&1
+if errorlevel 1 powershell -NoProfile -ExecutionPolicy Bypass -File "!ROOT!tools\rebuild_index.ps1" >nul 2>&1
+if errorlevel 1 echo [WARN] could not regenerate ui\index.html - using the existing one
+:skip_regen
+
 echo [ENV] SDK !SDKVER!  ^|  profile !PROFILE!
 
-pushd "%~dp0src-tauri"
+pushd "!ROOT!src-tauri"
 if "%DO_CLEAN%"=="1" "%CARGO%" clean
 REM cargo build has no --debug flag: debug is the default profile.
 if "%PROFILE%"=="release" goto :rel
@@ -102,7 +121,31 @@ exit /b %CODE%
 
 :ok
 echo [OK] build finished (!PROFILE!)
+if "%DO_STEAM%"=="1" goto :steampkg
 exit /b 0
+
+:steampkg
+REM ---- Steam depot folder ------------------------------------------
+REM Everything SteamPipe uploads for the Windows depot. steam_appid.txt
+REM must NOT be shipped (it is a dev-only file). The WebView2 bootstrapper
+REM is optional here: drop MicrosoftEdgeWebview2Setup.exe into tools\steam\
+REM and installscript.vdf will run it once on the player's machine.
+set "STEAMOUT=!ROOT!dist\steam\content"
+if exist "!STEAMOUT!" rmdir /s /q "!STEAMOUT!"
+mkdir "!STEAMOUT!"
+copy /y "!ROOT!src-tauri\target\release\sneak-sudoku.exe" "!STEAMOUT!\" >nul
+if errorlevel 1 goto :steam_fail
+copy /y "!ROOT!src-tauri\target\release\steam_api64.dll" "!STEAMOUT!\" >nul
+if errorlevel 1 goto :steam_fail
+copy /y "!ROOT!tools\steam\installscript.vdf" "!STEAMOUT!\" >nul
+if exist "!ROOT!tools\steam\MicrosoftEdgeWebview2Setup.exe" copy /y "!ROOT!tools\steam\MicrosoftEdgeWebview2Setup.exe" "!STEAMOUT!\" >nul
+if not exist "!ROOT!tools\steam\MicrosoftEdgeWebview2Setup.exe" echo [WARN] tools\steam\MicrosoftEdgeWebview2Setup.exe missing - WebView2 will not be auto-installed
+echo [OK] Steam depot content ready: !STEAMOUT!
+exit /b 0
+
+:steam_fail
+echo [FAIL] could not assemble the Steam depot (missing sneak-sudoku.exe or steam_api64.dll)
+exit /b 1
 
 :dist
 REM ---- NSIS installer packaging -----------------------------------
@@ -112,7 +155,7 @@ set "MAKENSIS=C:\Program Files (x86)\NSIS\makensis.exe"
 if not exist "%MAKENSIS%" set "MAKENSIS=C:\Program Files\NSIS\makensis.exe"
 if not exist "%MAKENSIS%" goto :no_nsis
 echo [ENV] NSIS packaging
-"%MAKENSIS%" "%~dp0tools\nsis\SneakSudoku.nsi"
+"%MAKENSIS%" "!ROOT!tools\nsis\SneakSudoku.nsi"
 set "CODE=%ERRORLEVEL%"
 goto :done
 

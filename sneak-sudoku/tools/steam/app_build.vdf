@@ -1,0 +1,26 @@
+"AppBuild"
+{
+	// SteamPipe 上传脚本。用法（在本目录下）：
+	//   steamcmd +login <账号> +run_app_build ..\..\tools\steam\app_build.vdf +quit
+	// 先跑 build.bat steam 生成 dist\steam\content。
+	// 把 <APPID> / <DEPOTID> 换成 Steamworks 后台分配的正式编号。
+	// SetLive 留空 = 只上传不发布；确认无误后在后台把构建设到 default 分支，
+	// 或者这里填一个测试分支名（如 "beta"）直接推到测试分支。
+	"AppID"			"<APPID>"
+	"Desc"			"Sneak Sudoku"
+	"ContentRoot"	"..\..\dist\steam\content\"
+	"BuildOutput"	"..\..\dist\steam\output\"
+	"SetLive"		""
+	"Depots"
+	{
+		"<DEPOTID>"
+		{
+			"FileMapping"
+			{
+				"LocalPath"	"*"
+				"DepotPath"	"."
+				"recursive"	"1"
+			}
+		}
+	}
+}

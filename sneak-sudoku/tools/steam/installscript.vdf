@@ -1,0 +1,19 @@
+"InstallScript"
+{
+	// 首次启动前由 Steam 运行一次：静默安装 Microsoft Edge WebView2 运行时
+	// （系统里已经有的话，安装器自己会直接退出，不会重复安装）。
+	// 需要把微软的 Evergreen Bootstrapper（MicrosoftEdgeWebview2Setup.exe）
+	// 放进 tools\steam\，build.bat steam 会把它和本文件一起拷进 depot。
+	// 在 Steamworks 后台：安装 -> 安装脚本，填写本文件在 depot 里的路径 installscript.vdf。
+	// 把下面的 <APPID> 换成正式 AppID。
+	"Run Process"
+	{
+		"WebView2"
+		{
+			"HasRunKey"		"HKEY_LOCAL_MACHINE\\Software\\Valve\\Steam\\Apps\\<APPID>"
+			"process 1"		"%INSTALLDIR%\\MicrosoftEdgeWebview2Setup.exe"
+			"command 1"		"/silent /install"
+			"NoCleanUp"		"1"
+		}
+	}
+}

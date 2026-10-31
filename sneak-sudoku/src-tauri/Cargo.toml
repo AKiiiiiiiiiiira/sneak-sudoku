@@ -27,6 +27,12 @@ serde_json = "1"
 # Tauri v2 的 window_handle() 走 raw-window-handle trait，
 # 取原生 HWND 必须用它（tauri::Window::hwnd() 在 v2 里已不存在）。
 raw-window-handle = "0.6"
+# Steamworks（成就 / 统计 / 排行榜 / 语言）。crate 自带 SDK 头文件与 steam_api64.dll，
+# 不需要另外下载 SDK。可选依赖，由下面的 `steam` feature 控制。
+steamworks = { version = "0.13", optional = true }
+# 直接依赖 -sys 只为一件事：它声明了 links = "steam_api"，成为直接依赖后
+# Cargo 保证它的构建脚本先于我们的 build.rs 运行，build.rs 才找得到要拷的 DLL。
+steamworks-sys = { version = "0.13", optional = true }
 
 # Win32 能力全部手写 FFI，不引入任何额外 tauri 插件（见方案 §2）
 [target.'cfg(windows)'.dependencies]
@@ -43,8 +49,11 @@ windows-sys = { version = "0.59", features = [
 ] }
 
 [features]
-# 默认关闭：dev 走 debug 构建，release 走自定义 tauri.conf.json
-default = []
+# 默认开启 Steam。没有网络拉不到依赖、或只想调界面时可以关掉：
+#   cargo build --no-default-features
+# 关掉后 Steam 相关命令全部返回"不可用"，游戏照常离线运行。
+default = ["steam"]
+steam = ["dep:steamworks", "dep:steamworks-sys"]
 
 # dev 构建只保留行号表：panic 行号、断点、单步都可用，砍掉变量级调试信息。
 # 默认全量 debuginfo 会让 windows-sys / tauri 等大 crate 的产物膨胀数倍

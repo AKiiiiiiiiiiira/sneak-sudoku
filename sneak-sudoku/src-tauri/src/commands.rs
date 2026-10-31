@@ -358,6 +358,95 @@ pub fn app_version(app: AppHandle) -> String {
     app.package_info().version.to_string()
 }
 
+/// 构建信息：前端据此决定是否开放调试面板与秘籍（只在开发版）。
+///
+/// `dev` 直接取编译期的 `debug_assertions`：`cargo build` 出的是开发版，
+/// `cargo build --release`（上 Steam 的那个）一律视为正式版，前端没有办法改。
+#[tauri::command]
+pub fn app_build_info(app: AppHandle) -> serde_json::Value {
+    serde_json::json!({
+        "dev": cfg!(debug_assertions),
+        "version": app.package_info().version.to_string(),
+        "steamFeature": cfg!(feature = "steam"),
+    })
+}
+
+// ======================================================================
+// 存档落盘（store.rs）—— 文件是真源，localStorage 只是运行时缓存
+// ======================================================================
+
+/// 读出全部存档：{ "sneak.save.v1": "<json>", … }
+#[tauri::command]
+pub fn store_load() -> std::collections::BTreeMap<String, String> {
+    crate::store::load_all()
+}
+
+#[tauri::command]
+pub fn store_save(key: String, json: String) -> R {
+    crate::store::save(&key, &json)
+}
+
+#[tauri::command]
+pub fn store_remove(key: String) -> R {
+    crate::store::remove(&key)
+}
+
+// ======================================================================
+// 日志（applog.rs）
+// ======================================================================
+
+/// 前端报错落盘：window.onerror / unhandledrejection 都走这里。
+#[tauri::command]
+pub fn log_write(level: String, msg: String) {
+    let level = match level.as_str() {
+        "error" | "warn" | "info" => level.as_str(),
+        _ => "info",
+    };
+    crate::applog::write(level, &format!("[ui] {}", msg));
+}
+
+// ======================================================================
+// Steam（steam.rs）—— 成就判定在前端，这里只负责和 Steam 传话
+// ======================================================================
+
+#[tauri::command]
+pub fn steam_status() -> crate::steam::SteamStatus {
+    crate::steam::status()
+}
+
+/// 解锁一个成就（只改本地状态，要 steam_store 之后才真正上报并弹窗）。
+#[tauri::command]
+pub fn steam_unlock(name: String) -> R {
+    crate::steam::unlock(&name)
+}
+
+#[tauri::command]
+pub fn steam_is_unlocked(name: String) -> Result<bool, String> {
+    crate::steam::is_unlocked(&name)
+}
+
+#[tauri::command]
+pub fn steam_set_stat(name: String, value: i32) -> R {
+    crate::steam::set_stat_i32(&name, value)
+}
+
+#[tauri::command]
+pub fn steam_get_stat(name: String) -> Result<i32, String> {
+    crate::steam::get_stat_i32(&name)
+}
+
+/// 把成就 / 统计的改动提交给 Steam。
+#[tauri::command]
+pub fn steam_store() -> R {
+    crate::steam::store()
+}
+
+/// 仅开发版：重置本账号的统计（可连成就一起），用于反复测试。
+#[tauri::command]
+pub fn steam_reset_all(achievements_too: bool) -> R {
+    crate::steam::reset_all(achievements_too)
+}
+
 // ======================================================================
 // 内部
 // ======================================================================

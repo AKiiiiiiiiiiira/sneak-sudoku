@@ -22,3 +22,6 @@ node_modules/
 sneak-sudoku/tools/.tmp_*.png
 # tools/ 下零散的调试截图（没有任何脚本引用）；需要留的图请放 shots/
 sneak-sudoku/tools/*.png
+
+# ---- Steam：WebView2 安装器（微软官网下载，打包时拷进 depot，不入库）----
+sneak-sudoku/tools/steam/*.exe
