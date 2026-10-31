@@ -42,6 +42,8 @@ pub fn run() {
 
     tauri::Builder::default()
         .setup(|app| {
+            // 排行榜等异步结果要通过事件推给前端，Steam 模块得拿到 AppHandle
+            steam::attach(app.handle());
             tray::install(app.handle())?;
             // 装上「不进 Alt+Tab」需要的样式位（任务栏那半靠 skipTaskbar）
             if let Ok(w) = main_window(app.handle()) {
@@ -138,6 +140,8 @@ pub fn run() {
             commands::steam_get_stat,
             commands::steam_store,
             commands::steam_reset_all,
+            commands::lb_upload,
+            commands::lb_fetch,
             // 验收辅助
             commands::selftest_fill,
         ])

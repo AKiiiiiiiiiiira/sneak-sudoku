@@ -266,18 +266,6 @@ body[data-hidden="1"][data-edge="right"]  .app > *:not(.edgetag){ transform:tran
 body[data-hidden="1"][data-edge="left"]   .app > *:not(.edgetag){ transform:translateX(calc(-1 * var(--tagt,20px))); }
 body[data-hidden="1"][data-edge="top"]    .app > *:not(.edgetag){ transform:translateY(calc(-1 * var(--tagt,20px))); }
 body[data-hidden="1"][data-edge="bottom"] .app > *:not(.edgetag){ transform:translateY(var(--tagt,20px)); }
-.edgetag .etx{
-  position:absolute; inset:0;
-  display:flex; align-items:center; justify-content:center;
-  font-size:11px; font-weight:700; letter-spacing:.10em;
-  color:var(--dim); text-transform:uppercase;
-  user-select:none; white-space:nowrap;
-}
-/* 左右躲边：文字竖排（顺着100px 那条长边） */
-body[data-edge="left"]  .edgetag .etx,
-body[data-edge="right"] .edgetag .etx{
-  writing-mode:vertical-rl; text-orientation:mixed;
-}
 /*__INCLUDE:parts/cat-edge-frame.css__*/
 
 /* 潜行模式下把整块内容调暗一点，透明之外再加一层"存在感降低" */
@@ -785,6 +773,22 @@ body[data-theme="glass"] .card{backdrop-filter:blur(18px)}
   background:var(--hl2);border:1px solid var(--accent);color:var(--accent);
   font-weight:700;text-align:center;font-size:13px}
 .card .note{font-size:12px; color:var(--faint); line-height:1.7}
+/* 成就墙（「最佳成绩和成就」页）：已解锁彩色，未解锁去色半透明；悬停看描述与进度 */
+.achgrid{ display:grid; grid-template-columns:repeat(auto-fill, minmax(118px, 1fr)); gap:6px; margin-top:4px; }
+.achgrid .ach{
+  display:flex; align-items:center; gap:6px; min-width:0;
+  padding:4px 7px; border:1px solid var(--line); border-radius:8px;
+  font-size:12px; line-height:1.3; background:var(--bg); cursor:help;
+}
+.achgrid .ach .ai{ font-size:16px; flex:0 0 auto; }
+.achgrid .ach .an{ flex:1 1 auto; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.achgrid .ach .ap{ flex:0 0 auto; font-size:11px; color:var(--faint); font-variant-numeric:tabular-nums; }
+.achgrid .ach.locked{ opacity:.5; filter:grayscale(1); }
+.card .row.lbme{ color:var(--accent); font-weight:700; }
+/* 「关于」面板 */
+.aboutlist{ margin:2px 0 8px; padding-left:18px; }
+.aboutlist li{ margin:1px 0; }
+.aboutach{ color:var(--accent); font-weight:650; }
 /* ---------- 通关庆祝猫（结算卡片上沿两端）----------
    左：喇叭猫 24×20 像素格，右：奖杯猫 20×20（双手捧着奖杯），均 × 3px。
    A/B 两帧硬切（steps）：右猫 B 帧把奖杯举到下巴的同时整只跳起；左猫闭眼鼓腮 + 喇叭口飘音符。
@@ -1449,12 +1453,11 @@ body[data-theme="glass"] #boot{ backdrop-filter:blur(18px); background:rgba(16,2
        短边 = --tagt(20px = peek)，长边 = 窗口高度
        （CSS 用 top:0;bottom:0 撑满，随 resize 自动跟随；
          旧注释提到的 --tagl 从未真正声明过，别照着去找） -->
-  <!-- 躲边标签：策划最终定为「Sneak Sudoku」，不带中文。
-       理由：这是躲边时唯一露在屏幕上的元素，带「摸鱼数独」等于自曝身份。
-       （i18n 约定：`Sneak Sudoku` 是锁定项，任何语言都原样保留。） -->
-  <!-- 趴边小猫：躲边时趴在露出的那条边栏上睡觉（A/B 两帧交替摆尾，z 字飘起）。
-       造型/配色见 EDGE_CAT 与 .edgecat CSS；伪装皮肤下由 .catface 统一灰化。 -->
-  <div class="edgetag" id="edgetag" aria-hidden="true"><span class="etx">Sneak Sudoku</span>
+  <!-- 躲边标签：不写任何文字（策划：去掉原来的「Sneak Sudoku」），
+       只在正中趴一只小猫 —— 躲边时唯一露在屏幕上的元素，越不像"软件名"越好。
+       小猫：A/B 两帧交替摆尾、z 字飘起；造型/配色见 EDGE_CAT 与 .edgecat CSS，
+       伪装皮肤下由 .catface 统一灰化。 -->
+  <div class="edgetag" id="edgetag" aria-hidden="true">
     <div class="edgecat catface" aria-hidden="true"><div class="ec">
       <span class="ec-a" id="edgeCatA"></span><span class="ec-b" id="edgeCatB"></span>
       <i class="ec-z">z</i><i class="ec-z">z</i><i class="ec-z">z</i>
@@ -1493,12 +1496,29 @@ body[data-theme="glass"] #boot{ backdrop-filter:blur(18px); background:rgba(16,2
 <div class="overlay" id="aboutOverlay" hidden>
   <div class="card">
     <h2>关于 Sneak Sudoku</h2>
+    <!-- 托盘右键菜单「关于」与窗口菜单共用这一块。每一行单独成节点：
+         translateStatic() 按行查词条，一行一条译文。 -->
     <div class="helpbody" id="aboutBody">
       <p>版本 <b id="aboutVer">v?</b></p>
-      <p>一个藏在桌面角落的隐藏式数独 —— 支持潜行 / 躲边两种隐藏方式、
-         种子号关卡、五档难度与本地成绩。</p>
+      <p>一个藏在桌面角落的数独。</p>
+      <p>表格皮肤看起来就是一张普通的工作表，老板路过时一键藏好 —— 摸鱼一时爽，一直摸鱼一直爽。</p>
+      <div class="stat-sec">玩法亮点</div>
+      <ul class="aboutlist">
+        <li>五档难度、上千道题，每道题都只有唯一解</li>
+        <li>潜行 / 躲边两种隐藏方式，老板键 Ctrl+Alt+S 一键藏进托盘</li>
+        <li>七套皮肤，其中三套伪装成办公软件</li>
+        <li>三十多个成就，每道题都有全球排行榜</li>
+        <li>摸鱼统计：看看这周「带薪数独」了多久</li>
+      </ul>
+      <p id="aboutAch" class="aboutach"></p>
+      <div class="stat-sec">小贴士</div>
+      <ul class="aboutlist">
+        <li>右键棋盘打开菜单，所有设置都在里面</li>
+        <li>据说连续点状态栏里的小猫，会有好事发生</li>
+        <li>存档保存在本机，开启 Steam 云存档后会自动同步</li>
+      </ul>
       <p style="color:var(--dim)">© 2026 Sneak Sudoku · 保留所有权利。<br>
-         本软件按个人学习 / 非商业用途分发。</p>
+         祝你摸鱼愉快，准时下班。</p>
     </div>
     <div class="actions">
       <button data-act="closeAbout" class="btn" style="padding:5px 12px;cursor:pointer">知道了</button>
@@ -1854,7 +1874,11 @@ var S = {
   hints: 0, hintsLeft: 3, finished: false,
   unitDone: 0,                   // 已「9 格全部填对」的行/列/宫位掩码（bit k = UNITS[k]），只在刚达成时闪一次
   digitDone: 0,                  // 已「9 个全部填对」的数字位掩码（bit0..8 → 1..9），用来只在刚达成时庆祝一次
-  combo: 0, catT: 0              // 连续填对数；catT = 连击时猫"偷笑"后复位的定时器
+  combo: 0, catT: 0,             // 连续填对数；catT = 连击时猫"偷笑"后复位的定时器
+  /* 本局的成就 / 排行榜判定用（随存档保存，续玩不丢）：
+     errors = 填错答案的次数（以标准答案为准），notesUsed = 本局记过笔记 */
+  errors: 0, notesUsed: false,
+  winShownAt: 0                  // 结算浮层弹出的时刻（「奖杯在手」成就：看满 5 秒）
 };
 
 var STORE_SAVE = 'sneak.save.v1';       // 当前局面
@@ -2009,7 +2033,15 @@ function freshStats() {
     ms:    { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 },     // 各档通关用时之和（算平均用）
     clean: 0,                                    // 纯净局（一次提示都没用）
     playMs: 0,                                   // 累计计时在走的时长
-    week: { id: '', ms: 0, paid: 0 }             // 本周：游戏时长 / 其中工作日 9:00–18:00 的「带薪」时长
+    week: { id: '', ms: 0, paid: 0 },            // 本周：游戏时长 / 其中工作日 9:00–18:00 的「带薪」时长
+    /* 成就用的累计统计（与 Steam 后台的 Stats 一一对应，见 parts/achievements.js 的 ACH_STATS） */
+    paidTotal: 0,                                // 累计带薪毫秒数（不随周清零）
+    bestCombo: 0,                                // 历史最高连击
+    boss: 0,                                     // 按老板键（藏进任务栏）的次数
+    edge: 0,                                     // 躲边（滑进屏幕边）的次数
+    office: 0,                                   // 用办公皮肤通关的局数
+    streak: 0,                                   // 连续打卡天数（每天至少通关一局）
+    lastDay: ''                                  // 最近一次通关的日期（算连续打卡）
   };
 }
 
@@ -2062,7 +2094,17 @@ function loadProg() {
       st.clean  = q.clean | 0;
       st.playMs = +q.playMs || 0;
       if (q.week && q.week.id) st.week = { id: String(q.week.id), ms: +q.week.ms || 0, paid: +q.week.paid || 0 };
+      st.paidTotal = +q.paidTotal || 0;
+      st.bestCombo = q.bestCombo | 0;
+      st.boss      = q.boss | 0;
+      st.edge      = q.edge | 0;
+      st.office    = q.office | 0;
+      st.streak    = q.streak | 0;
+      st.lastDay   = q.lastDay ? String(q.lastDay) : '';
     }
+    /* 成就（{ API名: 解锁时间戳 }）与排行榜补传队列 */
+    if (p.ach && typeof p.ach === 'object') PROG.ach = p.ach;
+    if (Array.isArray(p.lbQueue)) PROG.lbQueue = p.lbQueue.slice(-LB_QUEUE_MAX);
   }
   if (!unlocked(PROG.diff)) PROG.diff = highestUnlocked();   // 存档被改过时的自愈
 }
@@ -2175,8 +2217,9 @@ function celebrateDigit(n) {
 /* 连击：连续填对 ≥3 个起在状态栏计数，填错清零；每 5 连击猫偷笑一下。
    只数"写答案"，笔记/擦除/撤销不影响。 */
 function bumpCombo(ok) {
-  if (!ok) { S.combo = 0; return; }
+  if (!ok) { S.combo = 0; S.errors++; return; }
   S.combo++;
+  onComboChanged(S.combo);       // 成就：历史最高连击（parts/achievements.js）
   if (S.combo < 3) return;
   setStatus(officeSkin() ? trf('已计算 {n} 项', { n: S.combo }) : trf('🔥 连击 ×{n}', { n: S.combo }));
   if (S.combo % 5 === 0 && !officeSkin()) {
@@ -2248,6 +2291,7 @@ function toggleNote(i, n) {
   S.val[i] = 0;
   var bit = 1 << (n - 1), mask = S.notes[i];
   S.notes[i] = (mask & bit) ? (mask & ~bit) : (mask | bit);
+  S.notesUsed = true;            // 成就「心算达人」：一条笔记都不记
   pushHistory(i, before);
   afterChange();
 }
@@ -2452,6 +2496,7 @@ function saveGame() {
     hinted: Array.prototype.slice.call(S.hinted),
     acc: Math.round(elapsed()),
     hints: S.hints, hintsLeft: S.hintsLeft,      // 续玩不刷新提示次数
+    errors: S.errors, notesUsed: S.notesUsed,    // 成就 / 排行榜判定用
     finished: S.finished
   });
 }
@@ -2473,6 +2518,8 @@ function tryRestore() {
   S.acc = s.acc || 0;
   S.hints = s.hints || 0;
   S.hintsLeft = (typeof s.hintsLeft === 'number') ? s.hintsLeft : Math.max(0, HINT_MAX - S.hints);
+  S.errors = s.errors | 0;
+  S.notesUsed = !!s.notesUsed;
   S.finished = !!s.finished;
   S.conflicts = conflictsOf(S.val);
   S.unitDone = unitMask();       // 恢复存档：已完成的单元不重放动效
@@ -2541,8 +2588,22 @@ function finish() {
             : tr('（再 ') + needMore(d + 1) + tr(' 局解锁「') + DNAME[d + 1] + tr('」）')));
   el.winOverlay.classList.add('celebrate');   // 两只庆祝猫登场
   el.winOverlay.hidden = false;
+  S.winShownAt = Date.now();
   placeWinCats();        // 浮层显示后才量得到卡片位置
   syncModalLock();       // 结算浮层期间强制实色，否则读不清成绩
+
+  /* 排行榜上传 + 成就判定（parts/leaderboard.js / parts/achievements.js）。
+     放在浮层弹出之后：成就提示条（z-index 更高）会叠在结算卡片上方滑出。 */
+  var fin = { d: d, id: S.puz.id, ms: ms, hints: S.hints, errors: S.errors,
+              notesUsed: S.notesUsed, justUnlocked: justUnlocked };
+  LB.onFinish(fin);
+  Ach.event('finish', fin);
+  if (justUnlocked) Ach.event('unlock', { d: d + 1 });
+}
+/* 结算浮层关闭（「关闭」或「下一局」）：看满 5 秒解锁「奖杯在手」 */
+function onWinClosed() {
+  if (S.winShownAt && Date.now() - S.winShownAt >= 5000) Ach.event('celebrate', {});
+  S.winShownAt = 0;
 }
 function row(k, v) {
   return '<div class="row"><span>' + k + '</span><span>' + v + '</span></div>';
@@ -3620,6 +3681,8 @@ function openAbout() {
   }).catch(function () {
     if (el.aboutVer) el.aboutVer.textContent = Bridge.isDesktop ? '' : tr('浏览器预览');
   });
+  var ab = document.getElementById('aboutAch');
+  if (ab) ab.textContent = trf('你已解锁成就 {n} / {total}', { n: Ach.count(), total: ACH_DEFS.length });
   el.aboutOverlay.hidden = false;
   syncModalLock();       // 面板开着时别半透着看
 }
@@ -3846,6 +3909,7 @@ function loadPuzzle(p, keepTimer) {
   S.combo = 0;
   if (!keepTimer) {
     S.hints = 0; S.hintsLeft = HINT_MAX;      // 每局重置 3 盏灯
+    S.errors = 0; S.notesUsed = false;
     S.acc = 0; S.finished = false;
     stopTimer();
   }
@@ -4194,7 +4258,11 @@ function fillLeaderboard() {
             '<span class="lbrank">' + (localRank != null ? localRank : '—') + '</span>' +
             '<span class="lbtime">' + (localBestMs ? fmt(localBestMs) : '—') + '</span>' +
             '<span class="lbname">' + tr('（你）') + '</span></div>';
-  el.lbPop.innerHTML = head + rows;
+  /* 上面是离线占位（本机最好成绩兜底）。Steam 可用时 LB.fillPopup 异步拉本题的
+     全球前 10 + 我的名次，到了只替换 .lbrows 这一块；data-board 防止换题后旧结果串进来。 */
+  el.lbPop.innerHTML = head + '<div class="lbrows">' + rows + '</div>';
+  el.lbPop.dataset.board = 'p_' + id;
+  LB.fillPopup(id);
 }
 /* 把浮窗贴在计时器下方（空间不够翻到上方），避免被窗口边缘裁掉 */
 function positionLbPop() {
@@ -4497,7 +4565,9 @@ function menuAction(id) {
     case 'stats':   showStats(); break;
     case 'settings': openSettings(); break;
     case 'help':    showHelp(); break;
-    case 'about':   openAbout(); break;
+    case 'about':
+    case 'tray.about':
+    case 'help.about': openAbout(); break;
     /* 托盘「退出」走 app_quit，进程直接结束，beforeunload/pagehide 都来不及，
        必须在发 IPC 之前自己存一次。 */
     case 'quit':    saveGame(); saveSettings(true); Bridge.quit(); break;
@@ -4583,7 +4653,8 @@ function showRecords() {
     '<div class="note" style="margin-top:10px">' +
     tr('题库共 ') + PUZZLES.length + tr(' 题（5 档 × ') + perDiff + tr('），已通关的题目不再随机出现。') + '<br>' +
     (PROG.all ? tr('★ 解锁码已启用：全部难度开放。') : '') +
-    '</div>';
+    '</div>' +
+    Ach.renderSection();     // 成就墙（parts/achievements.js）
   el.winOverlay.classList.remove('celebrate');   // 复用结算浮层，但这里不要庆祝猫
   el.winOverlay.hidden = false;
   syncModalLock();       // 模态期间强制实色，否则读不清文字
@@ -4609,8 +4680,15 @@ function statTick() {
   st.week.ms += dt;
   st.playMs += dt;
   var day = d.getDay(), h = d.getHours();
-  if (day >= 1 && day <= 5 && h >= 9 && h < 18) st.week.paid += dt;
+  if (day >= 1 && day <= 5 && h >= 9 && h < 18) {
+    st.week.paid += dt;
+    st.paidTotal = (st.paidTotal || 0) + dt;
+  }
   saveProg();
+  /* 带薪分钟数变了：成就（带薪练习生 / 首席摸鱼官）+ 每周带薪排行榜（自带节流） */
+  var paidMin = Math.floor(st.week.paid / 60000);
+  Ach.event('paid', { weekMin: paidMin });
+  LB.onPaidTick(st.week.id, paidMin);
 }
 function statStart() { setInterval(statTick, STAT_TICK_MS); }
 
@@ -4657,6 +4735,11 @@ function showStats() {
     var g = st.games[d] | 0;
     html += row(DNAME[d], g ? trf('{n} 局 · 平均 {t}', { n: g, t: fmt(st.ms[d] / g) }) : '—');
   }
+  /* 本周好友带薪排行（Steam 可用时才有；内容由 LB.fillFriendsPaid 异步填） */
+  var friends = !office && Bridge.isDesktop && STEAM.available;
+  if (friends) {
+    html += '<div class="stat-sec">' + tr('本周好友带薪排行') + '</div><div id="statFriends"></div>';
+  }
   html += '<div class="note" style="margin-top:8px">' +
     tr('「带薪」= 工作日 9:00–18:00 内计时在走的时间，按本机时钟统计；每周一清零。') + '</div>';
 
@@ -4665,6 +4748,7 @@ function showStats() {
   el.winOverlay.classList.remove('celebrate');
   el.winOverlay.hidden = false;
   syncModalLock();
+  if (friends) LB.fillFriendsPaid(document.getElementById('statFriends'));
 }
 
 /* ------------------------------------------------------------------ *
@@ -4808,6 +4892,14 @@ var SneakDebugApi = {
   toast: function () {
     showToast({ icon: '🏆', title: '🛠 成就解锁（测试）', text: '🛠 这是成就提示条的样子' });
   },
+  /* 清空本地成就记录与成就专用统计（不动通关进度），方便反复测成就 */
+  achReset: function () {
+    PROG.ach = {};
+    var s = PROG.stats;
+    s.bestCombo = 0; s.boss = 0; s.edge = 0; s.office = 0; s.streak = 0; s.lastDay = '';
+    saveProg();
+    setStatus('🛠 已清空本地成就（Steam 那边用「重置 Steam 成就与统计」）');
+  },
   /* 只在开发版生效（Rust 侧也会拒绝正式版）：清掉本账号在 Steam 上的统计和成就 */
   steamReset: function () {
     if (!Bridge.isDesktop) { setStatus('🛠 网页预览没有 Steam'); return; }
@@ -4851,6 +4943,7 @@ function dbgToggle(on) {
     ['edge', '🛠 模拟躲边（右→左→上→下→还原）'],
     ['animTest', '🛠 动画自检'],
     ['toast', '🛠 测试成就提示条'],
+    ['achReset', '🛠 清空本地成就'],
     ['steamReset', '🛠 重置 Steam 成就与统计'],
     ['reset', '🛠 清空存档并刷新'],
   ];
@@ -4878,6 +4971,7 @@ function dbgToggle(on) {
       case 'edge': A.edge(); break;
       case 'animTest': A.animTest(); break;
       case 'toast': A.toast(); break;
+      case 'achReset': A.achReset(); break;
       case 'steamReset': A.steamReset(); break;
       case 'reset': A.reset(); break;
     }
@@ -5167,12 +5261,12 @@ function bind() {
   document.addEventListener('click', function (e) {
     var b = e.target.closest ? e.target.closest('[data-act]') : null;
     if (!b) return;
-    if (b.dataset.act === 'closeWin')  { el.winOverlay.hidden = true;  syncModalLock(); }
+    if (b.dataset.act === 'closeWin')  { el.winOverlay.hidden = true;  syncModalLock(); onWinClosed(); }
     if (b.dataset.act === 'closeHelp') { el.helpOverlay.hidden = true; syncModalLock(); }
     if (b.dataset.act === 'closeAbout'){ closeAbout(); }
     if (b.dataset.act === 'closeSet')  closeSettings();
     if (b.dataset.act === 'resetSet')  resetSettings();
-    if (b.dataset.act === 'next')     { el.winOverlay.hidden = true; syncModalLock(); newGame(S.nextDiff || S.puz.d); }
+    if (b.dataset.act === 'next')     { el.winOverlay.hidden = true; syncModalLock(); onWinClosed(); newGame(S.nextDiff || S.puz.d); }
   });
 
   /* 窗口自绘按钮（Tauri 专属，浏览器里不显示） */
@@ -5696,6 +5790,8 @@ function boot() {
   hideWatchStart();
   statStart();                // 摸鱼统计采样（15s 一次，计时停着时什么都不做）
   dbgBoot();                  // 调试面板：?debug=1 或 Ctrl+Alt+Shift+D
+  LB.flush();                 // 排行榜：上次离线没传上去的成绩补传
+  Ach.boot();                 // 成就：撸猫彩蛋 + 与 Steam 对账
 
   /* Tauri 侧：把初始设置回灌 Rust，并订阅贴边/老板键事件 */
   if (Bridge.isDesktop) {
@@ -5720,6 +5816,8 @@ function boot() {
     pushSettings();                      // 托盘菜单的勾选态以此为真值
 
     Bridge.on('edge-changed', function (p) {
+      /* 成就「贴墙走」：从露出 → 滑进屏幕边才算一次 */
+      if (p && p.hidden && !Bridge.hidden) Ach.event('edgeHide', {});
       if (p) Bridge.hidden = !!p.hidden;
       /* 记住贴的是哪条边 + 决定「躲边标签」显不显示。
          Rust 侧的 auto_hide 只在躲边模式开着，潜行模式下这个事件
@@ -5736,6 +5834,7 @@ function boot() {
          - bossed:是否已藏进任务栏；
          - hidden:贴边态（藏进任务栏时已被清成false）。 */
       if (p && p.hidden !== undefined) Bridge.hidden = !!p.hidden;
+      if (p && p.bossed && !p.error) Ach.event('bossKey', {});   // 成就「反应神速」「老板一回头」
       setLastEdge(p && p.edge);
       syncEdgeTag();
       syncHidePause();      // 老板键藏进任务栏 → 停表 / 捞回来 → 恢复
@@ -5887,6 +5986,8 @@ function rustFlagsContractOk(f) {
   return true;
 }
 
+/*__INCLUDE:parts/leaderboard.js__*/
+/*__INCLUDE:parts/achievements.js__*/
 /* ------------------------------------------------------------------ *
  * 启动前准备（上架 Steam：存档文件 / 正式版开关 / Steam 语言 / 报错日志）
  * ------------------------------------------------------------------ */

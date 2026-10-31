@@ -126,6 +126,16 @@ fn handle_menu_id<R: Runtime>(app: &AppHandle<R>, id: &str) {
         let _ = rebuild_menu(app, &flags());
         return;
     }
+    // 「关于」要看得见：窗口藏在托盘里时先捞出来，再让前端开面板
+    if id == "tray.about" {
+        let hidden = main_window(app)
+            .map(|w| !w.is_visible().unwrap_or(false))
+            .unwrap_or(false);
+        if hidden {
+            toggle_window(app);
+            let _ = rebuild_menu(app, &flags());
+        }
+    }
     // 事件回灌前端，让它改 localStorage 里的真值 / 打开关于面板
     if let Ok(win) = main_window(app) {
         let _ = win.emit("tray-menu-action", serde_json::json!({ "id": id }));

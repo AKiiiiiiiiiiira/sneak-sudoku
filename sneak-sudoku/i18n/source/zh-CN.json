@@ -2,7 +2,7 @@
   "_meta": {
     "sourceLang": "zh-CN",
     "generated": "2026-10-05 17:23:07",
-    "count": 341,
+    "count": 423,
     "note": "key = 中文原文；ns = 出现模块；src = 代码位置。由 tools/extract.py 生成，勿手改。"
   },
   "strings": {
@@ -2323,39 +2323,12 @@
         "ui\\index.template.html:1638"
       ]
     },
-    "一个藏在桌面角落的隐藏式数独 —— 支持潜行 / 躲边两种隐藏方式、": {
-      "ns": [
-        "ui"
-      ],
-      "src": [
-        "ui\\index.template.html:1640"
-      ],
-      "frag": true
-    },
-    "种子号关卡、五档难度与本地成绩。": {
-      "ns": [
-        "ui"
-      ],
-      "src": [
-        "ui\\index.template.html:1640"
-      ],
-      "frag": true
-    },
     "© 2026 Sneak Sudoku · 保留所有权利。": {
       "ns": [
         "ui"
       ],
       "src": [
         "ui\\index.template.html:1641"
-      ],
-      "frag": true
-    },
-    "本软件按个人学习 / 非商业用途分发。": {
-      "ns": [
-        "ui"
-      ],
-      "src": [
-        "ui\\index.template.html:1642"
       ],
       "frag": true
     },
@@ -2940,6 +2913,686 @@
       ],
       "src": [
         "src-tauri\\src\\menu.rs"
+      ]
+    },
+    "一个藏在桌面角落的数独。": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "表格皮肤看起来就是一张普通的工作表，老板路过时一键藏好 —— 摸鱼一时爽，一直摸鱼一直爽。": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "玩法亮点": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "五档难度、上千道题，每道题都只有唯一解": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "潜行 / 躲边两种隐藏方式，老板键 Ctrl+Alt+S 一键藏进托盘": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "七套皮肤，其中三套伪装成办公软件": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "三十多个成就，每道题都有全球排行榜": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "摸鱼统计：看看这周「带薪数独」了多久": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "小贴士": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "右键棋盘打开菜单，所有设置都在里面": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "据说连续点状态栏里的小猫，会有好事发生": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "存档保存在本机，开启 Steam 云存档后会自动同步": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "祝你摸鱼愉快，准时下班。": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "你已解锁成就 {n} / {total}": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "成就 {n} / {total}": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "成就解锁 · {name}": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "{desc}（{p}）": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "隐藏成就：解锁后可见": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "🏆 本题全球第 {n} 名": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "还没有人上榜，来当第一个": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "正在读取好友排行…": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "好友本周还没有带薪记录": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "本周好友带薪排行": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "入职第一天": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "首次通关任意一局": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "转正": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "累计通关 10 局": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "骨干员工": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "累计通关 50 局": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "部门元老": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "累计通关 200 局": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "公司合伙人": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "题库里的每一道题都通关过": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "升职：休闲": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "解锁「休闲」难度": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "升职：标准": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "解锁「标准」难度": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "升职：专家": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "解锁「专家」难度": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "升职：大师": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "解锁「大师」难度": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "年度最佳员工": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "大师档的每一道题都通关过": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "零差错汇报": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "一局不用提示通关": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "质量标兵": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "累计 20 局不用提示通关": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "效率之星": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "一局里连续填对 20 格": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "一气呵成": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "不用提示、不填错任何一格通关": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "心算达人": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "标准档及以上，一条笔记都不记通关": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "准时交付": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "菜鸟档 3 分钟内通关": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "提前完成 KPI": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "标准档 10 分钟内通关": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "超额完成": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "大师档 25 分钟内通关": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "反应神速": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "第一次按下老板键": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "老板一回头": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "累计按老板键 100 次": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "贴墙走": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "躲边 50 次": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "Excel 高手": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "用办公皮肤通关 10 局": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "隐身术": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "潜行透明度 20% 下通关一局": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "一周之内带薪满 1 小时": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "一周之内带薪满 10 小时": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "周一综合症": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "周一 9:00–10:00 之间通关": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "等下班": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "周五 17:00–18:00 之间通关": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "午休不午睡": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "12:00–13:00 之间通关": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "加班也要摸": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "21:00 以后通关": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "撸猫": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "连续点状态栏的小猫 10 次": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "全勤奖": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "连续 7 天每天至少通关一局": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "奖杯在手": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
+      ]
+    },
+    "通关后把庆祝画面完整看满 5 秒": {
+      "ns": [
+        "ui"
+      ],
+      "src": [
+        "ui\\index.template.html"
       ]
     }
   }

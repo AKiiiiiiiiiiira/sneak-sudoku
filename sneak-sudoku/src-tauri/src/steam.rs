@@ -36,6 +36,18 @@ pub struct SteamStatus {
     pub persona: String,
 }
 
+/// 前端描述一个排行榜：名字 + 排序 + 显示方式（只在第一次创建时生效，
+/// 之后以 Steamworks 后台 / 已存在的榜为准）。
+#[derive(Debug, Clone, serde::Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct LbSpec {
+    pub board: String,
+    /// true = 升序（用时越短越靠前），false = 降序（分钟数越多越靠前）
+    pub ascending: bool,
+    /// true = 按毫秒时间显示，false = 普通数值
+    pub time_display: bool,
+}
+
 #[cfg(feature = "steam")]
 mod imp {
     use super::{SteamStatus, STEAM_APP_ID};
@@ -81,6 +93,145 @@ mod imp {
 
     fn client() -> Option<&'static steamworks::Client> {
         CLIENT.get().and_then(|c| c.as_ref())
+    }
+
+    // ------------------------------------------------------------------
+    // 排行榜（docs/steam/leaderboard.md）
+    //
+    // Steam 的排行榜接口全是异步回调，结果在回调线程（run_callbacks 那个）里到。
+    // 所以命令本身立即返回，结果通过事件推给前端：
+    //   lb-uploaded { req, board, ok, error, score, changed, rankNew, rankPrev }
+    //   lb-entries  { req, board, range, ok, error, entries: [{ rank, name, score, details, me }] }
+    // req 是前端自带的请求号，原样带回，前端靠它对上是哪一次请求。
+    // ------------------------------------------------------------------
+    use super::LbSpec;
+    use std::collections::HashMap;
+    use std::sync::Mutex;
+    use tauri::Emitter;
+
+    static APP: OnceLock<tauri::AppHandle> = OnceLock::new();
+    /// 排行榜句柄按名字缓存：find_or_create 只在第一次用到某个榜时调用。
+    static BOARDS: OnceLock<Mutex<HashMap<String, steamworks::Leaderboard>>> = OnceLock::new();
+
+    pub fn attach(app: &tauri::AppHandle) {
+        let _ = APP.set(app.clone());
+    }
+
+    fn emit(event: &str, payload: serde_json::Value) {
+        if let Some(app) = APP.get() {
+            let _ = app.emit(event, payload);
+        }
+    }
+
+    fn boards() -> &'static Mutex<HashMap<String, steamworks::Leaderboard>> {
+        BOARDS.get_or_init(|| Mutex::new(HashMap::new()))
+    }
+
+    /// 拿到排行榜句柄后执行 f；拿不到时把错误交给 on_err。
+    fn with_board<F, E>(spec: &LbSpec, f: F, on_err: E)
+    where
+        F: FnOnce(&'static steamworks::Client, steamworks::Leaderboard) + Send + 'static,
+        E: FnOnce(String) + Send + 'static,
+    {
+        let c = match client() {
+            Some(c) => c,
+            None => return on_err("Steam 不可用".into()),
+        };
+        if let Some(lb) = boards().lock().ok().and_then(|m| m.get(&spec.board).cloned()) {
+            return f(c, lb);
+        }
+        let name = spec.board.clone();
+        let sort = if spec.ascending {
+            steamworks::LeaderboardSortMethod::Ascending
+        } else {
+            steamworks::LeaderboardSortMethod::Descending
+        };
+        let display = if spec.time_display {
+            steamworks::LeaderboardDisplayType::TimeMilliSeconds
+        } else {
+            steamworks::LeaderboardDisplayType::Numeric
+        };
+        c.user_stats().find_or_create_leaderboard(&spec.board, sort, display, move |res| match res {
+            Ok(Some(lb)) => {
+                if let Ok(mut m) = boards().lock() {
+                    m.insert(name, lb.clone());
+                }
+                f(c, lb)
+            }
+            Ok(None) => on_err(format!("排行榜不存在：{}", name)),
+            Err(e) => on_err(format!("查找排行榜失败：{}", e)),
+        });
+    }
+
+    pub fn lb_upload(spec: LbSpec, score: i32, details: Vec<i32>, keep_best: bool, req: String) -> Result<(), String> {
+        client().ok_or_else(|| "Steam 不可用".to_string())?;
+        let board = spec.board.clone();
+        let (board2, req2) = (board.clone(), req.clone());
+        with_board(
+            &spec,
+            move |c, lb| {
+                let method = if keep_best {
+                    steamworks::UploadScoreMethod::KeepBest
+                } else {
+                    steamworks::UploadScoreMethod::ForceUpdate
+                };
+                let details: Vec<i32> = details.into_iter().take(64).collect();
+                c.user_stats().upload_leaderboard_score(&lb, method, score, &details, move |res| {
+                    let v = match res {
+                        Ok(Some(u)) => serde_json::json!({
+                            "req": req, "board": board, "ok": true, "score": u.score,
+                            "changed": u.was_changed, "rankNew": u.global_rank_new, "rankPrev": u.global_rank_previous,
+                        }),
+                        Ok(None) => serde_json::json!({ "req": req, "board": board, "ok": false, "error": "上传无结果" }),
+                        Err(e) => serde_json::json!({ "req": req, "board": board, "ok": false, "error": e.to_string() }),
+                    };
+                    emit("lb-uploaded", v);
+                });
+            },
+            move |err| emit("lb-uploaded", serde_json::json!({ "req": req2, "board": board2, "ok": false, "error": err })),
+        );
+        Ok(())
+    }
+
+    pub fn lb_fetch(spec: LbSpec, range: String, start: usize, end: usize, req: String) -> Result<(), String> {
+        client().ok_or_else(|| "Steam 不可用".to_string())?;
+        let board = spec.board.clone();
+        let (board2, range2, req2) = (board.clone(), range.clone(), req.clone());
+        with_board(
+            &spec,
+            move |c, lb| {
+                let request = match range.as_str() {
+                    "around" => steamworks::LeaderboardDataRequest::GlobalAroundUser,
+                    "friends" => steamworks::LeaderboardDataRequest::Friends,
+                    _ => steamworks::LeaderboardDataRequest::Global,
+                };
+                c.user_stats().download_leaderboard_entries(&lb, request, start, end, 8, move |res| {
+                    let v = match res {
+                        Ok(list) => {
+                            let me = c.user().steam_id();
+                            let friends = c.friends();
+                            let entries: Vec<serde_json::Value> = list
+                                .iter()
+                                .map(|e| {
+                                    serde_json::json!({
+                                        "rank": e.global_rank,
+                                        "name": friends.get_friend(e.user).name(),
+                                        "score": e.score,
+                                        "details": e.details,
+                                        "me": e.user == me,
+                                    })
+                                })
+                                .collect();
+                            serde_json::json!({ "req": req, "board": board, "range": range, "ok": true, "entries": entries })
+                        }
+                        Err(e) => serde_json::json!({ "req": req, "board": board, "range": range, "ok": false, "error": e.to_string() }),
+                    };
+                    emit("lb-entries", v);
+                });
+            },
+            move |err| emit("lb-entries", serde_json::json!({ "req": req2, "board": board2, "range": range2, "ok": false, "error": err })),
+        );
+        Ok(())
     }
 
     pub fn status() -> SteamStatus {
@@ -164,6 +315,9 @@ mod imp {
     pub fn status() -> SteamStatus {
         SteamStatus { available: false, app_id: STEAM_APP_ID, language: String::new(), persona: String::new() }
     }
+    pub fn attach(_: &tauri::AppHandle) {}
+    pub fn lb_upload(_: super::LbSpec, _: i32, _: Vec<i32>, _: bool, _: String) -> Result<(), String> { Err(OFF.into()) }
+    pub fn lb_fetch(_: super::LbSpec, _: String, _: usize, _: usize, _: String) -> Result<(), String> { Err(OFF.into()) }
     pub fn unlock(_: &str) -> Result<(), String> { Err(OFF.into()) }
     pub fn is_unlocked(_: &str) -> Result<bool, String> { Err(OFF.into()) }
     pub fn set_stat_i32(_: &str, _: i32) -> Result<(), String> { Err(OFF.into()) }

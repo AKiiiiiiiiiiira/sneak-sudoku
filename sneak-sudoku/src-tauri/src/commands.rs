@@ -441,6 +441,23 @@ pub fn steam_store() -> R {
     crate::steam::store()
 }
 
+/// 上传排行榜成绩。立即返回；结果通过事件 `lb-uploaded` 推给前端（带回 req）。
+/// keep_best = true：只保留最好成绩（用时榜）；false：每次覆盖（每周带薪榜）。
+#[tauri::command]
+pub fn lb_upload(spec: crate::steam::LbSpec, score: i32, details: Vec<i32>, keep_best: bool, req: String) -> R {
+    crate::steam::lb_upload(spec, score, details, keep_best, req)
+}
+
+/// 下载排行榜。range：global（start..=end 为名次）/ around（以自己为中心，start..=end 为偏移）
+/// / friends（忽略 start/end）。结果通过事件 `lb-entries` 推给前端（带回 req）。
+#[tauri::command]
+pub fn lb_fetch(spec: crate::steam::LbSpec, range: String, start: i64, end: i64, req: String) -> R {
+    // Steam 的 around 范围用负偏移（-2..2）。steamworks 的参数是 usize，内部用 `as _`
+    // 截断成 32 位 int 传给 SDK，所以 -2 经 isize → usize → i32 原样还原成 -2。global 名次从 1 开始。
+    let (s, e) = if range == "around" { (start, end) } else { (start.max(1), end.max(1)) };
+    crate::steam::lb_fetch(spec, range, s as isize as usize, e as isize as usize, req)
+}
+
 /// 仅开发版：重置本账号的统计（可连成就一起），用于反复测试。
 #[tauri::command]
 pub fn steam_reset_all(achievements_too: bool) -> R {
